@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { BookSummary } from '@/lib/types';
 import { Cover } from './Cover';
-import { intensityGlyphs, priceDisplay, sortFormats, waveLabel } from '@/lib/utils';
+import { intensityGlyphs, waveLabel } from '@/lib/utils';
 import { LAUNCH } from '@/lib/launch';
 
 interface BookCardProps {
@@ -10,8 +10,7 @@ interface BookCardProps {
 }
 
 export function BookCard({ book, priority }: BookCardProps) {
-  const formats = sortFormats(book.formats);
-  const ebook = formats.find((f) => f.format === 'ebook');
+  const hasEdition = book.formats?.some((format) => format.available);
 
   return (
     <Link
@@ -68,7 +67,7 @@ export function BookCard({ book, priority }: BookCardProps) {
           <span aria-label="Voice intensity" title="Voice intensity" className="text-accent/70 tracking-widest">
             {intensityGlyphs(book.voice_intensity)}
           </span>
-          <span className="font-mono text-cream font-medium">{priceDisplay(ebook)}</span>
+          <span className="font-mono text-cream font-medium">{hasEdition ? 'Editions listed' : 'Coming soon'}</span>
         </div>
       </div>
     </Link>

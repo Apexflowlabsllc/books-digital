@@ -14,7 +14,7 @@ const config: Config = {
         ink: {
           DEFAULT: '#FFFFFF',
           dim: '#B8B8B8',
-          mute: '#6F6F6F',
+          mute: '#A49D91',
         },
         line: 'rgba(255, 255, 255, 0.12)',
 

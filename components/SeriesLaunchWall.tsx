@@ -15,6 +15,7 @@ export function SeriesLaunchWall({ shelves }: { shelves: Shelf[] }) {
   const rail = useRef<HTMLUListElement>(null);
   const panel = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLAnchorElement>(null);
+  const openedBy = useRef<HTMLAnchorElement>(null);
   const selected = shelves.find((shelf) => shelf.slug === open);
 
   function move(delta: number, current?: HTMLAnchorElement) {
@@ -34,7 +35,7 @@ export function SeriesLaunchWall({ shelves }: { shelves: Shelf[] }) {
 
   function close() {
     setOpen(null);
-    trigger.current?.focus();
+    openedBy.current?.focus();
   }
 
   function show(event: MouseEvent<HTMLAnchorElement>, slug: string) {
@@ -45,6 +46,7 @@ export function SeriesLaunchWall({ shelves }: { shelves: Shelf[] }) {
       close();
       return;
     }
+    openedBy.current = event.currentTarget;
     setOpen(slug);
     requestAnimationFrame(() => panel.current?.focus());
   }

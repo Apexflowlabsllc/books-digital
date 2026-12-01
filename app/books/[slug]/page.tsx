@@ -173,8 +173,12 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
 
           <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-dim">
             <span>By Brian Spiker</span>
-            <span aria-hidden>·</span>
-            <span title="Voice intensity">{intensityGlyphs(book.voice_intensity)}</span>
+            {book.voice_intensity ? (
+              <>
+                <span aria-hidden>·</span>
+                <span title="Voice intensity">{intensityGlyphs(book.voice_intensity)}</span>
+              </>
+            ) : null}
             <span aria-hidden>·</span>
             <span>90 chapters</span>
           </div>

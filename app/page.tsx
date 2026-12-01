@@ -7,7 +7,7 @@ import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
 import { TERM_COUNT, PHRASE_COUNT } from '@/lib/encyclopedia';
 import { FORMAT_LABEL, FORMAT_NOTE, FORMAT_ORDER } from '@/lib/pricing';
 import { catalogFacts } from '@/lib/catalogFacts';
-import { imageProxy } from '@/lib/utils';
+import { seriesShelves } from '@/lib/seriesShelves';
 
 export async function generateMetadata() {
   const catalog = await getCatalog();
@@ -45,22 +45,7 @@ export default async function HomePage() {
   ]);
 
   const series = seriesData?.series ?? [];
-  const shelves = series.map((entry) => {
-    const books = (catalog?.books ?? []).filter((book) => book.series_slug === entry.slug);
-    return {
-      slug: entry.slug,
-      name: entry.name,
-      color_hex: entry.color_hex,
-      short_desc: entry.short_desc,
-      books_available: entry.books_available,
-      planned: Math.max(entry.book_count, books.length),
-      books: books.slice(0, 8).map((book) => ({
-        slug: book.slug,
-        title: book.title,
-        cover: imageProxy(book.cover_r2_key),
-      })),
-    };
-  });
+  const shelves = seriesShelves(series, catalog?.books ?? []);
   /* PLANNED vs AVAILABLE. The site said "636 books" everywhere while 252 of
    * them cannot be bought. Both numbers are real and both get said; the big
    * one is never allowed to stand in for the small one. */

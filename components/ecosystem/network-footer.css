@@ -134,4 +134,3 @@
 @media (max-width: 340px) {
   .afl-network-footer [data-afl-part="directory"] { grid-template-columns: minmax(0, 1fr); }
 }
-

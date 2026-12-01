@@ -91,18 +91,16 @@ export function BooksConcierge() {
 
   return (
     <>
-      {/* Floating launcher */}
+      {/* Masthead launcher */}
       <button
         type="button"
         onClick={() => { dialogRef.current?.showModal(); setOpen(true); }}
         data-cursor-label={open ? 'Close' : 'Ask Brian'}
-        className={cn(
-          'fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-accent bg-bg-raised shadow-[0_18px_40px_-10px_rgba(217,204,140,0.55)] transition-transform duration-300 hover:scale-105 md:bottom-8 md:right-8',
-        )}
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-bg-raised hover:border-accent"
         aria-label="Open Books Concierge"
         aria-haspopup="dialog"
       >
-        <MessageSquare className="h-6 w-6 text-accent" aria-hidden />
+        <MessageSquare className="h-5 w-5 text-accent" aria-hidden />
         {!open && unread > 0 ? (
           <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-bg">
             {unread}

@@ -1027,7 +1027,7 @@ code, pre, kbd, samp, .font-mono {
   padding:16px 0; margin:0 0 42px;
 }
 .cat-field{display:flex; flex-direction:column; gap:5px; min-width:0}
-.cat-field>span{
+.cat-field>label{
   font-family:var(--font-mono); font-size:9px; letter-spacing:.24em;
   text-transform:uppercase; color:rgba(255,255,255,.36);
 }
@@ -1467,11 +1467,11 @@ html:has(.mobile-menu[open], .concierge-dialog[open]) { overflow: hidden; }
 }
 .finder-clear { min-width: 44px; color: #d4c9b7; }
 .cat-reset, .shelf-more { display: inline-flex; align-items: center; }
-.cat-field > span, .cat-count, .shelf-count, .tile-price, .concept-kicker { color: #b9ae9f; }
+.cat-field > label, .cat-count, .shelf-count, .tile-price, .concept-kicker { color: #b9ae9f; }
 .shelf-slot:focus-within { z-index: 5; }
 @media (max-width: 767px) {
   :is([class*="text-[9"], [class*="text-[10"], [class*="text-[11"], .eyebrow, .eyebrow-rail,
-      .cat-field > span, .shelf-count, .shelf-more, .tile-price, .concept-kicker, .series-cta, .series-close) {
+      .cat-field > label, .shelf-count, .shelf-more, .tile-price, .concept-kicker, .series-cta, .series-close) {
     font-size: .75rem;
   }
   .series-panel-head { flex-wrap: wrap; }

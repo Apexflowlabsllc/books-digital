@@ -2,10 +2,7 @@ import NetworkFooter from "../components/ecosystem/NetworkFooter";
 import type { Metadata, Viewport } from 'next';
 import { Geist, Fraunces, JetBrains_Mono } from 'next/font/google';
 import { env } from '@/lib/env';
-import dynamic from 'next/dynamic';
-import { DeferUntilIdle } from '@/components/DeferUntilIdle';
 
-const BooksConcierge = dynamic(() => import('@/components/BooksConcierge').then((m) => m.BooksConcierge));
 import './globals.css';
 
 const geist = Geist({
@@ -75,9 +72,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           still gets full hydration checking. */}
       <body suppressHydrationWarning>
         {children}
-        <DeferUntilIdle>
-          <BooksConcierge />
-        </DeferUntilIdle>
         <NetworkFooter site="publishing" />
       </body>
     </html>

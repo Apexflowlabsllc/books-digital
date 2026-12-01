@@ -357,11 +357,11 @@ function Select<T extends string>({
   children: React.ReactNode;
 }) {
   return (
-    <label className="cat-field">
-      <span>{label}</span>
-      <select name={name} value={value} onChange={(e) => onChange(e.target.value as T)}>
+    <div className="cat-field">
+      <label htmlFor={'catalog-' + name}>{label}</label>
+      <select id={'catalog-' + name} name={name} value={value} onChange={(e) => onChange(e.target.value as T)}>
         {children}
       </select>
-    </label>
+    </div>
   );
 }

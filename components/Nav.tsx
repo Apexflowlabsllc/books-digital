@@ -1,10 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { NavUserMenu } from './auth/NavUserMenu';
+
+const BooksConcierge = dynamic(() => import('./BooksConcierge').then((module) => module.BooksConcierge));
 
 interface NavProps {
   userEmail?: string | null;
@@ -120,6 +123,7 @@ export function Nav({ userEmail }: NavProps = {}) {
               </div>
             )}
 
+            <BooksConcierge />
             {/* Hamburger — mobile only */}
             <button
               type="button"

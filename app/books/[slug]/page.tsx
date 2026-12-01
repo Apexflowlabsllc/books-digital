@@ -188,7 +188,7 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
         <div id="buy" className="col-span-full min-w-0 scroll-mt-24 md:col-span-1">
           <h2 className="font-display text-2xl text-ink">Choose an edition</h2>
           <nav className="my-3 flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="Book previews">
-            <a href="#book-sample" className="inline-flex min-h-11 items-center text-accent underline">Read a sample</a>
+            <a href="#book-sample" className="inline-flex min-h-11 items-center text-accent underline">Get the sample chapter</a>
             <a href="#book-audio" className="inline-flex min-h-11 items-center text-accent underline">Hear the preview</a>
           </nav>
           <PriceSelector book={book} />
@@ -299,13 +299,8 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
           <article>
             <p className="eyebrow mb-3">Sample</p>
             <h2 className="font-display text-3xl text-ink md:text-4xl">
-              Read a sample
+              Get the sample chapter
             </h2>
-            <div className="prose prose-invert mt-6 max-w-none text-base leading-relaxed text-ink-dim">
-              {(book.sample_chapter?.body ?? '').split(/\n\n+/).map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
             <Link
               href={`/free-chapter/${book.slug}`}
               className="cta-primary mt-8 inline-flex"

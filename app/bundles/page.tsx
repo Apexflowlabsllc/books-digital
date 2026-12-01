@@ -8,41 +8,33 @@ import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
 export const metadata = buildMetadata({
   title: 'Bundles — series + the 12-series everything bundle',
   description:
-    'Series bundles at $79 ebook / $149 audio. 12-series complete ebook at $499. 12-series everything at $1,499.',
+    'Explore single-series and full-library ebook and audiobook bundles.',
   path: '/bundles',
 });
 
 export const revalidate = 3600;
 
-// Master §1.5 — locked SKUs. Backend owns the actual product/price config.
+// The shared checkout endpoint does not sell publishing bundles.
 const BUNDLES = [
   {
     name: 'Single-Series Bundle',
-    price: '$79',
-    note: '53 books · one full series · ebook',
-    body: 'Pick any one of the 12 series. All 53 books in ebook. Save ~70% vs. buying them one at a time. For the guy who knows exactly which fight he\'s in.',
-    sku: 'series-bundle-ebook',
+    note: 'One series · ebook',
+    body: 'Pick any one of the 12 series. A single series in ebook. For the guy who knows exactly which fight he\'s in.',
   },
   {
     name: 'Series — Audio',
-    price: '$149',
-    note: '53 audiobooks · one full series',
-    body: 'All 53 audiobooks of a single series, narrated savage. For people who do their reading at 65 MPH between job sites.',
-    sku: 'series-bundle-audio',
+    note: 'One series · audiobook',
+    body: 'One series in audio, narrated savage. For people who do their reading at 65 MPH between job sites.',
   },
   {
     name: 'The Twelve — Ebook Library',
-    price: '$499',
-    note: '636-title library · all 12 series · ebook',
-    body: 'The complete library in ebook — all 636 titles as they release. Every series. Every chapter. For the reader who wants the whole catalog in one purchase.',
-    sku: 'twelve-series-ebook',
+    note: 'All 12 series · ebook',
+    body: 'The complete programme in ebook. Every series. Every chapter. For the reader who wants the whole catalog in one purchase.',
   },
   {
     name: 'The Full Arsenal',
-    price: '$1,499',
-    note: '636-title library · ebook + audiobook',
-    body: 'Every book, every format — ebook and audiobook, delivered as each one releases. The whole 90-day program across all 12 fronts. The cheapest path to the entire library without picking the Pass.',
-    sku: 'twelve-series-everything',
+    note: 'All 12 series · ebook + audiobook',
+    body: 'Ebooks and audiobooks across the full programme. The whole 90-day program across all 12 fronts.',
   },
 ];
 
@@ -61,28 +53,20 @@ export default async function BundlesPage() {
             <span className="metallic-text">is exhausting.</span>
           </>
         }
-        body="Pick a single series at $79. Grab the whole 636-title library in ebook at $499. Or get every book in every format, ebook and audiobook, delivered as each releases — $1,499 and never think about it again."
+        body="Pick a single series, or explore the full library in ebook and audiobook."
       />
 
       <section className="container-x py-16">
         <div className="grid gap-6 md:grid-cols-2">
           {BUNDLES.map((b) => (
-            <div key={b.sku} className="flex flex-col border border-line bg-bg-subtle p-8">
+            <div key={b.name} className="flex flex-col border border-line bg-bg-subtle p-8">
               <p className="eyebrow">{b.note}</p>
-              <p className="mt-3 font-display text-3xl text-ink">{b.name}</p>
-              <p className="mt-2 font-display text-5xl text-accent">{b.price}</p>
+              <h2 className="mt-3 font-display text-3xl text-ink">{b.name}</h2>
               <p className="mt-4 flex-1 text-sm text-ink-dim">{b.body}</p>
-              <form
-                action={`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/checkout/start`}
-                method="post"
-                className="mt-6"
-              >
-                <input type="hidden" name="product" value={b.sku} />
-                <input type="hidden" name="source" value="books-frontend-bundles" />
-                <button type="submit" className="cta-primary w-full">
-                  Buy {b.price}
-                </button>
-              </form>
+              <p className="mt-6 text-sm text-ink-dim">Online checkout is currently unavailable.</p>
+              <Link href="/contact" className="cta-secondary mt-3 self-start">
+                Ask about this bundle<span className="sr-only"> — {b.name}</span>
+              </Link>
             </div>
           ))}
         </div>

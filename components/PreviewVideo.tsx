@@ -58,10 +58,10 @@ export function PreviewVideo({
     return () => el.removeEventListener('timeupdate', onTime);
   }, [isAuthentic]);
 
-  if (errored || !src) return null;
+  if (!src) return <p className="text-sm text-ink-dim">Video preview unavailable.</p>;
 
   return (
-    <div className={cn('space-y-3', className)}>
+    <div className={cn('min-w-0 space-y-3', className)}>
       {!isAuthentic ? (
         <div className="inline-flex items-center gap-2 border border-accent/40 bg-bg-subtle px-3 py-1 text-[11px] uppercase tracking-widest text-accent">
           <Film className="h-3 w-3" aria-hidden />
@@ -76,12 +76,14 @@ export function PreviewVideo({
           poster={poster}
           title={title}
           controls
-          preload="metadata"
+          preload="none"
           playsInline
           onError={() => setErrored(true)}
           className="aspect-video w-full"
         />
       </div>
+
+      {errored && <p role="alert" className="text-sm text-ink-dim">Video could not play.</p>}
 
       {sampleEnded && !isAuthentic ? (
         <div className="flex items-start gap-3 border border-accent/40 bg-bg-subtle p-4 text-sm">

@@ -1,12 +1,13 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import type { BookSummary, Format } from '@/lib/types';
+import { useMemo, useRef, useState } from 'react';
+import type { BookSummary } from '@/lib/types';
 import { BookTile } from './BookTile';
 import { empty } from '@/lib/voice';
 import { sortFormats } from '@/lib/utils';
 import { matchProblem, STARTER_PROBLEMS } from '@/lib/problemMatch';
 import { TERM_COUNT } from '@/lib/encyclopedia';
+import { DEFAULT_SELECTION, type CatalogSelection } from '@/lib/catalogSelection';
 
 /**
  * THE LIBRARY, ORGANISED.
@@ -36,30 +37,32 @@ import { TERM_COUNT } from '@/lib/encyclopedia';
 
 interface CatalogFiltersProps {
   books: BookSummary[];
+  initial: CatalogSelection;
+  seriesAvailability: Record<string, number>;
 }
-
-type WaveFilter = 'all' | '1' | '2' | '3' | '4';
-type FormatFilter = 'all' | Format;
-type VoiceFilter = 'all' | 'low' | 'medium' | 'high';
 
 /** How many covers a shelf shows before it asks. One desktop row. */
 const PEEK = 8;
 
-export function CatalogFilters({ books }: CatalogFiltersProps) {
-  const [series, setSeries] = useState<string>('all');
-  const [wave, setWave] = useState<WaveFilter>('all');
-  const [format, setFormat] = useState<FormatFilter>('all');
-  const [voice, setVoice] = useState<VoiceFilter>('all');
+export function CatalogFilters({ books, initial, seriesAvailability }: CatalogFiltersProps) {
+  const [selection, setSelection] = useState(initial);
+  const { series, wave, format, voice, q } = selection;
   const [opened, setOpened] = useState<Record<string, boolean>>({});
-  const [q, setQ] = useState('');
-
-  /* Say-the-problem search. Runs entirely in memory over books already on the
-   * page, so it answers on every keystroke with no request. */
+  const searchInput = useRef<HTMLInputElement>(null);
   const searching = q.trim().length >= 2;
-  const found = useMemo(
-    () => (searching ? matchProblem(q, books) : null),
-    [q, books, searching],
-  );
+
+  function update(next: CatalogSelection) {
+    setSelection(next);
+    const params = new URLSearchParams(window.location.search);
+    for (const name of Object.keys(DEFAULT_SELECTION) as (keyof CatalogSelection)[]) {
+      if (next[name] === DEFAULT_SELECTION[name]) params.delete(name);
+      else params.set(name, next[name]);
+    }
+    const query = params.toString();
+    window.history.replaceState(null, '', window.location.pathname + (query ? '?' + query : ''));
+  }
+
+  const change = (name: keyof CatalogSelection, value: string) => update({ ...selection, [name]: value });
 
   const seriesOptions = useMemo(() => {
     const m = new Map<string, string>();
@@ -84,6 +87,11 @@ export function CatalogFilters({ books }: CatalogFiltersProps) {
       return true;
     });
   }, [books, series, wave, format, voice]);
+
+  const found = useMemo(
+    () => (searching ? matchProblem(q, filtered) : null),
+    [q, filtered, searching],
+  );
 
   /**
    * Shelves in catalog order, each sorted by book number so the number printed
@@ -113,14 +121,13 @@ export function CatalogFilters({ books }: CatalogFiltersProps) {
 
   /* A narrowed view is already a request to see everything in it. */
   const forceOpen = series !== 'all' || shelves.length === 1;
-  const touched = series !== 'all' || wave !== 'all' || format !== 'all' || voice !== 'all';
+  const touched = searching || series !== 'all' || wave !== 'all' || format !== 'all' || voice !== 'all';
 
-  const reset = () => {
-    setSeries('all');
-    setWave('all');
-    setFormat('all');
-    setVoice('all');
-  };
+  function reset() {
+    update(DEFAULT_SELECTION);
+    setOpened({});
+    searchInput.current?.focus();
+  }
 
   return (
     <div>
@@ -131,6 +138,7 @@ export function CatalogFilters({ books }: CatalogFiltersProps) {
         * shut off. The encyclopedia already holds 453 of those phrasings, so
         * this reads the sentence, names the thing, and puts the right shelf
         * underneath it. */}
+      <form action="/books" method="get" onSubmit={(event) => event.preventDefault()}>
       <div className="finder">
         <label className="finder-label" htmlFor="problem">
           What are you actually dealing with?
@@ -141,16 +149,19 @@ export function CatalogFilters({ books }: CatalogFiltersProps) {
             <path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
           </svg>
           <input
+            ref={searchInput}
             id="problem"
+            name="q"
+            maxLength={160}
             type="search"
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => change('q', e.target.value)}
             placeholder="Say it the way you would say it out loud…"
             autoComplete="off"
             spellCheck={false}
           />
           {searching && (
-            <button type="button" className="finder-clear" onClick={() => setQ('')} aria-label="Clear">
+            <button type="button" className="finder-clear" onClick={() => { change('q', ''); searchInput.current?.focus(); }} aria-label="Clear search">
               ✕
             </button>
           )}
@@ -158,13 +169,57 @@ export function CatalogFilters({ books }: CatalogFiltersProps) {
         {!searching && (
           <div className="finder-chips">
             {STARTER_PROBLEMS.map((p) => (
-              <button key={p} type="button" className="say-chip" onClick={() => setQ(p)}>
+              <button key={p} type="button" className="say-chip" onClick={() => { change('q', p); searchInput.current?.focus(); }}>
                 {p}
               </button>
             ))}
           </div>
         )}
       </div>
+
+      {/* ── the controls, on one quiet line ─────────────────────────── */}
+      <div className="cat-bar">
+        <Select name="series" label="Series" value={series} onChange={(value) => change('series', value)}>
+          <option value="all">All {seriesOptions.length} series</option>
+          {[...seriesOptions]
+            .sort((a, b) => a[1].localeCompare(b[1]))
+            .map(([slug, name]) => (
+              <option key={slug} value={slug}>
+                {name}
+              </option>
+            ))}
+        </Select>
+
+        <Select name="wave" label="Wave" value={wave} onChange={(value) => change('wave', value)}>
+          <option value="all">All waves</option>
+          <option value="1">I — Foundation</option>
+          <option value="2">II — Pressure</option>
+          <option value="3">III — Edge</option>
+          <option value="4">IV — Apex</option>
+        </Select>
+
+        <Select name="format" label="Format" value={format} onChange={(value) => change('format', value)}>
+          <option value="all">All formats</option>
+          <option value="ebook">eBook</option>
+          <option value="paperback">Paperback</option>
+          <option value="hardcover">Hardcover</option>
+          <option value="audiobook">Audiobook</option>
+        </Select>
+
+        <Select name="voice" label="Intensity" value={voice} onChange={(value) => change('voice', value)}>
+          <option value="all">Any intensity</option>
+          <option value="low">Low</option>
+          <option value="medium">Mid</option>
+          <option value="high">High</option>
+        </Select>
+
+        <div className="cat-count">
+          <span>
+              <noscript>
+          <style>{'.finder-clear, .finder-chips, .concept-also { display: none }'}</style>
+          <button type="submit" className="cta-primary mb-4">Search and filter</button>
+        </noscript>
+      </form>
 
       {searching && found ? (
         /* ── the answer ──────────────────────────────────────────── */
@@ -187,7 +242,7 @@ export function CatalogFilters({ books }: CatalogFiltersProps) {
                 <p className="concept-also">
                   Might also be:{' '}
                   {found.alsoSee.map((e, i) => (
-                    <button key={e.term} type="button" onClick={() => setQ(e.term)}>
+                    <button key={e.term} type="button" onClick={() => change('q', e.term)}>
                       {e.term}
                       {i < found.alsoSee.length - 1 ? ', ' : ''}
                     </button>
@@ -224,45 +279,7 @@ export function CatalogFilters({ books }: CatalogFiltersProps) {
         </div>
       ) : (
         <>
-      {/* ── the controls, on one quiet line ─────────────────────────── */}
-      <div className="cat-bar">
-        <Select label="Series" value={series} onChange={setSeries}>
-          <option value="all">All {seriesOptions.length} series</option>
-          {[...seriesOptions]
-            .sort((a, b) => a[1].localeCompare(b[1]))
-            .map(([slug, name]) => (
-              <option key={slug} value={slug}>
-                {name}
-              </option>
-            ))}
-        </Select>
-
-        <Select label="Wave" value={wave} onChange={(v) => setWave(v as WaveFilter)}>
-          <option value="all">All waves</option>
-          <option value="1">I — Foundation</option>
-          <option value="2">II — Pressure</option>
-          <option value="3">III — Edge</option>
-          <option value="4">IV — Apex</option>
-        </Select>
-
-        <Select label="Format" value={format} onChange={(v) => setFormat(v as FormatFilter)}>
-          <option value="all">All formats</option>
-          <option value="ebook">eBook</option>
-          <option value="paperback">Paperback</option>
-          <option value="hardcover">Hardcover</option>
-          <option value="audiobook">Audiobook</option>
-        </Select>
-
-        <Select label="Intensity" value={voice} onChange={(v) => setVoice(v as VoiceFilter)}>
-          <option value="all">Any intensity</option>
-          <option value="low">Low</option>
-          <option value="medium">Mid</option>
-          <option value="high">High</option>
-        </Select>
-
-        <div className="cat-count">
-          <span>
-            {filtered.length.toLocaleString()} book{filtered.length === 1 ? '' : 's'}
+      {filtered.length.toLocaleString()} book{filtered.length === 1 ? '' : 's'}
           </span>
           {touched && (
             <button type="button" onClick={reset} className="cat-reset">
@@ -285,6 +302,7 @@ export function CatalogFilters({ books }: CatalogFiltersProps) {
           return (
             <section
               key={s.slug}
+              id={'shelf-' + s.slug}
               className="shelf"
               style={{ ['--series' as string]: s.color }}
               aria-label={s.name}
@@ -293,7 +311,8 @@ export function CatalogFilters({ books }: CatalogFiltersProps) {
                 <span className="shelf-no">{String(s.no).padStart(2, '0')}</span>
                 <h2 className="shelf-name">{s.name}</h2>
                 <span className="shelf-count">
-                  {s.books.length} book{s.books.length === 1 ? '' : 's'}
+                  {s.books.length} titles listed
+                  {typeof seriesAvailability[s.slug] === 'number' && ` · ${seriesAvailability[s.slug]} released`}
                 </span>
               </header>
 
@@ -304,13 +323,18 @@ export function CatalogFilters({ books }: CatalogFiltersProps) {
               </div>
 
               {rest > 0 && (
-                <button
-                  type="button"
+                <a
+                  href={'/books?series=' + encodeURIComponent(s.slug)}
                   className="shelf-more"
-                  onClick={() => setOpened((o) => ({ ...o, [s.slug]: true }))}
+                  onClick={(event) => {
+                    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+                    event.preventDefault();
+                    setOpened((current) => ({ ...current, [s.slug]: true }));
+                    requestAnimationFrame(() => document.getElementById('shelf-' + s.slug)?.querySelector<HTMLAnchorElement>('a')?.focus());
+                  }}
                 >
                   Show all {s.books.length} <span aria-hidden>↓</span>
-                </button>
+                </a>
               )}
             </section>
           );
@@ -323,11 +347,13 @@ export function CatalogFilters({ books }: CatalogFiltersProps) {
 }
 
 function Select<T extends string>({
+  name,
   label,
   value,
   onChange,
   children,
 }: {
+  name: string;
   label: string;
   value: T;
   onChange: (v: T) => void;
@@ -336,7 +362,7 @@ function Select<T extends string>({
   return (
     <label className="cat-field">
       <span>{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value as T)}>
+      <select name={name} value={value} onChange={(e) => onChange(e.target.value as T)}>
         {children}
       </select>
     </label>

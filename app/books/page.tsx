@@ -1,10 +1,11 @@
 import { PageShell } from '@/components/PageShell';
 import { CatalogFilters } from '@/components/CatalogFilters';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
-import { getCatalog, getPageSeo } from '@/lib/api';
+import { getCatalog, getPageSeo, getSeriesList } from '@/lib/api';
 import { buildMetadata, fallbackPageSchema, collectionPageSchema } from '@/lib/seo';
 import { empty } from '@/lib/voice';
 import { catalogFacts } from '@/lib/catalogFacts';
+import { catalogSelection } from '@/lib/catalogSelection';
 
 export const metadata = buildMetadata({
   title: 'All books — Apex Flow Publishing House',
@@ -28,17 +29,30 @@ export const revalidate = 300;
  * and the books start immediately. Everything below is shelved by series in
  * CatalogFilters.
  */
-export default async function BooksPage() {
-  const [catalog, seo] = await Promise.all([
+export default async function BooksPage({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const [catalog, seo, seriesData, search] = await Promise.all([
     // No limit — getCatalog reads the backend's own `total` and fetches all of
     // them. Passing 200 here is what kept 436 of the 636 books off this page.
     getCatalog(),
     getPageSeo('/books'),
+    getSeriesList(),
+    searchParams,
   ]);
 
   const books = catalog?.books ?? [];
   const facts = catalogFacts(books);
   const seriesCount = facts.seriesCount;
+  const seriesAvailability = Object.fromEntries(
+    (seriesData?.series ?? []).map((series) => [series.slug, series.books_available]),
+  );
+  const values = new URLSearchParams();
+  for (const [key, value] of Object.entries(search)) {
+    if (typeof value === 'string') values.set(key, value);
+    else if (value?.[0]) values.set(key, value[0]);
+  }
+  const initial = catalogSelection(values, books.map((book) => book.series_slug));
 
   /* Audited live: this page carried only Organization/Person/WebPage. 636
    * books listed and no ItemList, CollectionPage or BreadcrumbList — an engine
@@ -76,7 +90,7 @@ export default async function BooksPage() {
             {empty.catalogColdBackend}
           </p>
         ) : (
-          <CatalogFilters books={books} />
+          <CatalogFilters key={JSON.stringify(initial)} books={books} initial={initial} seriesAvailability={seriesAvailability} />
         )}
       </section>
     </PageShell>

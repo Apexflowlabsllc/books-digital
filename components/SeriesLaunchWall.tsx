@@ -6,7 +6,7 @@ import type { SeriesSummary } from '@/lib/types';
 import { coverImageProps } from '@/lib/coverImage';
 
 type Shelf = Pick<SeriesSummary, 'slug' | 'name' | 'color_hex' | 'short_desc' | 'books_available'> & {
-  planned: number;
+  planned: number | null;
   books: { slug: string; title: string; cover: string }[];
 };
 
@@ -61,9 +61,9 @@ export function SeriesLaunchWall({ shelves }: { shelves: Shelf[] }) {
               <a
                 href={`/series/${shelf.slug}`}
                 className="wall-series-link"
-                aria-expanded={open === shelf.slug}
-                aria-controls="series-preview"
-                onClick={(event) => show(event, shelf.slug)}
+                aria-expanded={shelf.books.length ? open === shelf.slug : undefined}
+                aria-controls={shelf.books.length ? 'series-preview' : undefined}
+                onClick={shelf.books.length ? (event) => show(event, shelf.slug) : undefined}
                 onKeyDown={onKeyDown}
               >
                 <span className="wall-book" aria-hidden="true">
@@ -77,7 +77,7 @@ export function SeriesLaunchWall({ shelves }: { shelves: Shelf[] }) {
                 </span>
                 <span className="shelf-cap">
                   <span className="shelf-cap-name">{shelf.name}</span>
-                  <span className="shelf-cap-count">{shelf.books_available} of {shelf.planned} available</span>
+                  <span className="shelf-cap-count">{shelf.books_available}{shelf.planned ? ' of ' + shelf.planned : ''} available</span>
                 </span>
               </a>
             </li>

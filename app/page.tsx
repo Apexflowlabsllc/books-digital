@@ -14,7 +14,7 @@ export async function generateMetadata() {
   const facts = catalogFacts(catalog?.books ?? []);
   return buildMetadata({
     title: 'Apex Flow Publishing House | 90-Day Action Books',
-    description: `${facts.titlesAvailable} books live now, more releasing book by book. Every one a real 90-day course. Pick your fight and the shelf opens.`,
+    description: catalog?.books.length ? `${facts.titlesAvailable} books live now, more releasing book by book. Every one a real 90-day course. Pick your fight and the shelf opens.` : undefined,
     path: '/',
   });
 }
@@ -60,7 +60,10 @@ export default async function HomePage() {
         <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:gap-12 lg:grid-cols-[1.05fr_.95fr]">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.36em] text-accent">
-            {facts.seriesCount} series · {facts.titlesAvailable.toLocaleString()} available now · {facts.titlesPlanned.toLocaleString()}-title programme
+            {facts.seriesCount || series.length || 12} series
+            {facts.titlesPlanned > 0 && (
+              <> · {facts.titlesAvailable.toLocaleString()} available now · {facts.titlesPlanned.toLocaleString()}-title programme</>
+            )}
           </p>
 
           <h1 className="mt-6 font-display text-[clamp(44px,8vw,104px)] font-light leading-[0.94] tracking-[-0.04em] text-ink">
@@ -82,7 +85,9 @@ export default async function HomePage() {
               href="/books"
               className="rounded-sm bg-accent px-7 py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-bg"
             >
-              See all {facts.titlesAvailable.toLocaleString()} books
+              {facts.titlesAvailable > 0
+                ? 'See all ' + facts.titlesAvailable.toLocaleString() + ' books'
+                : 'Browse all books'}
             </a>
             <a
               href="#read-sample"

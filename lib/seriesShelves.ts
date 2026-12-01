@@ -10,7 +10,7 @@ export function seriesShelves(series: SeriesSummary[], books: BookSummary[]) {
       color_hex: entry.color_hex,
       short_desc: entry.short_desc,
       books_available: entry.books_available,
-      planned: Math.max(entry.book_count, titles.length),
+      planned: titles.length ? Math.max(entry.book_count, titles.length) : null,
       books: titles.slice(0, 8).map((book) => ({
         slug: book.slug,
         title: book.title,

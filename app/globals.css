@@ -1470,7 +1470,8 @@ html:has(.mobile-menu[open], .concierge-dialog[open]) { overflow: hidden; }
 .cat-field > label, .cat-count, .shelf-count, .tile-price, .concept-kicker { color: #b9ae9f; }
 .shelf-slot:focus-within { z-index: 5; }
 @media (max-width: 767px) {
-  :is([class*="text-[9"], [class*="text-[10"], [class*="text-[11"], .eyebrow, .eyebrow-rail,
+  .cta-primary, .cta-secondary { min-height: 44px; }
+  :is(.cta-primary, .cta-secondary, [class*="text-[9"], [class*="text-[10"], [class*="text-[11"], .eyebrow, .eyebrow-rail,
       .cat-field > label, .shelf-count, .shelf-more, .tile-price, .concept-kicker, .series-cta, .series-close) {
     font-size: .75rem;
   }

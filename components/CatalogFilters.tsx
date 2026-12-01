@@ -139,83 +139,90 @@ export function CatalogFilters({ books, initial, seriesAvailability }: CatalogFi
         * this reads the sentence, names the thing, and puts the right shelf
         * underneath it. */}
       <form action="/books" method="get" onSubmit={(event) => event.preventDefault()}>
-      <div className="finder">
-        <label className="finder-label" htmlFor="problem">
-          What are you actually dealing with?
-        </label>
-        <div className="finder-box">
-          <svg className="finder-icon" viewBox="0 0 24 24" aria-hidden>
-            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="1.7" />
-            <path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-          </svg>
-          <input
-            ref={searchInput}
-            id="problem"
-            name="q"
-            maxLength={160}
-            type="search"
-            value={q}
-            onChange={(e) => change('q', e.target.value)}
-            placeholder="Say it the way you would say it out loud…"
-            autoComplete="off"
-            spellCheck={false}
-          />
-          {searching && (
-            <button type="button" className="finder-clear" onClick={() => { change('q', ''); searchInput.current?.focus(); }} aria-label="Clear search">
-              ✕
-            </button>
+        <div className="finder">
+          <label className="finder-label" htmlFor="problem">
+            What are you actually dealing with?
+          </label>
+          <div className="finder-box">
+            <svg className="finder-icon" viewBox="0 0 24 24" aria-hidden>
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="1.7" />
+              <path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+            <input
+              ref={searchInput}
+              id="problem"
+              name="q"
+              maxLength={160}
+              type="search"
+              value={q}
+              onChange={(e) => change('q', e.target.value)}
+              placeholder="Say it the way you would say it out loud…"
+              autoComplete="off"
+              spellCheck={false}
+            />
+            {searching && (
+              <button type="button" className="finder-clear" onClick={() => { change('q', ''); searchInput.current?.focus(); }} aria-label="Clear search">
+                ✕
+              </button>
+            )}
+          </div>
+          {!searching && (
+            <div className="finder-chips">
+              {STARTER_PROBLEMS.map((p) => (
+                <button key={p} type="button" className="say-chip" onClick={() => { change('q', p); searchInput.current?.focus(); }}>
+                  {p}
+                </button>
+              ))}
+            </div>
           )}
         </div>
-        {!searching && (
-          <div className="finder-chips">
-            {STARTER_PROBLEMS.map((p) => (
-              <button key={p} type="button" className="say-chip" onClick={() => { change('q', p); searchInput.current?.focus(); }}>
-                {p}
-              </button>
-            ))}
+
+        {/* ── the controls, on one quiet line ─────────────────────────── */}
+        <div className="cat-bar">
+          <Select name="series" label="Series" value={series} onChange={(value) => change('series', value)}>
+            <option value="all">All {seriesOptions.length} series</option>
+            {[...seriesOptions]
+              .sort((a, b) => a[1].localeCompare(b[1]))
+              .map(([slug, name]) => (
+                <option key={slug} value={slug}>
+                  {name}
+                </option>
+              ))}
+          </Select>
+
+          <Select name="wave" label="Wave" value={wave} onChange={(value) => change('wave', value)}>
+            <option value="all">All waves</option>
+            <option value="1">I — Foundation</option>
+            <option value="2">II — Pressure</option>
+            <option value="3">III — Edge</option>
+            <option value="4">IV — Apex</option>
+          </Select>
+
+          <Select name="format" label="Format" value={format} onChange={(value) => change('format', value)}>
+            <option value="all">All formats</option>
+            <option value="ebook">eBook</option>
+            <option value="paperback">Paperback</option>
+            <option value="hardcover">Hardcover</option>
+            <option value="audiobook">Audiobook</option>
+          </Select>
+
+          <Select name="voice" label="Intensity" value={voice} onChange={(value) => change('voice', value)}>
+            <option value="all">Any intensity</option>
+            <option value="low">Low</option>
+            <option value="medium">Mid</option>
+            <option value="high">High</option>
+          </Select>
+
+          <div className="cat-count">
+            <span aria-live="polite">{(found?.books.length ?? filtered.length).toLocaleString()} titles listed</span>
+            {touched && (
+              <a href="/books" onClick={(event) => { event.preventDefault(); reset(); }} className="cat-reset">
+                Clear filters
+              </a>
+            )}
           </div>
-        )}
-      </div>
-
-      {/* ── the controls, on one quiet line ─────────────────────────── */}
-      <div className="cat-bar">
-        <Select name="series" label="Series" value={series} onChange={(value) => change('series', value)}>
-          <option value="all">All {seriesOptions.length} series</option>
-          {[...seriesOptions]
-            .sort((a, b) => a[1].localeCompare(b[1]))
-            .map(([slug, name]) => (
-              <option key={slug} value={slug}>
-                {name}
-              </option>
-            ))}
-        </Select>
-
-        <Select name="wave" label="Wave" value={wave} onChange={(value) => change('wave', value)}>
-          <option value="all">All waves</option>
-          <option value="1">I — Foundation</option>
-          <option value="2">II — Pressure</option>
-          <option value="3">III — Edge</option>
-          <option value="4">IV — Apex</option>
-        </Select>
-
-        <Select name="format" label="Format" value={format} onChange={(value) => change('format', value)}>
-          <option value="all">All formats</option>
-          <option value="ebook">eBook</option>
-          <option value="paperback">Paperback</option>
-          <option value="hardcover">Hardcover</option>
-          <option value="audiobook">Audiobook</option>
-        </Select>
-
-        <Select name="voice" label="Intensity" value={voice} onChange={(value) => change('voice', value)}>
-          <option value="all">Any intensity</option>
-          <option value="low">Low</option>
-          <option value="medium">Mid</option>
-          <option value="high">High</option>
-        </Select>
-
-        <div className="cat-count">
-          <span>
-              <noscript>
+        </div>
+        <noscript>
           <style>{'.finder-clear, .finder-chips, .concept-also { display: none }'}</style>
           <button type="submit" className="cta-primary mb-4">Search and filter</button>
         </noscript>
@@ -279,16 +286,6 @@ export function CatalogFilters({ books, initial, seriesAvailability }: CatalogFi
         </div>
       ) : (
         <>
-      {filtered.length.toLocaleString()} book{filtered.length === 1 ? '' : 's'}
-          </span>
-          {touched && (
-            <button type="button" onClick={reset} className="cat-reset">
-              Clear
-            </button>
-          )}
-        </div>
-      </div>
-
       {filtered.length === 0 ? (
         <p className="border border-line bg-bg-subtle p-8 text-sm text-ink-dim">
           {empty.catalogNoMatch}

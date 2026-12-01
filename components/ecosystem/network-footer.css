@@ -135,6 +135,3 @@
   .afl-network-footer [data-afl-part="directory"] { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Apex Flow Shield badge: the turning skull marks the link to the network's security site. */
-.afl-network-footer a[href="https://shield.apexflowlabs.com"]{display:inline-flex;align-items:center;gap:8px}
-@media (prefers-reduced-motion:reduce){

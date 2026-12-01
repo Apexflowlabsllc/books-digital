@@ -7,6 +7,7 @@ import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
 import { TERM_COUNT, PHRASE_COUNT } from '@/lib/encyclopedia';
 import { FORMAT_LABEL, FORMAT_NOTE, FORMAT_ORDER } from '@/lib/pricing';
 import { catalogFacts } from '@/lib/catalogFacts';
+import { imageProxy } from '@/lib/utils';
 
 export async function generateMetadata() {
   const catalog = await getCatalog();
@@ -48,8 +49,22 @@ export default async function HomePage() {
   ]);
 
   const series = seriesData?.series ?? [];
-  const totalBooks = catalog?.total ?? series.reduce((n, s) => n + s.book_count, 0);
-  const numbers = Object.fromEntries(series.map((s, i) => [s.slug, i + 1]));
+  const shelves = series.map((entry) => {
+    const books = (catalog?.books ?? []).filter((book) => book.series_slug === entry.slug);
+    return {
+      slug: entry.slug,
+      name: entry.name,
+      color_hex: entry.color_hex,
+      short_desc: entry.short_desc,
+      books_available: entry.books_available,
+      planned: Math.max(entry.book_count, books.length),
+      books: books.slice(0, 8).map((book) => ({
+        slug: book.slug,
+        title: book.title,
+        cover: imageProxy(book.cover_r2_key),
+      })),
+    };
+  });
   /* PLANNED vs AVAILABLE. The site said "636 books" everywhere while 252 of
    * them cannot be bought. Both numbers are real and both get said; the big
    * one is never allowed to stand in for the small one. */
@@ -126,10 +141,10 @@ export default async function HomePage() {
             <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-10">
               <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">The wall</h2>
               <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-dim">
-                Tap a series and stand back
+                Choose a series to browse
               </span>
             </div>
-            <SeriesLaunchWall series={series} numbers={numbers} />
+            <SeriesLaunchWall shelves={shelves} />
           </div>
         </section>
       )}

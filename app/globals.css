@@ -1422,3 +1422,18 @@ html:has(.mobile-menu[open], .concierge-dialog[open]) { overflow: hidden; }
   border-radius: 1.5rem;
 }
 .concierge-dialog::backdrop { background-color: rgba(0, 0, 0, .65); }
+
+.wall-series-link { display: grid; justify-items: center; gap: .75rem; text-decoration: none; }
+.wall-series-link:focus-visible { outline: 2px solid #f2eee6; outline-offset: 3px; }
+.wall-series-link:hover .wb-3d,
+.wall-series-link:focus-visible .wb-3d { transform: rotateY(12deg); }
+.wall-series-link .shelf-cap-name { white-space: normal; max-width: 10ch; }
+.wall-series-link .shelf-cap-count { color: #d4c9b7; font-size: .75rem; letter-spacing: .025em; }
+.wb-front img { width: 100%; height: 100%; object-fit: cover; }
+.series-panel[hidden] { display: none; }
+.series-panel:focus { outline: 2px solid #f2eee6; outline-offset: -2px; }
+.series-close, .series-cta { min-height: 44px; }
+.series-shelf .shelf-item img { width: 100%; height: auto; }
+@media (max-width: 1199px) {
+  .series-rail { overflow-x: auto; justify-content: flex-start; padding-inline: .5rem; }
+}

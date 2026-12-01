@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { User as UserIcon, LogOut } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
 
 interface NavUserMenuProps {
   email: string;
@@ -14,6 +13,7 @@ export function NavUserMenu({ email }: NavUserMenuProps) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -35,11 +35,19 @@ export function NavUserMenu({ email }: NavUserMenuProps) {
   const signOut = async () => {
     if (busy) return;
     setBusy(true);
-    const supabase = createClient();
-    await supabase.auth.signOut();
-    setOpen(false);
-    router.push('/');
-    router.refresh();
+    setError(false);
+    try {
+      const { createClient } = await import('@/lib/supabase/client');
+      const { error } = await createClient().auth.signOut();
+      if (error) throw error;
+      setOpen(false);
+      router.push('/');
+      router.refresh();
+    } catch {
+      setError(true);
+    } finally {
+      setBusy(false);
+    }
   };
 
   const initial = email.charAt(0).toUpperCase();
@@ -87,6 +95,7 @@ export function NavUserMenu({ email }: NavUserMenuProps) {
             <LogOut className="h-4 w-4 text-accent" aria-hidden />
             <span>{busy ? 'Signing out…' : 'Sign out'}</span>
           </button>
+          {error && <p role="alert" className="px-3 py-2 text-sm text-cream">Sign-out failed. Try again.</p>}
         </div>
       )}
     </div>

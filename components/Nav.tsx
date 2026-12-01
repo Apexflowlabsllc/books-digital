@@ -51,10 +51,10 @@ export function Nav({ userEmail, accountMenu }: NavProps = {}) {
   return (
     <>
       <header
-        className="sticky top-0 z-40 border-b border-[rgba(217,204,140,0.18)] backdrop-blur-xl"
+        className="sticky top-0 z-40 border-b border-[rgba(217,204,140,0.18)]"
         style={{
           background:
-            'linear-gradient(180deg, rgba(0, 20, 40, 0.65) 0%, rgba(8, 6, 4, 0.55) 100%)',
+            'linear-gradient(180deg, rgba(5, 20, 33, 0.98) 0%, rgba(13, 10, 8, 0.98) 100%)',
         }}
       >
         <div

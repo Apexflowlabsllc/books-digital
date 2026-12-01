@@ -5,7 +5,7 @@
  */
 
 export const LAUNCH = {
-  active: true,
+  active: false,
   code: 'APEX30',
   percent: 30,
   headline: 'Launch Week — 30% off everything.',

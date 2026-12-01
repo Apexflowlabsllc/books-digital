@@ -14,14 +14,8 @@ const Cursor = dynamic(() => import('@/components/Cursor').then((m) => m.Cursor)
 import { BackgroundLoader } from '@/components/BackgroundLoader';
 import { TactileRipple } from '@/components/TactileRipple';
 import { FoilTracker } from '@/components/FoilTracker';
-import { LaunchBanner } from '@/components/LaunchBanner';
 
 const BooksConcierge = dynamic(() => import('@/components/BooksConcierge').then((m) => m.BooksConcierge));
-const ExitIntentModalTrigger = dynamic(() =>
-  import('@/components/EmailCaptureModal').then((m) => m.ExitIntentModalTrigger),
-);
-const LaunchModal = dynamic(() => import('@/components/LaunchModal').then((m) => m.LaunchModal));
-const LaunchPill = dynamic(() => import('@/components/LaunchPill').then((m) => m.LaunchPill));
 import './globals.css';
 
 const geist = Geist({
@@ -112,22 +106,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SmoothScroll />
           <Cursor />
         </DeferUntilIdle>
-        {/* Launch-week promo bar — sits above everything else; dismiss
-            persists per browser via localStorage. */}
-        <LaunchBanner />
         {children}
         <DeferUntilIdle>
           <BooksConcierge />
-          <ExitIntentModalTrigger />
-        </DeferUntilIdle>
-        {/* Launch-week promo modal — auto-opens once per browser ~3.5s
-            after the user lands. Dismiss persists via localStorage,
-            but the floating LaunchPill re-opens it on demand. */}
-        <DeferUntilIdle>
-          <LaunchModal />
-          {/* Persistent floating pill bottom-left — opens the modal
-              anytime, shows live countdown. */}
-          <LaunchPill />
         </DeferUntilIdle>
         {/* Apex Flow Arcade: the Play button (four free games, one score, one Apex ID), lifted so it clears the sale pill in this corner. Loads after the page is idle. */}
         <Script src="/pulse-status.js" strategy="afterInteractive" />

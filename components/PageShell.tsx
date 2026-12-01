@@ -39,8 +39,9 @@ export async function PageShell({ children, className, seriesColor }: PageShellP
       className={cn('flex min-h-screen flex-col', className)}
       style={seriesColor ? ({ '--series-color': seriesColor } as React.CSSProperties) : undefined}
     >
+      <a href="#main-content" className="skip-link">Skip to content</a>
       <Nav userEmail={userEmail} />
-      <main className="flex-1">{children}</main>
+      <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
       <AuthorityFooter />
       <Footer />
     </div>

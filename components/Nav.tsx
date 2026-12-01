@@ -1,11 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import { Gift, Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { LAUNCH } from '@/lib/launch';
-import { EmailCaptureModal } from './EmailCaptureModal';
 import { NavUserMenu } from './auth/NavUserMenu';
 
 interface NavProps {
@@ -25,17 +23,27 @@ const LINKS = [
 ];
 
 export function Nav({ userEmail }: NavProps = {}) {
-  const [modalOpen, setModalOpen] = useState(false);
+  const drawerRef = useRef<HTMLDialogElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Lock body scroll when the mobile drawer is open
+  function openMenu() {
+    drawerRef.current?.showModal();
+    setMenuOpen(true);
+  }
+
+  function closeMenu() {
+    drawerRef.current?.close();
+  }
+
   useEffect(() => {
-    if (typeof document === 'undefined') return;
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) drawerRef.current?.close();
     };
-  }, [menuOpen]);
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, []);
 
   return (
     <>
@@ -68,14 +76,14 @@ export function Nav({ userEmail }: NavProps = {}) {
           </Link>
 
           {/* Desktop nav */}
-          <nav aria-label="Primary" className="hidden md:block">
-            <ul className="flex items-center gap-7">
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-5">
               {LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     className={cn(
-                      'group relative inline-flex min-h-[24px] items-center py-2 font-mono text-[10px] uppercase tracking-[0.3em] text-ink-dim transition-colors hover:text-accent',
+                      'group relative inline-flex min-h-11 items-center py-2 font-mono text-xs uppercase tracking-[0.3em] text-ink-dim transition-colors hover:text-accent',
                     )}
                   >
                     {link.label}
@@ -90,26 +98,15 @@ export function Nav({ userEmail }: NavProps = {}) {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Desktop-only CTAs */}
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              className="cta-primary hidden md:inline-flex"
-              data-cursor-label="Open"
-            >
-              <Gift className="h-3.5 w-3.5" aria-hidden />
-              <span>{LAUNCH.shortLabel}</span>
-            </button>
-
             {userEmail ? (
-              <div className="hidden md:block">
+              <div className="hidden lg:block">
                 <NavUserMenu email={userEmail} />
               </div>
             ) : (
-              <div className="hidden md:flex items-center gap-3">
+              <div className="hidden lg:flex items-center gap-3">
                 <Link
                   href="/sign-in"
-                  className="inline-flex min-h-[24px] items-center py-2 font-mono text-[10px] uppercase tracking-[0.3em] text-ink-dim transition-colors hover:text-accent"
+                  className="inline-flex min-h-11 items-center py-2 font-mono text-xs uppercase tracking-[0.3em] text-ink-dim transition-colors hover:text-accent"
                 >
                   Sign in
                 </Link>
@@ -126,62 +123,55 @@ export function Nav({ userEmail }: NavProps = {}) {
             {/* Hamburger — mobile only */}
             <button
               type="button"
-              onClick={() => setMenuOpen(true)}
+              ref={menuButton}
+              onClick={openMenu}
               aria-label="Open menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="md:hidden flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(217,204,140,0.35)] bg-[#001428]/60 backdrop-blur-sm transition-colors hover:border-accent hover:bg-[#4A5C44]/40"
+              className="mobile-menu-trigger lg:hidden flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(217,204,140,0.35)] bg-[#001428]/60 backdrop-blur-sm transition-colors hover:border-accent hover:bg-[#4A5C44]/40"
             >
               <Menu className="h-5 w-5 text-accent" strokeWidth={2} />
             </button>
           </div>
         </div>
+        <noscript>
+          <style>{'.mobile-menu-trigger { display: none }'}</style>
+          <details className="container-x lg:hidden">
+            <summary className="flex min-h-11 cursor-pointer items-center text-accent">Menu</summary>
+            <nav aria-label="Primary mobile">
+              <ul className="pb-3">
+                {LINKS.map((link) => (
+                  <li key={link.href}><a className="flex min-h-11 items-center" href={link.href}>{link.label}</a></li>
+                ))}
+                <li><a className="flex min-h-11 items-center" href={userEmail ? '/account' : '/sign-in'}>{userEmail ? 'Your account' : 'Sign in'}</a></li>
+                {!userEmail && <li><a className="flex min-h-11 items-center" href="/sign-up">Sign up</a></li>}
+              </ul>
+            </nav>
+          </details>
+        </noscript>
       </header>
 
-      {/* Mobile drawer */}
-      {/* `inert` alongside aria-hidden: opacity-0 still leaves every link in
-        * the tab order, so a keyboard user tabbed into a drawer they could not
-        * see. Lighthouse flags exactly this as aria-hidden-focus. */}
-      <div
+      <dialog
         id="mobile-menu"
-        aria-hidden={!menuOpen}
-        inert={!menuOpen}
-        className={cn(
-          'fixed inset-0 z-50 md:hidden transition-opacity duration-300',
-          menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0',
-        )}
+        ref={drawerRef}
+        aria-label="The library menu"
+        onClose={() => {
+          setMenuOpen(false);
+          if (menuButton.current?.getClientRects().length) menuButton.current.focus();
+        }}
+        className="mobile-menu lg:hidden"
       >
-        {/* Scrim */}
-        <button
-          type="button"
-          aria-label="Close menu"
-          onClick={() => setMenuOpen(false)}
-          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-        />
-
-        {/* Drawer panel */}
-        <aside
-          className={cn(
-            'absolute right-0 top-0 flex h-full w-[88%] max-w-sm flex-col border-l border-[rgba(217,204,140,0.25)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
-            menuOpen ? 'translate-x-0' : 'translate-x-full',
-          )}
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(0, 20, 40, 0.95) 0%, rgba(8, 6, 4, 0.96) 100%)',
-            backdropFilter: 'blur(20px)',
-            WebkitBackdropFilter: 'blur(20px)',
-            boxShadow: '-30px 0 60px -10px rgba(0, 0, 0, 0.7)',
-          }}
-        >
+        <aside className="flex h-full flex-col bg-gradient-to-b from-[#001428] to-[#080604]">
           <div className="flex items-center justify-between border-b border-[rgba(217,204,140,0.2)] px-6 py-5">
-            <span className="font-mono text-[10px] uppercase tracking-[0.4em] text-accent/80">
+            <span className="font-mono text-xs uppercase tracking-[0.4em] text-accent/80">
               The library · Menu
             </span>
             <button
               type="button"
               aria-label="Close menu"
-              onClick={() => setMenuOpen(false)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(217,204,140,0.35)] bg-[#001428]/40 transition-colors hover:border-accent hover:bg-[#4A5C44]/40"
+              onClick={closeMenu}
+              autoFocus
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(217,204,140,0.35)] bg-[#001428]/40 transition-colors hover:border-accent hover:bg-[#4A5C44]/40"
             >
               <X className="h-5 w-5 text-accent" strokeWidth={2} />
             </button>
@@ -193,11 +183,11 @@ export function Nav({ userEmail }: NavProps = {}) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={closeMenu}
                     className="group flex items-center justify-between border-b border-[rgba(217,204,140,0.08)] py-4 transition-colors hover:border-accent/40"
                   >
                     <span className="flex items-center gap-4">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-accent/60">
+                      <span className="font-mono text-xs uppercase tracking-[0.35em] text-accent/60">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span className="font-display text-[1.4rem] font-light text-cream transition-colors group-hover:text-accent">
@@ -216,12 +206,12 @@ export function Nav({ userEmail }: NavProps = {}) {
           <div className="flex flex-col gap-3 border-t border-[rgba(217,204,140,0.2)] px-6 py-6">
             {userEmail ? (
               <>
-                <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-accent/70">
+                <p className="font-mono text-xs uppercase tracking-[0.35em] text-accent/70">
                   Signed in · {userEmail}
                 </p>
                 <Link
                   href="/account"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={closeMenu}
                   className="cta-primary w-full justify-center"
                 >
                   <span>Your account</span>
@@ -231,41 +221,23 @@ export function Nav({ userEmail }: NavProps = {}) {
               <div className="grid grid-cols-2 gap-3">
                 <Link
                   href="/sign-in"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={closeMenu}
                   className="cta-secondary w-full justify-center"
                 >
                   <span>Sign in</span>
                 </Link>
                 <Link
                   href="/sign-up"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={closeMenu}
                   className="cta-primary w-full justify-center"
                 >
                   <span>Sign up</span>
                 </Link>
               </div>
             )}
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false);
-                setModalOpen(true);
-              }}
-              className="cta-secondary w-full justify-center"
-              data-cursor-label="Open"
-            >
-              <Gift className="h-3.5 w-3.5" aria-hidden />
-              <span>{LAUNCH.percent}% off with {LAUNCH.code}</span>
-            </button>
           </div>
         </aside>
-      </div>
-
-      <EmailCaptureModal
-        open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        source="nav-15off"
-      />
+      </dialog>
     </>
   );
 }

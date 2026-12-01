@@ -44,7 +44,7 @@ export function Reveal({
   return (
     <MotionTag
       className={className}
-      initial="hidden"
+      initial={false}
       whileInView="show"
       viewport={{ once, amount }}
       transition={{ delay }}
@@ -73,7 +73,7 @@ export function RevealStagger({
   return (
     <motion.div
       className={className}
-      initial="hidden"
+      initial={false}
       whileInView="show"
       viewport={{ once: true, amount }}
       variants={{

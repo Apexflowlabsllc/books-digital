@@ -1378,3 +1378,32 @@ code, pre, kbd, samp, .font-mono {
   margin-block:-4px;
   min-height:24px;
 }
+
+/* Native dialogs enter the top layer above the sticky masthead. */
+.mobile-menu {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(88%, 24rem);
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid rgba(217, 204, 140, .25);
+  color: inherit;
+}
+.mobile-menu::backdrop { background: rgba(0, 0, 0, .65); }
+html:has(.mobile-menu[open], .concierge-dialog[open]) { overflow: hidden; }
+.skip-link {
+  position: fixed;
+  z-index: 60;
+  top: .5rem;
+  left: .5rem;
+  padding: .75rem 1rem;
+  color: #080604;
+  background: #f2eee6;
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: none; }
+#main-content { scroll-margin-top: 4.5rem; }

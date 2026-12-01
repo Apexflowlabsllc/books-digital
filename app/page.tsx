@@ -21,10 +21,6 @@ export async function generateMetadata() {
 
 export const revalidate = 300;
 
-/** Covers come straight from the public bucket, resized on the fly. */
-const COVER_BASE =
-  'https://rleowvglnvbraslessch.supabase.co/storage/v1/render/image/public/book-assets';
-
 /**
  * THE HOME PAGE.
  *
@@ -69,15 +65,14 @@ export default async function HomePage() {
    * them cannot be bought. Both numbers are real and both get said; the big
    * one is never allowed to stand in for the small one. */
   const facts = catalogFacts(catalog?.books ?? []);
-  const firstSeries = series[0];
 
   return (
     <PageShell>
       <JsonLdSchema bundle={seo} fallback={fallbackPageSchema('/', 'Apex Flow Publishing House')} />
 
       {/* ── THE OPENING ─────────────────────────────────────────────── */}
-      <section className="relative z-10 px-6 pt-16 pb-8 sm:pt-24">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_.95fr]">
+      <section className="relative z-10 px-6 pb-8 pt-8 sm:pt-24">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:gap-12 lg:grid-cols-[1.05fr_.95fr]">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.36em] text-accent">
             {facts.seriesCount} series · {facts.titlesAvailable.toLocaleString()} available now · {facts.titlesPlanned.toLocaleString()}-title programme
@@ -97,7 +92,7 @@ export default async function HomePage() {
             numbered, and built to be used on the days you least feel like it.
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             <a
               href="/books"
               className="rounded-sm bg-accent px-7 py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-bg"
@@ -117,17 +112,7 @@ export default async function HomePage() {
           </p>
         </div>
 
-        {/* A book you can actually pick up. Real CSS 3D — six faces, the cover
-          * wrapping the front, a spine, and a page block. It idles with a slow
-          * turn until touched, which is how a visitor learns it is grabbable. */}
-        {firstSeries && (
-          <RotatingBook
-            wrapUrl={`${COVER_BASE}/s01_b01/cover_wrap.jpg?width=700&resize=contain&quality=80`}
-            title={firstSeries.name}
-            seriesLabel={`Series 1 · Book 01`}
-            accent={firstSeries.color_hex}
-          />
-        )}
+        <RotatingBook />
         </div>
       </section>
 

@@ -47,14 +47,14 @@ export function Hero({ eyebrow, title, body, primary, secondary }: HeroProps) {
             className="mt-12 flex flex-col gap-3 sm:flex-row"
           >
             {primary ? (
-                <Link href={primary.href} className="cta-primary" data-cursor-label="Go">
-                  <span>{primary.label}</span>
-                </Link>
+              <Link href={primary.href} className="cta-primary" data-cursor-label="Go">
+                <span>{primary.label}</span>
+              </Link>
             ) : null}
             {secondary ? (
-                <Link href={secondary.href} className="cta-secondary" data-cursor-label="Browse">
-                  <span>{secondary.label}</span>
-                </Link>
+              <Link href={secondary.href} className="cta-secondary" data-cursor-label="Browse">
+                <span>{secondary.label}</span>
+              </Link>
             ) : null}
           </div>
         )}

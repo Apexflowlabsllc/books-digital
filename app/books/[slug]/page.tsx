@@ -24,7 +24,6 @@ import {
 } from '@/lib/seo';
 import { SHOW_PODCAST_VIDEO_ON_BOOK } from '@/lib/flags';
 import { getClusterBySlug, isClusterSlug } from '@/lib/clusters';
-import { LAUNCH } from '@/lib/launch';
 import { isComingSoonBook } from '@/lib/series-status';
 import { imageProxy, intensityGlyphs, waveLabel } from '@/lib/utils';
 
@@ -157,12 +156,6 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
         </div>
 
         <div>
-          {LAUNCH.active ? (
-            <div className="mb-4 inline-flex items-center gap-2 border border-accent/60 bg-bg-subtle px-3 py-1 font-mono text-[10px] uppercase tracking-[0.28em] text-accent">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-              <span>Launch week · {LAUNCH.percent}% off · code {LAUNCH.code}</span>
-            </div>
-          ) : null}
           <p className="eyebrow mb-4 text-series">
             {book.series_name} · Book {book.book_number} · {waveLabel(book.wave)}
           </p>
@@ -181,11 +174,17 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
             <span>90 chapters</span>
           </div>
 
-          <p className="mt-6 max-w-prose text-ink whitespace-pre-line">{book.description}</p>
+        </div>
 
-          <div id="buy" className="mt-8 scroll-mt-24">
-            <PriceSelector book={book} />
-          </div>
+        <div id="buy" className="col-span-full min-w-0 scroll-mt-24 md:col-span-1">
+          <h2 className="font-display text-2xl text-ink">Choose an edition</h2>
+          <nav className="my-3 flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="Book previews">
+            <a href="#book-sample" className="inline-flex min-h-11 items-center text-accent underline">Read a sample</a>
+            <a href="#book-audio" className="inline-flex min-h-11 items-center text-accent underline">Hear the preview</a>
+          </nav>
+          <PriceSelector book={book} />
+
+          <p className="mt-8 max-w-prose whitespace-pre-line text-ink">{book.description}</p>
 
           {/* Spiker case-study flag — Master §9 */}
           {book.spiker_case_study_flag ? (
@@ -286,7 +285,7 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
       </section>
 
       {/* Sample chapter excerpt */}
-      <section className="container-x py-16">
+      <section id="book-sample" className="container-x scroll-mt-24 py-16">
         <div className="grid gap-10 md:grid-cols-[3fr_2fr] md:gap-16">
           <article>
             <p className="eyebrow mb-3">Sample</p>

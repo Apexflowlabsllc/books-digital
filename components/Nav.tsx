@@ -5,12 +5,12 @@ import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { NavUserMenu } from './auth/NavUserMenu';
 
 const BooksConcierge = dynamic(() => import('./BooksConcierge').then((module) => module.BooksConcierge));
 
 interface NavProps {
   userEmail?: string | null;
+  accountMenu?: React.ReactNode;
 }
 
 const LINKS = [
@@ -25,7 +25,7 @@ const LINKS = [
   { href: '/pulse', label: 'Pulse' },
 ];
 
-export function Nav({ userEmail }: NavProps = {}) {
+export function Nav({ userEmail, accountMenu }: NavProps = {}) {
   const drawerRef = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -66,7 +66,7 @@ export function Nav({ userEmail }: NavProps = {}) {
           }}
         />
         <div className="container-x relative flex h-16 items-center justify-between">
-          <Link href="/" className="group flex items-center gap-2.5">
+          <Link href="/" prefetch={false} className="group flex items-center gap-2.5">
             <span
               aria-hidden
               className="text-base text-accent transition-transform duration-300 group-hover:rotate-180"
@@ -85,6 +85,7 @@ export function Nav({ userEmail }: NavProps = {}) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    prefetch={false}
                     className={cn(
                       'group relative inline-flex min-h-11 items-center py-2 font-mono text-xs uppercase tracking-[0.3em] text-ink-dim transition-colors hover:text-accent',
                     )}
@@ -103,18 +104,20 @@ export function Nav({ userEmail }: NavProps = {}) {
           <div className="flex items-center gap-2 sm:gap-3">
             {userEmail ? (
               <div className="hidden lg:block">
-                <NavUserMenu email={userEmail} />
+                {accountMenu}
               </div>
             ) : (
               <div className="hidden lg:flex items-center gap-3">
                 <Link
                   href="/sign-in"
+                  prefetch={false}
                   className="inline-flex min-h-11 items-center py-2 font-mono text-xs uppercase tracking-[0.3em] text-ink-dim transition-colors hover:text-accent"
                 >
                   Sign in
                 </Link>
                 <Link
                   href="/sign-up"
+                  prefetch={false}
                   className="cta-secondary inline-flex"
                   data-cursor-label="Open"
                 >
@@ -187,6 +190,7 @@ export function Nav({ userEmail }: NavProps = {}) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    prefetch={false}
                     onClick={closeMenu}
                     className="group flex items-center justify-between border-b border-[rgba(217,204,140,0.08)] py-4 transition-colors hover:border-accent/40"
                   >
@@ -225,6 +229,7 @@ export function Nav({ userEmail }: NavProps = {}) {
               <div className="grid grid-cols-2 gap-3">
                 <Link
                   href="/sign-in"
+                  prefetch={false}
                   onClick={closeMenu}
                   className="cta-secondary w-full justify-center"
                 >
@@ -232,6 +237,7 @@ export function Nav({ userEmail }: NavProps = {}) {
                 </Link>
                 <Link
                   href="/sign-up"
+                  prefetch={false}
                   onClick={closeMenu}
                   className="cta-primary w-full justify-center"
                 >

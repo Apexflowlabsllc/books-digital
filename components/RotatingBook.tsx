@@ -12,6 +12,7 @@ export function RotatingBook() {
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
   function paint() {
+    if (book.current) book.current.dataset.turned = 'true';
     if (frame.current) return;
     frame.current = requestAnimationFrame(() => {
       frame.current = 0;
@@ -65,7 +66,7 @@ export function RotatingBook() {
           <img
             alt="The Discipline Blueprint cover"
             src="/discipline-front-600.webp"
-            srcSet="/discipline-front-240.webp 240w, /discipline-front-600.webp 600w"
+            srcSet="/discipline-front-240.webp 240w, /discipline-front-440.webp 440w, /discipline-front-600.webp 600w"
             sizes="(min-width: 768px) 286px, min(210px, 54vw)"
             width={600}
             height={906}

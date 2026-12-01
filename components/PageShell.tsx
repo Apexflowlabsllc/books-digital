@@ -1,4 +1,5 @@
 import { Nav } from './Nav';
+import { NavUserMenu } from './auth/NavUserMenu';
 import { Footer } from './Footer';
 import { AuthorityFooter } from './AuthorityFooter';
 import { cn } from '@/lib/utils';
@@ -40,7 +41,7 @@ export async function PageShell({ children, className, seriesColor }: PageShellP
       style={seriesColor ? ({ '--series-color': seriesColor } as React.CSSProperties) : undefined}
     >
       <a href="#main-content" className="skip-link">Skip to content</a>
-      <Nav userEmail={userEmail} />
+      <Nav userEmail={userEmail} accountMenu={userEmail ? <NavUserMenu email={userEmail} /> : null} />
       <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
       <AuthorityFooter />
       <Footer />

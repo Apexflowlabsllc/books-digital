@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { coverImageProps } from '@/lib/coverImage';
 import { imageProxy, cn } from '@/lib/utils';
 
 interface CoverProps {
@@ -53,13 +53,13 @@ export function Cover({ r2Key, alt, priority, className, sizes, tilt }: CoverPro
         className,
       )}
     >
-      <Image
-        src={src}
+      <img
+        {...coverImageProps(src, sizes ?? '(min-width: 1024px) 22rem, (min-width: 640px) 33vw, 50vw')}
         alt={alt}
-        fill
-        sizes={sizes ?? '(min-width: 1024px) 22rem, (min-width: 640px) 33vw, 50vw'}
-        priority={priority}
-        className="object-cover"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : undefined}
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover"
       />
     </div>
   );

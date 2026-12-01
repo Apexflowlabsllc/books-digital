@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { coverImageProps } from '@/lib/coverImage';
 import type { BookSummary } from '@/lib/types';
-import { imageProxy, priceDisplay, sortFormats } from '@/lib/utils';
+import { imageProxy } from '@/lib/utils';
 
 /**
  * ONE BOOK, SMALL.
@@ -32,7 +32,7 @@ import { imageProxy, priceDisplay, sortFormats } from '@/lib/utils';
 export function BookTile({ book }: { book: BookSummary }) {
   const [failed, setFailed] = useState(false);
   const src = imageProxy(book.cover_r2_key);
-  const ebook = sortFormats(book.formats).find((f) => f.format === 'ebook');
+  const hasEdition = book.formats?.some((format) => format.available);
   const showArt = Boolean(src) && !failed;
 
   return (
@@ -44,12 +44,12 @@ export function BookTile({ book }: { book: BookSummary }) {
     >
       <span className="tile-art">
         {showArt ? (
-          <Image
-            src={src}
-            alt={book.cover_alt ?? `${book.title} — book cover`}
-            fill
-            sizes="(min-width:1280px) 132px, (min-width:640px) 18vw, 40vw"
-            className="object-cover"
+          <img
+            {...coverImageProps(src, '(min-width: 1280px) 132px, (min-width: 640px) 18vw, 40vw')}
+            alt={book.cover_alt ?? book.title + ' — book cover'}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
             onError={() => setFailed(true)}
           />
         ) : (
@@ -61,7 +61,7 @@ export function BookTile({ book }: { book: BookSummary }) {
         )}
       </span>
       <span className="tile-title">{book.title}</span>
-      <span className="tile-price">{priceDisplay(ebook)}</span>
+      <span className="tile-price">{hasEdition ? 'Editions listed' : 'Coming soon'}</span>
     </Link>
   );
 }

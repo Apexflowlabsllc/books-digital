@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { env } from './env';
-import type { BookDetail, Format, SeriesDetail } from './types';
+import type { BookDetail, SeriesDetail } from './types';
 import { imageProxy } from './utils';
 
 const SITE_NAME = 'Apex Flow Publishing House';
@@ -15,12 +15,16 @@ export function buildMetadata(input: {
   title: string;
   description?: string;
   path: string;
-  image?: string;
+  image?: { url: string; width?: number; height?: number };
   type?: 'website' | 'article' | 'book';
 }): Metadata {
   const url = `${env.siteUrl.replace(/\/$/, '')}${input.path}`;
   const description = input.description ?? DEFAULT_DESCRIPTION;
-  const image = input.image ?? `${env.siteUrl.replace(/\/$/, '')}/og-default.jpg`;
+  const image = input.image ?? {
+    url: new URL('/og-default.jpg', env.siteUrl).href,
+    width: 1200,
+    height: 630,
+  };
 
   return {
     title: input.title,
@@ -33,13 +37,13 @@ export function buildMetadata(input: {
       url,
       siteName: SITE_NAME,
       type: input.type === 'book' ? 'book' : input.type ?? 'website',
-      images: [{ url: image, width: 1200, height: 630 }],
+      images: [image],
     },
     twitter: {
       card: 'summary_large_image',
       title: input.title,
       description,
-      images: [image],
+      images: [image.url],
     },
     robots: {
       index: true,
@@ -144,13 +148,6 @@ const SPIKER_BASED_ON = {
  *
  * The `formats` array on BookDetail already carries the truth per format.
  */
-function availabilityFor(book: BookDetail, format: Format): string {
-  const f = (book.formats ?? []).find((x) => x.format === format);
-  return f?.available
-    ? 'https://schema.org/InStock'
-    : 'https://schema.org/OutOfStock';
-}
-
 export function fallbackBookSchema(book: BookDetail): unknown[] {
   const url = `${env.siteUrl}/books/${book.slug}`;
   const image = imageProxy(book.cover_r2_key);
@@ -179,72 +176,11 @@ export function fallbackBookSchema(book: BookDetail): unknown[] {
         ]
       : [];
 
-  const faq =
-    book.faq && book.faq.length
-      ? [
-          {
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: book.faq.map((f) => ({
-              '@type': 'Question',
-              name: f.q,
-              acceptedAnswer: { '@type': 'Answer', text: f.a },
-            })),
-          },
-        ]
-      : [];
-
-  // Per-format workExample[] — drives Google Rich Results "where to
-  // buy" + "available formats" surfaces. Prices come from the
-  // BookDetail (defaulted in adapter when backend hasn't shipped the
-  // *DirectPriceUsd fields yet).
   const workExample = [
-    book.paperback_isbn
-      ? {
-          '@type': 'Book',
-          bookFormat: 'https://schema.org/Paperback',
-          isbn: book.paperback_isbn,
-          offers: {
-            '@type': 'Offer',
-            price: book.paperback_direct_price_usd.toFixed(2),
-            priceCurrency: 'USD',
-            availability: availabilityFor(book, 'paperback'),
-          },
-        }
-      : null,
-    book.hardcover_isbn
-      ? {
-          '@type': 'Book',
-          bookFormat: 'https://schema.org/Hardcover',
-          isbn: book.hardcover_isbn,
-          offers: {
-            '@type': 'Offer',
-            price: book.hardcover_direct_price_usd.toFixed(2),
-            priceCurrency: 'USD',
-            availability: availabilityFor(book, 'hardcover'),
-          },
-        }
-      : null,
-    {
-      '@type': 'Book',
-      bookFormat: 'https://schema.org/EBook',
-      offers: {
-        '@type': 'Offer',
-        price: book.ebook_direct_price_usd.toFixed(2),
-        priceCurrency: 'USD',
-        availability: availabilityFor(book, 'ebook'),
-      },
-    },
-    {
-      '@type': 'Book',
-      bookFormat: 'https://schema.org/AudiobookFormat',
-      offers: {
-        '@type': 'Offer',
-        price: book.audiobook_direct_price_usd.toFixed(2),
-        priceCurrency: 'USD',
-        availability: availabilityFor(book, 'audiobook'),
-      },
-    },
+    book.paperback_isbn && { '@type': 'Book', bookFormat: 'https://schema.org/Paperback', isbn: book.paperback_isbn },
+    book.hardcover_isbn && { '@type': 'Book', bookFormat: 'https://schema.org/Hardcover', isbn: book.hardcover_isbn },
+    { '@type': 'Book', bookFormat: 'https://schema.org/EBook' },
+    book.audiobook && { '@type': 'Book', bookFormat: 'https://schema.org/AudiobookFormat' },
   ].filter(Boolean);
 
   return [
@@ -267,7 +203,6 @@ export function fallbackBookSchema(book: BookDetail): unknown[] {
     { '@context': 'https://schema.org', ...BRIAN_PERSON },
     { '@context': 'https://schema.org', ...APEX_ORG },
     ...audiobookFormat,
-    ...faq,
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',

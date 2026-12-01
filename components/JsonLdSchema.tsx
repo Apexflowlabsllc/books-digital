@@ -21,8 +21,8 @@ export function JsonLdSchema({ bundle, fallback }: JsonLdSchemaProps) {
           // eslint-disable-next-line react/no-array-index-key
           key={i}
           type="application/ld+json"
-          // Schema objects are server-generated trusted JSON — safe to inline.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }}
+          // Escape tag delimiters in catalog data before embedding JSON in HTML.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(obj).replace(/</g, '\\u003c') }}
         />
       ))}
     </>

@@ -153,9 +153,6 @@ export default async function HomePage() {
                   {FORMAT_LABEL[format]}
                 </dt>
                 <dd className="mt-3">
-                  <span className="font-display text-3xl font-light text-ink">
-                    {price ?? 'Coming soon'}
-                  </span>
                   <span className="mt-2 block text-[13px] leading-relaxed text-ink-dim">{FORMAT_NOTE[format]}</span>
                 </dd>
               </div>

@@ -16,7 +16,6 @@ interface BuyButtonProps {
   format: DirectFormat;
   label: string;
   helper: string;
-  priceUsd: number;
   icon: React.ReactNode;
   highlight?: boolean;
   onBuy: (format: DirectFormat) => void;

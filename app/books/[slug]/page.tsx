@@ -8,13 +8,14 @@ import { PreviewAudio } from '@/components/PreviewAudio';
 import { PreviewVideo } from '@/components/PreviewVideo';
 import { BookReviews } from '@/components/BookReviews';
 import { env } from '@/lib/env';
+import { coverImageProps } from '@/lib/coverImage';
 import { BookAnswers, bookAnswers } from '@/components/BookAnswers';
 import { BookBackCover } from '@/components/BookBackCover';
 import { EmailGate } from '@/components/EmailGate';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { ClusterHub } from '@/components/ClusterHub';
 import { ComingSoonBook } from '@/components/ComingSoonBook';
-import { getBook, getBookSeo, getCluster } from '@/lib/api';
+import { getBook, getCluster } from '@/lib/api';
 import { getAudioPreviewPool, getPodcastPreviewPool } from '@/lib/preview-pool';
 import {
   bookAnswersFaq,
@@ -58,11 +59,16 @@ export async function generateMetadata({ params }: BookRouteProps) {
       path: `/books/${slug}`,
     });
   }
+  const imageUrl = imageProxy(book.cover_r2_key);
+  const image = coverImageProps(imageUrl, '100vw');
   return buildMetadata({
     title: `${book.title} — ${book.series_name}`,
     description: shortDescription(book.description),
     path: `/books/${book.slug}`,
-    image: imageProxy(book.cover_r2_key) || undefined,
+    image: imageUrl ? {
+      url: imageUrl,
+      ...(image.srcSet ? { width: image.width, height: image.height } : {}),
+    } : undefined,
     type: 'book',
   });
 }
@@ -85,9 +91,8 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
     );
   }
 
-  const [book, seo, audioPool, podcastPool] = await Promise.all([
+  const [book, audioPool, podcastPool] = await Promise.all([
     getBook(slug),
-    getBookSeo(slug),
     getAudioPreviewPool(),
     getPodcastPreviewPool(),
   ]);
@@ -100,7 +105,7 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
   if (isComingSoonBook(book)) {
     return (
       <PageShell seriesColor={book.series_color}>
-        <JsonLdSchema bundle={seo} fallback={fallbackBookSchema(book)} />
+        <JsonLdSchema bundle={null} fallback={fallbackBookSchema(book)} />
         <ComingSoonBook book={book} />
       </PageShell>
     );
@@ -117,10 +122,10 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
   return (
     <PageShell seriesColor={book.series_color}>
       <JsonLdSchema
-        bundle={seo}
+        bundle={null}
         fallback={[
           ...fallbackBookSchema(book),
-          bookAnswersFaq(bookAnswers(book), `${env.siteUrl}/books/${book.slug}`),
+          bookAnswersFaq([...bookAnswers(book), ...(book.faq ?? [])], `${env.siteUrl}/books/${book.slug}`),
         ].filter(Boolean)}
       />
 

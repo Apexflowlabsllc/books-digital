@@ -5,7 +5,7 @@ import { RotatingBook } from '@/components/RotatingBook';
 import { getCatalog, getSeriesList, getPageSeo } from '@/lib/api';
 import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
 import { TERM_COUNT, PHRASE_COUNT } from '@/lib/encyclopedia';
-import { catalogPrices } from '@/lib/pricing';
+import { FORMAT_LABEL, FORMAT_NOTE, FORMAT_ORDER } from '@/lib/pricing';
 import { catalogFacts } from '@/lib/catalogFacts';
 
 export async function generateMetadata() {
@@ -50,9 +50,6 @@ export default async function HomePage() {
   const series = seriesData?.series ?? [];
   const totalBooks = catalog?.total ?? series.reduce((n, s) => n + s.book_count, 0);
   const numbers = Object.fromEntries(series.map((s, i) => [s.slug, i + 1]));
-  /* Derived from the catalog, never hardcoded — the four numbers that used to
-   * live here as strings were every one of them wrong. */
-  const prices = catalogPrices(catalog?.books ?? []);
   /* PLANNED vs AVAILABLE. The site said "636 books" everywhere while 252 of
    * them cannot be bought. Both numbers are real and both get said; the big
    * one is never allowed to stand in for the small one. */
@@ -96,7 +93,7 @@ export default async function HomePage() {
               href="#read-sample"
               className="rounded-sm border border-line px-7 py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink"
             >
-              Read a free sample
+              Read Day 1 free
             </a>
           </div>
 
@@ -150,16 +147,16 @@ export default async function HomePage() {
           </p>
 
           <dl className="mt-10 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {prices.map(({ format, label, price, note }) => (
+            {FORMAT_ORDER.map((format) => (
               <div key={format} className="fmt-tile bg-bg p-6">
                 <dt className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-accent">
-                  {label}
+                  {FORMAT_LABEL[format]}
                 </dt>
                 <dd className="mt-3">
                   <span className="font-display text-3xl font-light text-ink">
                     {price ?? 'Coming soon'}
                   </span>
-                  <span className="mt-2 block text-[13px] leading-relaxed text-ink-dim">{note}</span>
+                  <span className="mt-2 block text-[13px] leading-relaxed text-ink-dim">{FORMAT_NOTE[format]}</span>
                 </dd>
               </div>
             ))}

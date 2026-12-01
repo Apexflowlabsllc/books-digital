@@ -145,14 +145,14 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
       </nav>
 
       {/* Hero */}
-      <section className="container-x grid gap-10 py-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:py-16">
-        <div className="md:max-w-sm">
+      <section className="container-x grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] items-start gap-4 py-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-x-10 md:gap-y-6 md:py-16">
+        <div className="md:row-span-2 md:max-w-sm">
           <Cover
             r2Key={book.cover_r2_key}
             alt={book.cover_alt ?? `${book.title} — cover`}
             priority
             className="border border-line"
-            sizes="(min-width: 768px) 24rem, 100vw"
+            sizes="(min-width: 768px) 24rem, 30vw"
           />
         </div>
 
@@ -166,19 +166,19 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
           <p className="eyebrow mb-4 text-series">
             {book.series_name} · Book {book.book_number} · {waveLabel(book.wave)}
           </p>
-          <h1 className="font-display text-4xl leading-[1.05] text-ink md:text-5xl lg:text-6xl">
+          <h1 className="font-display text-3xl leading-[1.05] text-ink md:text-5xl lg:text-6xl">
             {book.title}
           </h1>
           {book.subtitle ? (
-            <p className="mt-4 font-display text-xl text-ink-dim md:text-2xl">{book.subtitle}</p>
+            <p className="mt-3 font-display text-base text-ink-dim md:text-2xl">{book.subtitle}</p>
           ) : null}
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-dim">
+          <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-dim">
             <span>By Brian Spiker</span>
             <span aria-hidden>·</span>
             <span title="Voice intensity">{intensityGlyphs(book.voice_intensity)}</span>
             <span aria-hidden>·</span>
-            <span>{book.sample_chapter?.word_count?.toLocaleString() ?? '~38,000'} words · 90 chapters</span>
+            <span>90 chapters</span>
           </div>
 
           <p className="mt-6 max-w-prose text-ink whitespace-pre-line">{book.description}</p>
@@ -214,8 +214,8 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
       <BookAnswers book={book} />
       <BookBackCover book={book} />
 
-      <section className="border-y border-line bg-bg-subtle">
-        <div className="container-x grid gap-6 py-10 md:grid-cols-[auto_1fr] md:items-start">
+      <section id="book-audio" className="scroll-mt-24 border-y border-line bg-bg-subtle">
+        <div className="container-x grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 py-10 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
           <div className="flex items-center gap-3 text-series">
             <Headphones className="h-8 w-8" aria-hidden />
             <div>
@@ -223,7 +223,7 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
                 Hear a 30-sec preview
               </p>
               <p className="text-xs text-ink-mute">
-                Audiobook · ${book.audiobook_direct_price_usd.toFixed(2)}
+                Audiobook
               </p>
             </div>
           </div>
@@ -246,7 +246,7 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
           flip it back on with one line in lib/flags.ts. */}
       {SHOW_PODCAST_VIDEO_ON_BOOK ? (
         <section className="border-b border-line">
-          <div className="container-x grid gap-6 py-10 md:grid-cols-[auto_1fr] md:items-start">
+          <div className="container-x grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 py-10 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
             <div className="flex items-center gap-3 text-accent">
               <Film className="h-8 w-8" aria-hidden />
               <p className="font-display text-2xl text-ink">Watch the podcast</p>
@@ -267,7 +267,7 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
 
       {/* Podcast audio episode. */}
       <section className="border-b border-line">
-        <div className="container-x grid gap-6 py-10 md:grid-cols-[auto_1fr] md:items-start">
+        <div className="container-x grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 py-10 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
           <div className="flex items-center gap-3 text-accent">
             <Mic className="h-8 w-8" aria-hidden />
             <p className="font-display text-2xl text-ink">Listen to the podcast</p>
@@ -289,9 +289,9 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
       <section className="container-x py-16">
         <div className="grid gap-10 md:grid-cols-[3fr_2fr] md:gap-16">
           <article>
-            <p className="eyebrow mb-3">Sample · {book.sample_chapter?.title ?? 'Chapter 1'}</p>
+            <p className="eyebrow mb-3">Sample</p>
             <h2 className="font-display text-3xl text-ink md:text-4xl">
-              First 400 words. The hook is the whole pitch.
+              Read a sample
             </h2>
             <div className="prose prose-invert mt-6 max-w-none text-base leading-relaxed text-ink-dim">
               {(book.sample_chapter?.body ?? '').split(/\n\n+/).map((p, i) => (
@@ -317,7 +317,7 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
             <div className="border border-line bg-bg-subtle p-5 text-sm">
               <p className="eyebrow mb-2">FYI</p>
               <ul className="space-y-2 text-ink-dim">
-                <li>· 35-40k words. 90 chapters. One per day of the 90-day program.</li>
+                <li>· 90 chapters. One per day of the 90-day program.</li>
                 <li>· Audiobook narrated via supervised Polly Neural.</li>
                 <li>· Bundle = ebook + audiobook, instant download, one click.</li>
               </ul>
@@ -347,7 +347,7 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
             <div className="divide-y divide-line border border-line bg-bg">
               {book.faq.map((f, i) => (
                 <details key={i} className="group p-5 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex cursor-pointer items-center justify-between gap-4">
+                  <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4">
                     <span className="font-display text-lg text-ink">{f.q}</span>
                     <span className="text-accent transition-transform group-open:rotate-45" aria-hidden>
                       +

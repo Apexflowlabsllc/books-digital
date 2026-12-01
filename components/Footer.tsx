@@ -178,7 +178,11 @@ export function Footer() {
         <span />
       </div>
 
-      <p data-apex-pulse-account="auto" suppressHydrationWarning className="container-x py-3 text-xs text-ink-mute">Apex Flow Pulse · checking status</p>
+      <div className="container-x py-3">
+        <Link href="/pulse" className="inline-flex min-h-11 items-center text-sm text-accent underline">
+          See Apex Flow Pulse
+        </Link>
+      </div>
       <div className="container-x relative flex flex-col gap-3 py-7 text-xs text-ink-mute md:flex-row md:items-center md:justify-between">
         <p className="font-mono uppercase tracking-[0.3em]">
           © {new Date().getUTCFullYear()} Apex Flow Publishing House · All rights reserved

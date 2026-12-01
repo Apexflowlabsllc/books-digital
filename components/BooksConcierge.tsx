@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { MessageSquare, X, Send, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -29,6 +28,7 @@ const VOICE_FALLBACK = [
 
 export function BooksConcierge() {
   const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const [messages, setMessages] = useState<Msg[]>([
     {
       id: 'sys-1',
@@ -94,43 +94,29 @@ export function BooksConcierge() {
       {/* Floating launcher */}
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => { dialogRef.current?.showModal(); setOpen(true); }}
         data-cursor-label={open ? 'Close' : 'Ask Brian'}
         className={cn(
-          'fixed bottom-6 right-6 z-[8000] flex h-14 w-14 items-center justify-center rounded-full border border-accent bg-bg-raised shadow-[0_18px_40px_-10px_rgba(217,204,140,0.55)] transition-transform duration-300 hover:scale-105 md:bottom-8 md:right-8',
-          open && 'rotate-90',
+          'fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-accent bg-bg-raised shadow-[0_18px_40px_-10px_rgba(217,204,140,0.55)] transition-transform duration-300 hover:scale-105 md:bottom-8 md:right-8',
         )}
         aria-label="Open Books Concierge"
+        aria-haspopup="dialog"
       >
-        {open ? (
-          <X className="h-6 w-6 text-accent" />
-        ) : (
-          <MessageSquare className="h-6 w-6 text-accent" />
-        )}
+        <MessageSquare className="h-6 w-6 text-accent" aria-hidden />
         {!open && unread > 0 ? (
           <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-bg">
             {unread}
           </span>
         ) : null}
-        {!open ? (
-          <span
-            aria-hidden
-            className="absolute inset-0 -z-10 animate-ping rounded-full border border-accent/60 opacity-50"
-          />
-        ) : null}
       </button>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.96 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-24 right-6 z-[7900] flex h-[min(70vh,560px)] w-[min(94vw,400px)] flex-col overflow-hidden rounded-[1.5rem] border border-accent/40 bg-bg-raised/95 shadow-[0_30px_80px_-10px_rgba(0,0,0,0.6)] backdrop-blur-xl md:bottom-28 md:right-8"
-            role="dialog"
-            aria-label="Books Concierge chat"
-          >
+      <dialog
+        ref={dialogRef}
+        onClose={() => setOpen(false)}
+        className="concierge-dialog border border-accent/40 bg-bg-raised text-ink"
+        aria-label="Books Concierge chat"
+      >
+          <div className="relative flex h-full flex-col">
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0"
@@ -145,13 +131,15 @@ export function BooksConcierge() {
               </span>
               <div>
                 <p className="text-sm font-medium text-ink">Books Concierge</p>
-                <p className="text-[10px] uppercase tracking-[0.28em] text-ink-mute">
-                  Trained on the 12 series
-                </p>
               </div>
+              <button type="button" autoFocus aria-label="Close Books Concierge"
+                onClick={() => dialogRef.current?.close()}
+                className="ml-auto inline-flex h-11 w-11 items-center justify-center text-accent">
+                <X className="h-5 w-5" aria-hidden />
+              </button>
             </header>
 
-            <div ref={scrollRef} className="relative z-10 flex-1 space-y-3 overflow-y-auto px-5 py-4">
+            <div ref={scrollRef} role="log" aria-label="Messages" className="relative z-10 flex-1 space-y-3 overflow-y-auto px-5 py-4">
               {messages.map((m) => (
                 <ChatBubble key={m.id} role={m.role} body={m.body} />
               ))}
@@ -167,7 +155,7 @@ export function BooksConcierge() {
                     key={s}
                     type="button"
                     onClick={() => send(s)}
-                    className="rounded-full border border-line bg-bg px-3 py-1.5 text-[11px] text-ink-dim transition-colors hover:border-accent hover:text-accent"
+                    className="min-h-11 rounded-full border border-line bg-bg px-3 py-1.5 text-xs text-ink-dim transition-colors hover:border-accent hover:text-accent"
                   >
                     {s}
                   </button>
@@ -186,13 +174,13 @@ export function BooksConcierge() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask the concierge…"
-                className="flex-1 bg-transparent px-2 py-2 text-sm text-ink placeholder:text-ink-mute focus:outline-none"
+                className="min-h-11 min-w-0 flex-1 bg-transparent px-2 text-sm text-ink placeholder:text-ink-mute"
                 aria-label="Message"
               />
               <button
                 type="submit"
                 disabled={busy || !input.trim()}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-accent text-accent transition-colors hover:bg-accent hover:text-bg disabled:opacity-40"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent text-accent transition-colors hover:bg-accent hover:text-bg disabled:opacity-40"
                 aria-label="Send"
               >
                 {busy ? (
@@ -202,9 +190,8 @@ export function BooksConcierge() {
                 )}
               </button>
             </form>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+          </div>
+      </dialog>
     </>
   );
 }

@@ -40,6 +40,7 @@ const config: NextConfig = {
     ];
   },
   experimental: {
+    inlineCss: true,
     optimizePackageImports: ['lucide-react', 'framer-motion'],
   },
 };

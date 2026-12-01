@@ -23,8 +23,9 @@ html {
 }
 
 body {
-  /* pure black canvas; shader paints the green over it */
-  background-color: #000;
+  background-color: #09080a;
+  background-image: radial-gradient(ellipse 46rem 36rem at 78% 8rem, #2a2016 0%, transparent 100%);
+  background-repeat: no-repeat;
   color: #FFFFFF;
   font-family: var(--font-sans);
   font-feature-settings: 'ss01', 'cv11', 'cv01';
@@ -1407,3 +1408,17 @@ html:has(.mobile-menu[open], .concierge-dialog[open]) { overflow: hidden; }
 }
 .skip-link:focus { transform: none; }
 #main-content { scroll-margin-top: 4.5rem; }
+
+.concierge-dialog {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  margin: 0;
+  width: min(calc(100% - 2rem), 25rem);
+  height: min(calc(100dvh - 2rem), 35rem);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+.concierge-dialog::backdrop { background-color: rgba(0, 0, 0, .65); }

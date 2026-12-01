@@ -3,17 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Fraunces, JetBrains_Mono } from 'next/font/google';
 import { env } from '@/lib/env';
 import dynamic from 'next/dynamic';
-import Script from 'next/script';
 import { DeferUntilIdle } from '@/components/DeferUntilIdle';
-
-/* Split out of the first-load bundle. None of these paint anything a visitor
- * needs in order to read the page, and together they were the bulk of the
- * 205kB Lighthouse measured as unused JavaScript at load. */
-const SmoothScroll = dynamic(() => import('@/components/SmoothScroll').then((m) => m.SmoothScroll));
-const Cursor = dynamic(() => import('@/components/Cursor').then((m) => m.Cursor));
-import { BackgroundLoader } from '@/components/BackgroundLoader';
-import { TactileRipple } from '@/components/TactileRipple';
-import { FoilTracker } from '@/components/FoilTracker';
 
 const BooksConcierge = dynamic(() => import('@/components/BooksConcierge').then((m) => m.BooksConcierge));
 import './globals.css';
@@ -22,6 +12,7 @@ const geist = Geist({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
+  preload: false,
 });
 
 /*
@@ -42,6 +33,7 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
   display: 'swap',
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -82,37 +74,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           hydrates. Scoped to this element only — the rest of the tree
           still gets full hydration checking. */}
       <body suppressHydrationWarning>
-        <BackgroundLoader />
-        <DeferUntilIdle>
-          <TactileRipple />
-          <FoilTracker />
-        </DeferUntilIdle>
-        {/*
-          THE BLUR IS GONE — and that is why you can now see the shader.
-
-          A full-viewport `backdrop-blur-xl` used to sit here at z-index -8,
-          directly on top of LiquidMetal at -10. backdrop-blur-xl is a 24px
-          blur, and the shader's whole character is fine domain-warped detail:
-          24px of blur averaged every fold and highlight into flat grey-black,
-          so the canvas was rendering perfectly and arriving invisible.
-
-          Text legibility was the reason it was added, but the shader already
-          solves that itself — it is a dark ground with a heavy vignette, and
-          the sections that need more contrast carry their own backgrounds.
-          Blurring the entire site to protect type that was never at risk cost
-          us the one effect the store is built around.
-        */}
-        <DeferUntilIdle>
-          <SmoothScroll />
-          <Cursor />
-        </DeferUntilIdle>
         {children}
         <DeferUntilIdle>
           <BooksConcierge />
         </DeferUntilIdle>
-        {/* Apex Flow Arcade: the Play button (four free games, one score, one Apex ID), lifted so it clears the sale pill in this corner. Loads after the page is idle. */}
-        <Script src="/pulse-status.js" strategy="afterInteractive" />
-        <Script src="https://www.apexflowlabs.com/embed/apex-arcade.js" data-side="left" data-bottom="92" strategy="lazyOnload" />
         <NetworkFooter site="publishing" />
       </body>
     </html>

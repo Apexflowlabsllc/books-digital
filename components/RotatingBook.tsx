@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export function RotatingBook() {
   const book = useRef<HTMLDivElement>(null);
@@ -9,21 +9,56 @@ export function RotatingBook() {
   const pose = useRef({ x: 6, y: -28 });
   const [playing, setPlaying] = useState(false);
 
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
-
-  function paint() {
-    if (book.current) book.current.dataset.turned = 'true';
+  const paint = useCallback(() => {
     if (frame.current) return;
     frame.current = requestAnimationFrame(() => {
       frame.current = 0;
       const { x, y } = pose.current;
       if (book.current) book.current.style.transform = 'rotateY(' + y + 'deg) rotateX(' + x + 'deg)';
     });
-  }
+  }, []);
 
-  function stopDrag(event: React.PointerEvent<HTMLDivElement>) {
-    if (drag.current?.id === event.pointerId) drag.current = null;
-  }
+  useEffect(() => {
+    const element = book.current;
+    if (!element) return;
+
+    const start = (event: PointerEvent) => {
+      if (event.button !== 0 || !event.isPrimary) return;
+      element.setPointerCapture(event.pointerId);
+      element.dataset.turned = 'true';
+      drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      setPlaying(false);
+    };
+
+    function move(event: PointerEvent) {
+      const previous = drag.current;
+      if (!previous || previous.id !== event.pointerId) return;
+      pose.current.y = (pose.current.y + (event.clientX - previous.x) * .45) % 360;
+      pose.current.x = Math.max(-26, Math.min(26, pose.current.x - (event.clientY - previous.y) * .28));
+      previous.x = event.clientX;
+      previous.y = event.clientY;
+      paint();
+    }
+
+    function stop(event: PointerEvent) {
+      if (drag.current?.id === event.pointerId) drag.current = null;
+    }
+
+    element.addEventListener('pointerdown', start, { passive: true });
+    element.addEventListener('pointermove', move, { passive: true });
+    element.addEventListener('pointerup', stop, { passive: true });
+    element.addEventListener('pointercancel', stop, { passive: true });
+    element.addEventListener('lostpointercapture', stop, { passive: true });
+    return () => {
+      element.removeEventListener('pointerdown', start);
+      element.removeEventListener('pointermove', move);
+      element.removeEventListener('pointerup', stop);
+      element.removeEventListener('pointercancel', stop);
+      element.removeEventListener('lostpointercapture', stop);
+      cancelAnimationFrame(frame.current);
+      frame.current = 0;
+    };
+  }, [paint]);
 
   return (
     <figure className="book-stage">
@@ -33,27 +68,10 @@ export function RotatingBook() {
         tabIndex={0}
         role="group"
         aria-label="The Discipline Blueprint. Use the left and right arrow keys to turn the book."
-        onPointerDown={(event) => {
-          if (event.button !== 0 || !event.isPrimary) return;
-          event.currentTarget.setPointerCapture(event.pointerId);
-          drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
-          setPlaying(false);
-        }}
-        onPointerMove={(event) => {
-          const previous = drag.current;
-          if (!previous || previous.id !== event.pointerId) return;
-          pose.current.y = (pose.current.y + (event.clientX - previous.x) * .45) % 360;
-          pose.current.x = Math.max(-26, Math.min(26, pose.current.x - (event.clientY - previous.y) * .28));
-          previous.x = event.clientX;
-          previous.y = event.clientY;
-          paint();
-        }}
-        onPointerUp={stopDrag}
-        onPointerCancel={stopDrag}
-        onLostPointerCapture={stopDrag}
         onKeyDown={(event) => {
           if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
           event.preventDefault();
+          event.currentTarget.dataset.turned = 'true';
           setPlaying(false);
           pose.current.y = (pose.current.y + (event.key === 'ArrowRight' ? 12 : -12)) % 360;
           paint();

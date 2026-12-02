@@ -16,6 +16,7 @@ interface BuyButtonProps {
   format: DirectFormat;
   label: string;
   helper: string;
+  priceUsd: number;
   icon: React.ReactNode;
   highlight?: boolean;
   onBuy: (format: DirectFormat) => void;
@@ -23,7 +24,11 @@ interface BuyButtonProps {
   pending: boolean;
 }
 
-function BuyButton({ format, label, helper, icon, highlight, onBuy, busy, pending }: BuyButtonProps) {
+function formatPrice(usd: number): string {
+  return usd % 1 === 0 ? `$${usd.toFixed(0)}` : `$${usd.toFixed(2)}`;
+}
+
+function BuyButton({ format, label, helper, priceUsd, icon, highlight, onBuy, busy, pending }: BuyButtonProps) {
   return (
     <button
       type="button"
@@ -47,6 +52,7 @@ function BuyButton({ format, label, helper, icon, highlight, onBuy, busy, pendin
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-3">
+        <span className={'font-display text-xl ' + (highlight ? 'text-accent' : 'text-ink')}>{formatPrice(priceUsd)}</span>
         {busy ? <Loader2 className="h-4 w-4 animate-spin text-ink-mute" aria-hidden /> : null}
       </div>
     </button>
@@ -103,12 +109,11 @@ export function PriceSelector({ book }: PriceSelectorProps) {
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-ink-dim">See the price in checkout before paying.</p>
-
       <BuyButton
         format="ebook"
         label="Buy ebook"
         helper="Instant download · ePub + PDF"
+        priceUsd={book.ebook_direct_price_usd}
         icon={<Download className="h-5 w-5" />}
         onBuy={handleBuy}
         pending={isPending}
@@ -118,6 +123,7 @@ export function PriceSelector({ book }: PriceSelectorProps) {
         format="audiobook"
         label="Buy audiobook"
         helper="Instant download · MP3"
+        priceUsd={book.audiobook_direct_price_usd}
         icon={<Headphones className="h-5 w-5" />}
         onBuy={handleBuy}
         pending={isPending}
@@ -127,6 +133,7 @@ export function PriceSelector({ book }: PriceSelectorProps) {
         format="bundle"
         label="Bundle — ebook + audiobook"
         helper="Both digital formats"
+        priceUsd={book.bundle_direct_price_usd}
         icon={<Layers className="h-5 w-5" />}
         highlight
         onBuy={handleBuy}
@@ -147,6 +154,7 @@ export function PriceSelector({ book }: PriceSelectorProps) {
         format="paperback"
         label="Buy paperback"
         helper="Print edition"
+        priceUsd={book.paperback_direct_price_usd}
         icon={<BookOpen className="h-5 w-5" />}
         onBuy={handleBuy}
         pending={isPending}
@@ -156,6 +164,7 @@ export function PriceSelector({ book }: PriceSelectorProps) {
         format="hardcover"
         label="Buy hardcover"
         helper="Print edition"
+        priceUsd={book.hardcover_direct_price_usd}
         icon={<BookMarked className="h-5 w-5" />}
         onBuy={handleBuy}
         pending={isPending}

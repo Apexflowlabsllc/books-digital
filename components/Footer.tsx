@@ -179,6 +179,7 @@ export function Footer() {
       </div>
 
       <div className="container-x py-3">
+        <p data-apex-pulse-account="auto" suppressHydrationWarning className="text-xs text-ink-mute">Apex Flow Pulse · checking status</p>
         <Link href="/pulse" className="inline-flex min-h-11 items-center text-sm text-accent underline">
           See Apex Flow Pulse
         </Link>

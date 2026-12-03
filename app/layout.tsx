@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Fraunces, JetBrains_Mono } from 'next/font/google';
 import { env } from '@/lib/env';
 import Script from 'next/script';
+import { Suspense } from 'react';
+import { ReferralCapture } from '@/components/ReferralCapture';
 
 import './globals.css';
 
@@ -73,6 +75,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           still gets full hydration checking. */}
       <body suppressHydrationWarning>
         {children}
+        <Suspense fallback={null}>
+          <ReferralCapture />
+        </Suspense>
         <Script src="/pulse-status.js" strategy="afterInteractive" />
         <Script src="https://www.apexflowlabs.com/embed/apex-arcade.js" data-side="left" data-bottom="92" strategy="lazyOnload" />
         <NetworkFooter site="publishing" />

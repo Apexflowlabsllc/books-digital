@@ -5,6 +5,7 @@ import { Loader2, Download, Headphones, Layers, BookOpen, BookMarked } from 'luc
 import type { BookDetail } from '@/lib/types';
 import { env } from '@/lib/env';
 import { LAUNCH, launchPrice } from '@/lib/launch';
+import { getStoredReferralCode } from '@/lib/referral';
 
 type DirectFormat = 'ebook' | 'audiobook' | 'bundle' | 'paperback' | 'hardcover';
 
@@ -61,7 +62,7 @@ function BuyButton({ format, label, helper, priceUsd, icon, highlight, onBuy, bu
 
 /* Five-button direct-sale stack: ebook / audiobook / bundle, separator,
  * paperback / hardcover. POSTs to /api/v1/books/checkout with
- * { bookId, format } — backend returns { checkout_url } and we redirect.
+ * { bookId, format, ref? } — backend returns { checkout_url } and we redirect.
  * Physical formats trigger Stripe's address collection automatically;
  * backend reads the address, posts a Lulu print job, and emails tracking.
  *
@@ -89,6 +90,7 @@ export function PriceSelector({ book }: PriceSelectorProps) {
           body: JSON.stringify({
             bookId: bookIdentity,
             format,
+            ref: getStoredReferralCode() ?? undefined,
           }),
         });
         if (!res.ok) throw new Error(`checkout ${res.status}`);

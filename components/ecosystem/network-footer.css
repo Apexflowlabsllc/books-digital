@@ -140,3 +140,9 @@
 .afl-network-footer a[href="https://shield.apexflowlabs.com"]::before{content:"";flex:none;width:36px;height:36px;background:url("https://shield.apexflowlabs.com/api/badge?host=books.apexflowlabs.com") 0 0/auto 100% no-repeat;animation:afl-shield-skull 2.4s steps(24) infinite}
 @keyframes afl-shield-skull{to{background-position:-864px 0}}
 @media (prefers-reduced-motion:reduce){.afl-network-footer a[href="https://shield.apexflowlabs.com"]::before{animation:none}}
+
+/* Brand social links (added 2026-12-03) */
+.afl-network-footer [data-afl-part="social"]{display:flex;flex-wrap:wrap;gap:.25rem .6rem;margin-top:.2rem;font-size:.78em;opacity:.85}
+.afl-network-footer [data-afl-part="social"] a{text-decoration:underline;text-underline-offset:2px}
+.afl-network-footer [data-afl-part="follow"]{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin:1rem 0 .5rem}
+.afl-network-footer [data-afl-part="follow"] [data-afl-part="social"]{margin-top:0;font-size:.9em;opacity:1}

@@ -1,8 +1,30 @@
 {
-  "version": "2026-11-24.1",
+  "version": "2026-12-03.1",
   "parent": {
     "name": "Apex Flow Labs",
-    "url": "https://www.apexflowlabs.com"
+    "url": "https://www.apexflowlabs.com",
+    "social": [
+      {
+        "platform": "youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@apexflowlabs"
+      },
+      {
+        "platform": "facebook",
+        "label": "Facebook",
+        "url": "https://www.facebook.com/718185281388990"
+      },
+      {
+        "platform": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/apexflowlabz/"
+      },
+      {
+        "platform": "pinterest",
+        "label": "Pinterest",
+        "url": "https://www.pinterest.com/apexflowlabz/"
+      }
+    ]
   },
   "arcade": {
     "name": "Luke’s Arcade",
@@ -15,37 +37,86 @@
         {
           "id": "ai",
           "name": "Apex Flow AI",
-          "url": "https://apexflowaivideogenerator.com"
+          "url": "https://apexflowaivideogenerator.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowAI"
+            }
+          ]
         },
         {
           "id": "3d",
           "name": "Apex Flow 3D Studio",
-          "url": "https://3d.apexflowlabs.com"
+          "url": "https://3d.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@APEXFLOW3D"
+            }
+          ]
         },
         {
           "id": "shield",
           "name": "Apex Flow Shield",
-          "url": "https://shield.apexflowlabs.com"
+          "url": "https://shield.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowShield"
+            }
+          ]
         },
         {
           "id": "rainbo",
           "name": "RAINBO",
-          "url": "https://rainbo.apexflowlabs.com"
+          "url": "https://rainbo.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowRAINBO"
+            }
+          ]
         },
         {
           "id": "pulse",
           "name": "Apex Flow Pulse",
-          "url": "https://pulse.apexflowlabs.com"
+          "url": "https://pulse.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowPulse"
+            }
+          ]
         },
         {
           "id": "scheduler",
           "name": "Apex Flow Scheduler",
-          "url": "https://scheduler.apexflowlabs.com"
+          "url": "https://scheduler.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowScheduler"
+            }
+          ]
         },
         {
           "id": "webscraper",
           "name": "Apex Flow Web Scraper",
-          "url": "https://webscraper.apexflowlabs.com"
+          "url": "https://webscraper.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowWebScraper"
+            }
+          ]
         }
       ]
     },
@@ -55,27 +126,62 @@
         {
           "id": "digital",
           "name": "Apex Flow Digital",
-          "url": "https://digital.apexflowlabs.com"
+          "url": "https://digital.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowDigitalOfficial"
+            }
+          ]
         },
         {
           "id": "affiliates",
           "name": "Apex Flow Affiliates",
-          "url": "https://affiliates.apexflowlabs.com"
+          "url": "https://affiliates.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowAffiliates"
+            }
+          ]
         },
         {
           "id": "partner-cloud",
           "name": "Apex Flow Partner Cloud",
-          "url": "https://partner-cloud.apexflowlabs.com"
+          "url": "https://partner-cloud.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowPartnerCloud"
+            }
+          ]
         },
         {
           "id": "revenue",
           "name": "Apex Flow Revenue",
-          "url": "https://revenue.apexflowlabs.com"
+          "url": "https://revenue.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowRevenue"
+            }
+          ]
         },
         {
           "id": "press",
           "name": "Apex Flow Press",
-          "url": "https://press.apexflowlabs.com"
+          "url": "https://press.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowPress"
+            }
+          ]
         },
         {
           "id": "spiker",
@@ -90,22 +196,95 @@
         {
           "id": "beauty",
           "name": "Apex Flow Beauty",
-          "url": "https://beauty.apexflowlabs.com"
+          "url": "https://beauty.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowBeauty"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/1190460610822302"
+            },
+            {
+              "platform": "instagram",
+              "label": "Instagram",
+              "url": "https://www.instagram.com/apexflowbeauty/"
+            },
+            {
+              "platform": "pinterest",
+              "label": "Pinterest",
+              "url": "https://www.pinterest.com/beauty3725/"
+            }
+          ]
         },
         {
           "id": "health",
           "name": "Apex Flow Health",
-          "url": "https://health.apexflowlabs.com"
+          "url": "https://health.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowHealth"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/1457544514105776"
+            },
+            {
+              "platform": "instagram",
+              "label": "Instagram",
+              "url": "https://www.instagram.com/apexflowhealth/"
+            },
+            {
+              "platform": "pinterest",
+              "label": "Pinterest",
+              "url": "https://www.pinterest.com/health0545/"
+            }
+          ]
         },
         {
           "id": "pets",
           "name": "Apex Flow Pets",
-          "url": "https://pets.apexflowlabs.com"
+          "url": "https://pets.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowPets"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/1326729130514501"
+            },
+            {
+              "platform": "instagram",
+              "label": "Instagram",
+              "url": "https://www.instagram.com/apexflowpets/"
+            },
+            {
+              "platform": "pinterest",
+              "label": "Pinterest",
+              "url": "https://www.pinterest.com/pets0332/"
+            }
+          ]
         },
         {
           "id": "gear",
           "name": "Apex Flow Gear",
-          "url": "https://gear.apexflowlabs.com"
+          "url": "https://gear.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowGear"
+            }
+          ]
         },
         {
           "id": "lukas-deans",
@@ -125,27 +304,62 @@
         {
           "id": "audio",
           "name": "Apex Flow Audio",
-          "url": "https://audio.apexflowlabs.com"
+          "url": "https://audio.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowAudio"
+            }
+          ]
         },
         {
           "id": "publishing",
           "name": "Apex Flow Publishing House",
-          "url": "https://books.apexflowlabs.com"
+          "url": "https://books.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowPublishingHouse"
+            }
+          ]
         },
         {
           "id": "academy",
           "name": "Apex Flow Academy",
-          "url": "https://academy.apexflowlabs.com"
+          "url": "https://academy.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowAcademy"
+            }
+          ]
         },
         {
           "id": "kids",
           "name": "Apex Flow Kids",
-          "url": "https://kids.apexflowlabs.com"
+          "url": "https://kids.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowKids"
+            }
+          ]
         },
         {
           "id": "media",
           "name": "Apex Flow Media",
-          "url": "https://media.apexflowlabs.com"
+          "url": "https://media.apexflowlabs.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@ApexFlowMediaOfficial"
+            }
+          ]
         }
       ]
     }

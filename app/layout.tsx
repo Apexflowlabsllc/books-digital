@@ -57,6 +57,7 @@ export const metadata: Metadata = {
     'Apex Flow Publishing House',
   ],
   formatDetection: { telephone: false, email: false, address: false },
+  other: { 'p:domain_verify': '01f0af0244665e2b9e0b2f102c9572ff' },
 };
 
 export const viewport: Viewport = {

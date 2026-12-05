@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Mail, Sparkles } from 'lucide-react';
+import { BookEditions } from './BookEditions';
 import { Cover } from './Cover';
 import { EmailGate } from './EmailGate';
 import { plannedDropLabel } from '@/lib/series-status';
@@ -110,6 +111,10 @@ export function ComingSoonBook({ book }: ComingSoonBookProps) {
               The 5 live series are here →
             </Link>
           </p>
+
+          <div className="mt-8 max-w-md">
+            <BookEditions book={book} />
+          </div>
         </div>
       </section>
 

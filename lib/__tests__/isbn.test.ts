@@ -85,8 +85,11 @@ test('an edition Bowker does not have yet is not printed', () => {
     hardcover: '979-8-90542-105-1',
     ebook: '979-8-90543-265-1',
   });
-  // the paperback number of s01_b31 is filed at Bowker as a hardback: held back
-  assert.equal(isbnsForBookId('s01_b31').paperback, undefined);
-  // the title of s02_b20 is misspelled at Bowker: held back
-  assert.deepEqual(isbnsForBookId('s02_b20'), {});
+  // s01_b31: paperback corrected at Bowker 2026-12-05; its hardback is not registered yet
+  assert.deepEqual(isbnsForBookId('s01_b31'), { paperback: '979-8-90247-189-9' });
+  // s02_b20: title corrected at Bowker 2026-12-05 on both print editions
+  assert.deepEqual(isbnsForBookId('s02_b20'), { paperback: '979-8-90247-231-5', hardcover: '979-8-90247-867-6' });
+  // Series 12 has nothing on file yet
+  assert.deepEqual(isbnsForBookId('s12_b53'), {});
+});
 });

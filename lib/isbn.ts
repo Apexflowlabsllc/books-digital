@@ -39,16 +39,15 @@ const BOOKS_PER_SERIES = 53;
 /** Inclusive [first, last] positions. */
 type Range = readonly [number, number];
 
-/* Read back from Bowker on 2026-12-05, all 3,000 numbers in the account.
+/* Read back from Bowker on 2026-12-05, all 3,000 numbers in the account, plus
+ * the records corrected and registered later that morning, each read back.
  * Registration of the remaining editions is in progress; widen these when it
  * has been read back. The gaps are deliberate:
- *   30  (s01_b31) paperback number is filed at Bowker as a hardback, and the
- *       hardback number is not registered yet
- *   72  (s02_b20) title is misspelled at Bowker, on both print editions
+ *   30  (s01_b31) hardback number is not registered yet
  *   339 (s07_b22) not registered yet */
 const ON_FILE: Record<Edition, readonly Range[]> = {
-  paperback: [[0, 29], [31, 71], [73, 338], [340, 355]],
-  hardcover: [[0, 29], [31, 71], [73, 265]],
+  paperback: [[0, 338], [340, 356]],
+  hardcover: [[0, 29], [31, 265]],
   ebook: [[0, 0], [265, 265]],
 };
 

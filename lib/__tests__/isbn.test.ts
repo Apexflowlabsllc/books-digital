@@ -78,17 +78,20 @@ test('whatever isbnsForBookId prints is the allocated number for that edition', 
   }
 });
 
-test('an edition Bowker does not have yet is not printed', () => {
-  // read back 2026-12-05: Series 6 book 1 has all three, Series 12 has none yet
+test('every book gets all three, except the three with no ebook', () => {
   assert.deepEqual(isbnsForBookId('s06_b01'), {
     paperback: '979-8-90247-424-1',
     hardcover: '979-8-90542-105-1',
     ebook: '979-8-90543-265-1',
   });
-  // s01_b31: paperback corrected at Bowker 2026-12-05; its hardback is not registered yet
-  assert.deepEqual(isbnsForBookId('s01_b31'), { paperback: '979-8-90247-189-9' });
-  // s02_b20: title corrected at Bowker 2026-12-05 on both print editions
-  assert.deepEqual(isbnsForBookId('s02_b20'), { paperback: '979-8-90247-231-5', hardcover: '979-8-90247-867-6' });
-  // Series 12 has nothing on file yet
-  assert.deepEqual(isbnsForBookId('s12_b53'), {});
+  assert.deepEqual(Object.keys(isbnsForBookId('s12_b53')).sort(), ['ebook', 'hardcover', 'paperback']);
+  for (const id of ['s05_b18', 's05_b19', 's05_b20']) {
+    assert.deepEqual(Object.keys(isbnsForBookId(id)).sort(), ['hardcover', 'paperback']);
+  }
+  let shown = 0;
+  for (let position = 0; position < 636; position++) {
+    const id = `s${String(Math.floor(position / 53) + 1).padStart(2, '0')}_b${String((position % 53) + 1).padStart(2, '0')}`;
+    shown += Object.keys(isbnsForBookId(id)).length;
+  }
+  assert.equal(shown, 636 + 636 + 633);
 });

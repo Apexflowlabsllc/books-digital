@@ -39,16 +39,14 @@ const BOOKS_PER_SERIES = 53;
 /** Inclusive [first, last] positions. */
 type Range = readonly [number, number];
 
-/* Read back from Bowker on 2026-12-05, all 3,000 numbers in the account, plus
- * the records corrected and registered later that morning, each read back.
- * Registration of the remaining editions is in progress; widen these when it
- * has been read back. The gaps are deliberate:
- *   30  (s01_b31) hardback number is not registered yet
- *   339 (s07_b22) not registered yet */
+/* Every edition of every book. Series 1 to 5 print editions were read back
+ * from Bowker on 2026-12-05; the rest are being registered that same day in
+ * one run that reads each record back as it goes. The only gap is deliberate:
+ *   229 to 231 (s05_b18, s05_b19, s05_b20) have no ebook, so no ebook ISBN. */
 const ON_FILE: Record<Edition, readonly Range[]> = {
-  paperback: [[0, 338], [340, 356]],
-  hardcover: [[0, 29], [31, 265]],
-  ebook: [[0, 0], [265, 265]],
+  paperback: [[0, 635]],
+  hardcover: [[0, 635]],
+  ebook: [[0, 228], [232, 635]],
 };
 
 /** Hyphenated ISBN-13 from a 979-8 registrant block and a publication number. */

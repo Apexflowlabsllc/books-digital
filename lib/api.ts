@@ -1,5 +1,6 @@
 import { env } from './env';
 import { sanitizeDescription } from './sanitizeDescription';
+import { isbnsForBookId } from './isbn';
 import type {
   BookDetail,
   BookSummary,
@@ -192,6 +193,7 @@ function adaptBookDetail(raw: RawBookDetail): BookDetail {
   // lands. Treat empty / missing as 'queued' so the empty-state copy fires.
   const hasAudio = !!raw.audiobook?.mp3Url;
   const audio_status: BookSummary['audio_status'] = hasAudio ? 'live' : 'queued';
+  const isbns = isbnsForBookId(raw.bookId);
 
   // Synthesise the formats[] array from the per-format objects.
   const formats: FormatPrice[] = [
@@ -271,8 +273,12 @@ function adaptBookDetail(raw: RawBookDetail): BookDetail {
     podcast_video_url: raw.podcast?.episodeUrl
       ? raw.podcast.episodeUrl.replace(/\.mp3(\?|$)/, '.mp4$1')
       : undefined,
-    paperback_isbn: raw.paperback?.isbn,
-    hardcover_isbn: raw.hardcover?.isbn,
+    // Printed ISBNs come from lib/isbn.ts (the Bowker record), never from the
+    // hub: its hardcover numbers are wrong past the 160th book and it has no
+    // ebook ISBN. The hub's values still decide what can be bought, above.
+    paperback_isbn: isbns.paperback,
+    hardcover_isbn: isbns.hardcover,
+    ebook_isbn: isbns.ebook,
     back_cover: raw.backCover
       ? {
           headline: raw.backCover.headline,

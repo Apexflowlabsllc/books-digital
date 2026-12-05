@@ -92,4 +92,3 @@ test('an edition Bowker does not have yet is not printed', () => {
   // Series 12 has nothing on file yet
   assert.deepEqual(isbnsForBookId('s12_b53'), {});
 });
-});

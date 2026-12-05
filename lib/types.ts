@@ -78,9 +78,11 @@ export interface BookDetail extends BookSummary {
   // instead of .mp3. Derived in lib/api.ts; the VideoPlayer component
   // hides itself if the backend hasn't uploaded the MP4 yet.
   podcast_video_url?: string;
-  // Per-format ISBN — needed for SEO Book schema.
+  // Per-format ISBN, from lib/isbn.ts (the Bowker record). Shown on the
+  // book page and used in the SEO Book schema. Absent until Bowker has it.
   paperback_isbn?: string;
   hardcover_isbn?: string;
+  ebook_isbn?: string;
   // Marketing back-cover content from the backend.
   back_cover?: {
     headline: string;

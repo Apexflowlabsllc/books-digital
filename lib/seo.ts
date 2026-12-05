@@ -179,7 +179,7 @@ export function fallbackBookSchema(book: BookDetail): unknown[] {
   const workExample = [
     book.paperback_isbn && { '@type': 'Book', bookFormat: 'https://schema.org/Paperback', isbn: book.paperback_isbn },
     book.hardcover_isbn && { '@type': 'Book', bookFormat: 'https://schema.org/Hardcover', isbn: book.hardcover_isbn },
-    { '@type': 'Book', bookFormat: 'https://schema.org/EBook' },
+    { '@type': 'Book', bookFormat: 'https://schema.org/EBook', ...(book.ebook_isbn ? { isbn: book.ebook_isbn } : {}) },
     book.audiobook && { '@type': 'Book', bookFormat: 'https://schema.org/AudiobookFormat' },
   ].filter(Boolean);
 
@@ -194,7 +194,9 @@ export function fallbackBookSchema(book: BookDetail): unknown[] {
       publisher: APEX_ORG,
       inLanguage: 'en',
       description: book.description,
-      ...(book.paperback_isbn ? { isbn: book.paperback_isbn } : {}),
+      // The node is declared as the ebook, so it carries the ebook's ISBN.
+      // The other editions carry theirs in workExample.
+      ...(book.ebook_isbn ? { isbn: book.ebook_isbn } : {}),
       bookFormat: 'https://schema.org/EBook',
       isBasedOn: SPIKER_BASED_ON,
       workExample,

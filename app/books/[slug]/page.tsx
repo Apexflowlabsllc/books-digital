@@ -11,6 +11,7 @@ import { env } from '@/lib/env';
 import { coverImageProps } from '@/lib/coverImage';
 import { BookAnswers, bookAnswers } from '@/components/BookAnswers';
 import { BookBackCover } from '@/components/BookBackCover';
+import { BookEditions } from '@/components/BookEditions';
 import { EmailGate } from '@/components/EmailGate';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { ClusterHub } from '@/components/ClusterHub';
@@ -325,6 +326,8 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
                 <li>· Bundle = ebook + audiobook, instant download, one click.</li>
               </ul>
             </div>
+
+            <BookEditions book={book} />
           </aside>
         </div>
       </section>

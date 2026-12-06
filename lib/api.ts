@@ -1,5 +1,6 @@
 import { env } from './env';
 import { sanitizeDescription } from './sanitizeDescription';
+import { ownBackFor } from './bookBacks';
 import { isbnsForBookId } from './isbn';
 import type {
   BookDetail,
@@ -188,7 +189,19 @@ function adaptSeriesSummary(raw: RawSeriesSummary): SeriesSummary {
   };
 }
 
-function adaptBookDetail(raw: RawBookDetail): BookDetail {
+function adaptBookDetail(rawIn: RawBookDetail): BookDetail {
+  // Use the book's own back cover in place of the shared series copy.
+  const own = ownBackFor(rawIn.bookId);
+  const raw: RawBookDetail = own
+    ? {
+        ...rawIn,
+        backCover: {
+          ...own,
+          callout: own.callout ?? rawIn.backCover?.callout ?? [],
+          nicheTag: rawIn.backCover?.nicheTag,
+        },
+      }
+    : rawIn;
   // Audio gating: mp3Url is empty string ('') on every book until R2 migration
   // lands. Treat empty / missing as 'queued' so the empty-state copy fires.
   const hasAudio = !!raw.audiobook?.mp3Url;

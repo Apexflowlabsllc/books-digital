@@ -1,0 +1,147 @@
+.xmas-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem;
+  padding: .25rem max(.5rem, calc((100vw - 80rem) / 2));
+  background: #752b35;
+  color: #fff6e5;
+}
+.xmas-banner a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  font-size: .875rem;
+  text-align: center;
+}
+.xmas-banner a:hover, .xmas-banner a:focus-visible { text-decoration: underline; }
+.xmas-banner a svg { flex-shrink: 0; }
+.xmas-banner button { display: grid; place-items: center; width: 44px; height: 44px; }
+.xmas-banner button:hover { background: #531e27; }
+.xmas-badge {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  min-height: 44px;
+  margin-block: .4rem;
+  padding: .4rem .75rem;
+  border: 1px solid #97615a;
+  border-radius: .25rem;
+  background: #3a191e;
+  color: #fff0d9;
+  font-size: .83rem;
+}
+.xmas-badge:hover { background: #5b232d; }
+.xmas-hero, .xmas-bonus, .xmas-home {
+  background: radial-gradient(ellipse at 92% 30%, #6d3438, transparent 54%), #35171d;
+  color: #fff4e2;
+  border-block: 1px solid #815257;
+}
+.xmas-hero-grid { display: grid; gap: 2.5rem; align-items: center; padding-block: clamp(2.75rem, 8vw, 7rem); }
+.xmas-hero h1 {
+  margin-top: 1rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.6rem, 7vw, 6.8rem);
+  line-height: .98;
+  letter-spacing: -.05em;
+}
+.xmas-hero h1 em { color: #ffd48e; }
+.xmas-cover-wrap {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.1rem, 3vw, 2.5rem);
+  min-width: 0;
+  background: radial-gradient(ellipse, #b3685c55, transparent 70%);
+}
+.xmas-cover {
+  display: block;
+  width: clamp(9rem, 35vw, 18rem);
+  height: auto;
+  box-shadow: 10px 18px 38px #190b10b0;
+  transform: rotate(5deg);
+}
+.xmas-eyebrow, .xmas-clock-caption {
+  color: #f5c982;
+  font-family: var(--font-mono), monospace;
+  font-size: .73rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.xmas-muted { color: #e2c8c2; }
+.xmas-clock { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
+.xmas-clock div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  min-width: 62px;
+  padding: .5rem;
+  border: 1px solid #a6736c;
+  border-radius: .25rem;
+  background: #35171d;
+}
+.xmas-clock dt { font-size: .7rem; color: #e2c8c2; }
+.xmas-clock dd { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.xmas-home {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.35rem, 4vw, 3rem);
+  border: 1px solid #815257;
+  border-radius: .35rem;
+}
+.xmas-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: .75rem 1.2rem;
+  border: 1px solid #ffdc9f;
+  border-radius: .25rem;
+  background: #f9d08c;
+  color: #30141a;
+  font-weight: 650;
+  text-align: center;
+}
+.xmas-button:hover:not(:disabled) { background: #ffe4b3; }
+.xmas-button-secondary { background: transparent; color: #fff4e2; }
+.xmas-button-secondary:hover:not(:disabled) { color: #30141a; }
+.xmas-button:disabled { cursor: not-allowed; opacity: .60; }
+.xmas-offer-grid { display: grid; gap: 1rem; }
+.xmas-offer, .xmas-faq {
+  min-width: 0;
+  border: 1px solid #815257;
+  border-radius: .35rem;
+  background: #25161b;
+  color: #fff4e2;
+}
+.xmas-offer { display: flex; flex-direction: column; padding: clamp(1.25rem, 3.5vw, 2.15rem); scroll-margin-top: 6rem; }
+.xmas-input, .xmas-pick {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #9a706e;
+  border-radius: .25rem;
+  padding: .5rem .7rem;
+  background: #311f26;
+  color: #fff4e2;
+}
+.xmas-input { margin-top: .4rem; }
+.xmas-pick { text-align: left; }
+.xmas-pick:hover:not(:disabled) { background: #492933; }
+.xmas-book-list { display: grid; max-height: 15rem; overflow: auto; border-top: 1px solid #6b454b; }
+.xmas-book-list li { padding: .65rem .1rem; border-bottom: 1px solid #6b454b; }
+.xmas-faq summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 600; }
+.xmas-bonus svg { color: #f9d08c; }
+
+@media (min-width: 640px) {
+  .xmas-offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xmas-offer:last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 800px) {
+  .xmas-hero-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+}

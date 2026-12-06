@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Mic, Headphones, Film } from 'lucide-react';
 import { PageShell } from '@/components/PageShell';
+import { ChristmasPromo } from '@/components/ChristmasPromo';
 import { Cover } from '@/components/Cover';
 import { PriceSelector } from '@/components/PriceSelector';
 import { PreviewAudio } from '@/components/PreviewAudio';
@@ -108,6 +109,7 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
       <PageShell seriesColor={book.series_color}>
         <JsonLdSchema bundle={null} fallback={fallbackBookSchema(book)} />
         <ComingSoonBook book={book} />
+          <div className="container-x pb-8"><ChristmasPromo variant="badge" /></div>
       </PageShell>
     );
   }
@@ -168,6 +170,7 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
           <h1 className="font-display text-3xl leading-[1.05] text-ink md:text-5xl lg:text-6xl">
             {book.title}
           </h1>
+          <ChristmasPromo variant="badge" />
           {book.subtitle ? (
             <p className="mt-3 font-display text-base text-ink-dim md:text-2xl">{book.subtitle}</p>
           ) : null}
@@ -322,8 +325,8 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
               <p className="eyebrow mb-2">FYI</p>
               <ul className="space-y-2 text-ink-dim">
                 <li>· 90 chapters. One per day of the 90-day program.</li>
-                <li>· Audiobook narrated via supervised Polly Neural.</li>
-                <li>· Bundle = ebook + audiobook, instant download, one click.</li>
+                {book.audiobook?.full_url && <li>· Audiobook narrated via supervised Polly Neural.</li>}
+                {book.audiobook?.full_url && <li>· Ebook and audiobook bundle available for instant download.</li>}
               </ul>
             </div>
 

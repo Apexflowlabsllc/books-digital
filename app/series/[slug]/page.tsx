@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { PageShell } from '@/components/PageShell';
+import { ChristmasPromo } from '@/components/ChristmasPromo';
 import { BookCard } from '@/components/BookCard';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { getSeries, getSeriesSeo } from '@/lib/api';
@@ -36,6 +37,7 @@ export default async function SeriesDetailPage({ params }: SeriesRouteProps) {
   return (
     <PageShell seriesColor={series.color_hex}>
       <JsonLdSchema bundle={seo} fallback={fallbackSeriesSchema(series)} />
+      <div className="container-x"><ChristmasPromo variant="badge" /></div>
 
       <section className="relative overflow-hidden border-b border-line bg-bg">
         <div

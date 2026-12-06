@@ -1,4 +1,5 @@
 import { PageShell } from '@/components/PageShell';
+import { ChristmasPromo } from '@/components/ChristmasPromo';
 import { Hero } from '@/components/Hero';
 import { SeriesCard } from '@/components/SeriesCard';
 import { SeriesLaunchWall } from '@/components/SeriesLaunchWall';
@@ -35,6 +36,7 @@ export default async function SeriesPage() {
   return (
     <PageShell>
       <JsonLdSchema bundle={seo} fallback={fallbackPageSchema('/series', 'The 12 series')} />
+      <div className="container-x"><ChristmasPromo variant="badge" /></div>
 
       <Hero
         eyebrow="The 12 series"

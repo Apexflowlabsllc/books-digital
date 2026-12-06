@@ -4,8 +4,8 @@ import { useState, useTransition } from 'react';
 import { Loader2, Download, Headphones, Layers, BookOpen, BookMarked } from 'lucide-react';
 import type { BookDetail } from '@/lib/types';
 import { env } from '@/lib/env';
-import { LAUNCH, launchPrice } from '@/lib/launch';
 import { getStoredReferralCode } from '@/lib/referral';
+import { useChristmasActive } from './ChristmasPromo';
 
 type DirectFormat = 'ebook' | 'audiobook' | 'bundle' | 'paperback' | 'hardcover';
 
@@ -70,6 +70,8 @@ function BuyButton({ format, label, helper, priceUsd, icon, highlight, onBuy, bu
  * isn't deployed yet on a given environment.
  */
 export function PriceSelector({ book }: PriceSelectorProps) {
+  const hasAudio = book.audio_status === 'live' && Boolean(book.audiobook?.full_url);
+  const christmas = useChristmasActive();
   const [isPending, startTransition] = useTransition();
   const [pendingFormat, setPendingFormat] = useState<DirectFormat | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -121,7 +123,7 @@ export function PriceSelector({ book }: PriceSelectorProps) {
         pending={isPending}
         busy={isPending && pendingFormat === 'ebook'}
       />
-      <BuyButton
+      {hasAudio && <BuyButton
         format="audiobook"
         label="Buy audiobook"
         helper="Instant download · MP3"
@@ -130,8 +132,8 @@ export function PriceSelector({ book }: PriceSelectorProps) {
         onBuy={handleBuy}
         pending={isPending}
         busy={isPending && pendingFormat === 'audiobook'}
-      />
-      <BuyButton
+      />}
+      {hasAudio && <BuyButton
         format="bundle"
         label="Bundle — ebook + audiobook"
         helper="Both digital formats"
@@ -141,7 +143,8 @@ export function PriceSelector({ book }: PriceSelectorProps) {
         onBuy={handleBuy}
         pending={isPending}
         busy={isPending && pendingFormat === 'bundle'}
-      />
+      />}
+      {!hasAudio && christmas && <p className="text-sm text-ink-dim">audio coming Jan 2027</p>}
 
       {/* Digital / physical divider */}
       <div className="flex items-center gap-3 pt-2">

@@ -30,6 +30,8 @@ export interface BookSummary {
   primary_keyword?: string;
   voice_intensity?: number; // 1-9 (⚔ rating)
   spiker_case_study_flag?: boolean;
+  // Newer catalog responses distinguish released manuscripts explicitly.
+  is_authentic?: boolean;
 }
 
 export interface ReviewExcerpt {
@@ -45,11 +47,6 @@ export interface BookDetail extends BookSummary {
   // Backend's internal book id (e.g. "s01_b01"). Stable across slug
   // renames — Stripe checkout uses this as the cart-line identity.
   book_id?: string;
-  // True only when this book's audio/podcast files actually exist in R2.
-  // false means the inline player is borrowing a peer's file via the
-  // backend's cycling fallback; UI must cap that at a 30-sec preview
-  // and surface a "Buy the audiobook" CTA afterward.
-  is_authentic?: boolean;
   // Direct-sale prices for our Stripe checkout (different from the
   // retail priceUsd which is what Amazon/IngramSpark list). Defaulted
   // in the adapter until backend ships the dedicated fields.

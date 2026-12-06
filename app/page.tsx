@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { PageShell } from '@/components/PageShell';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { SeriesLaunchWall } from '@/components/SeriesLaunchWall';
@@ -8,6 +9,7 @@ import { TERM_COUNT, PHRASE_COUNT } from '@/lib/encyclopedia';
 import { FORMAT_LABEL, FORMAT_NOTE, FORMAT_ORDER } from '@/lib/pricing';
 import { catalogFacts } from '@/lib/catalogFacts';
 import { seriesShelves } from '@/lib/seriesShelves';
+import { ChristmasPromo } from '@/components/ChristmasPromo';
 
 export async function generateMetadata() {
   const catalog = await getCatalog();
@@ -81,14 +83,14 @@ export default async function HomePage() {
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <a
+            <Link
               href="/books"
               className="rounded-sm bg-accent px-7 py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-bg"
             >
               {facts.titlesAvailable > 0
                 ? 'See all ' + facts.titlesAvailable.toLocaleString() + ' books'
                 : 'Browse all books'}
-            </a>
+            </Link>
             <a
               href="#read-sample"
               className="rounded-sm border border-line px-7 py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink"
@@ -105,6 +107,8 @@ export default async function HomePage() {
         <RotatingBook />
         </div>
       </section>
+
+      <ChristmasPromo variant="home" />
 
       {/* ── THE WALL ────────────────────────────────────────────────────
         * The store itself. Tap a spine: it rattles loose, ignites, climbs off

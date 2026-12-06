@@ -5,8 +5,10 @@ import { env } from '@/lib/env';
 import Script from 'next/script';
 import { Suspense } from 'react';
 import { ReferralCapture } from '@/components/ReferralCapture';
+import { ChristmasPromo } from '@/components/ChristmasPromo';
 
 import './globals.css';
+import './christmas.css';
 
 const geist = Geist({
   subsets: ['latin'],
@@ -75,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           hydrates. Scoped to this element only — the rest of the tree
           still gets full hydration checking. */}
       <body suppressHydrationWarning>
+        <ChristmasPromo variant="banner" />
         {children}
         <Suspense fallback={null}>
           <ReferralCapture />

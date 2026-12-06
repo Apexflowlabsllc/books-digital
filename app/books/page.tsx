@@ -1,5 +1,6 @@
 import { PageShell } from '@/components/PageShell';
 import { CatalogFilters } from '@/components/CatalogFilters';
+import { ChristmasPromo } from '@/components/ChristmasPromo';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { getCatalog, getPageSeo, getSeriesList } from '@/lib/api';
 import { buildMetadata, fallbackPageSchema, collectionPageSchema } from '@/lib/seo';
@@ -78,6 +79,7 @@ export default async function BooksPage({ searchParams }: {
         <h1 className="mt-5 font-display text-[clamp(34px,5.4vw,64px)] font-light leading-[1.02] tracking-[-0.03em] text-ink">
           Every book, by series.
         </h1>
+        <ChristmasPromo variant="badge" />
         <p className="mt-5 max-w-[58ch] text-[15px] leading-relaxed text-ink-dim">
           {facts.titlesAvailable.toLocaleString()} books available now, from a {facts.titlesPlanned.toLocaleString()}-title programme across {seriesCount} series, each one a 90-day
           course. Shelves open one at a time — pick a fight and the rest gets out of the way.

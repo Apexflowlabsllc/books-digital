@@ -2,6 +2,7 @@ import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   reactStrictMode: true,
+  outputFileTracingIncludes: { '/api/christmas/download': ['./assets/christmas/*.pdf'] },
   images: {
     /* 2026-05-18 INCIDENT: Next/Image optimization on Vercel double-bills
      * when fetching from remote sources. Set unoptimized=true to bypass

@@ -4,7 +4,7 @@ import { PageShell } from '@/components/PageShell';
 import { ChristmasPromo } from '@/components/ChristmasPromo';
 import { BookCard } from '@/components/BookCard';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
-import { getSeries, getSeriesSeo } from '@/lib/api';
+import { getSeries } from '@/lib/api';
 import { buildMetadata, fallbackSeriesSchema } from '@/lib/seo';
 import { intensityGlyphs, seriesCountLabel, waveLabel } from '@/lib/utils';
 import { empty } from '@/lib/voice';
@@ -28,7 +28,7 @@ export const revalidate = 3600;
 
 export default async function SeriesDetailPage({ params }: SeriesRouteProps) {
   const { slug } = await params;
-  const [series, seo] = await Promise.all([getSeries(slug), getSeriesSeo(slug)]);
+  const series = await getSeries(slug);
 
   if (!series) notFound();
 
@@ -36,7 +36,7 @@ export default async function SeriesDetailPage({ params }: SeriesRouteProps) {
 
   return (
     <PageShell seriesColor={series.color_hex}>
-      <JsonLdSchema bundle={seo} fallback={fallbackSeriesSchema(series)} />
+      <JsonLdSchema bundle={null} fallback={fallbackSeriesSchema({ ...series, books })} />
       <div className="container-x"><ChristmasPromo variant="badge" /></div>
 
       <section className="relative overflow-hidden border-b border-line bg-bg">

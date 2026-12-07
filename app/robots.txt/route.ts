@@ -7,20 +7,12 @@ export const revalidate = 86400;
 export function GET() {
   const siteUrl = env.siteUrl.replace(/\/$/, '');
   const body = `User-agent: GPTBot
-Allow: /
-
+User-agent: OAI-SearchBot
 User-agent: ClaudeBot
-Allow: /
-
+User-agent: Claude-SearchBot
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: Google-Extended
-Allow: /
-
 User-agent: Bingbot
-Allow: /
-
 User-agent: *
 Allow: /
 Disallow: /thanks

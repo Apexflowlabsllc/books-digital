@@ -4,8 +4,9 @@ import { Hero } from '@/components/Hero';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { CountUp } from '@/components/CountUp';
 import { Reveal } from '@/components/Reveal';
-import { getCatalog, getPageSeo } from '@/lib/api';
-import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
+import { getCatalog } from '@/lib/api';
+import { env } from '@/lib/env';
+import { BRIAN_PERSON, buildMetadata } from '@/lib/seo';
 import { catalogFacts } from '@/lib/catalogFacts';
 
 export const metadata = buildMetadata({
@@ -18,10 +19,7 @@ export const metadata = buildMetadata({
 export const revalidate = 3600;
 
 export default async function AboutBrianPage() {
-  const [catalog, seo] = await Promise.all([
-    getCatalog(),
-    getPageSeo('/about-brian'),
-  ]);
+  const catalog = await getCatalog();
 
   /* "Books shipped" was reading catalog.total — the full 636-row catalog,
    * not what's actually finished — so it showed 636 under a "Live count"
@@ -33,14 +31,15 @@ export default async function AboutBrianPage() {
   return (
     <PageShell>
       <JsonLdSchema
-        bundle={seo}
+        bundle={null}
         fallback={[
-          ...fallbackPageSchema('/about-brian', 'About Brian Spiker'),
           {
             '@context': 'https://schema.org',
             '@type': 'ProfilePage',
-            mainEntity: { '@id': 'https://apexflowlabs.com/about-brian#person' },
-            url: 'https://books.apexflowlabs.com/about-brian',
+            '@id': `${env.siteUrl}/about-brian#profile`,
+            name: 'About Brian Spiker',
+            mainEntity: BRIAN_PERSON,
+            url: `${env.siteUrl}/about-brian`,
           },
         ]}
       />

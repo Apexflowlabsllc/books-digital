@@ -80,6 +80,7 @@ export interface BookDetail extends BookSummary {
   paperback_isbn?: string;
   hardcover_isbn?: string;
   ebook_isbn?: string;
+  audiobook_isbn?: string;
   // Marketing back-cover content from the backend.
   back_cover?: {
     headline: string;

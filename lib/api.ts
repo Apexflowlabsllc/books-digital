@@ -286,12 +286,11 @@ function adaptBookDetail(rawIn: RawBookDetail): BookDetail {
     podcast_video_url: raw.podcast?.episodeUrl
       ? raw.podcast.episodeUrl.replace(/\.mp3(\?|$)/, '.mp4$1')
       : undefined,
-    // Printed ISBNs come from lib/isbn.ts (the Bowker record), never from the
-    // hub: its hardcover numbers are wrong past the 160th book and it has no
-    // ebook ISBN. The hub's values still decide what can be bought, above.
+    // The edition ledger is reconciled independently of storefront availability.
     paperback_isbn: isbns.paperback,
     hardcover_isbn: isbns.hardcover,
     ebook_isbn: isbns.ebook,
+    audiobook_isbn: isbns.audiobook,
     back_cover: raw.backCover
       ? {
           headline: raw.backCover.headline,

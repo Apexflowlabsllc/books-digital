@@ -3,9 +3,9 @@ import { ArrowLeft, ArrowRight, Mail, Sparkles } from 'lucide-react';
 import { BookEditions } from './BookEditions';
 import { Cover } from './Cover';
 import { EmailGate } from './EmailGate';
-import { plannedDropLabel } from '@/lib/series-status';
 import { waveLabel } from '@/lib/utils';
 import type { BookDetail } from '@/lib/types';
+import { retailersForBook } from '@/lib/bookEditions';
 
 interface ComingSoonBookProps {
   book: BookDetail;
@@ -19,7 +19,7 @@ interface ComingSoonBookProps {
  * and any inbound traffic gets converted to a lead.
  */
 export function ComingSoonBook({ book }: ComingSoonBookProps) {
-  const dropLabel = plannedDropLabel(book.wave);
+  const availableAtRetail = retailersForBook(book).length > 0;
 
   return (
     <>
@@ -64,6 +64,12 @@ export function ComingSoonBook({ book }: ComingSoonBookProps) {
           {book.subtitle ? (
             <p className="mt-4 font-display text-xl text-ink-dim md:text-2xl">{book.subtitle}</p>
           ) : null}
+          <p className="mt-4 text-sm text-ink-dim">By <Link href="/about-brian" className="underline">Brian Spiker</Link></p>
+          {availableAtRetail && (
+            <p className="mt-3 text-sm">
+              <a href="#edition-ebook" className="text-accent underline">See ebook purchase options</a>
+            </p>
+          )}
 
           {/* Coming Soon panel — replaces the purchase stack */}
           <div
@@ -73,15 +79,16 @@ export function ComingSoonBook({ book }: ComingSoonBookProps) {
             <div className="flex items-center gap-3">
               <Sparkles className="h-5 w-5 text-accent" aria-hidden />
               <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
-                {dropLabel}
+                Publisher store
               </p>
             </div>
             <h2 className="mt-3 font-display text-2xl text-ink md:text-3xl">
-              <span className="metallic-text">Coming soon.</span>
+              <span className="metallic-text">{availableAtRetail ? 'Direct sales coming soon.' : 'Coming soon.'}</span>
             </h2>
             <p className="mt-3 text-sm leading-[1.6] text-ink-dim md:text-base">
-              {book.series_name} is on Brian&rsquo;s desk now. No early access, no preorder
-              gimmick — when it ships, you&rsquo;ll get a note. That&rsquo;s it.
+              {availableAtRetail
+                ? 'The ebook is available from a retailer now. Sign up below for a direct store release update.'
+                : 'Sign up below for a release update.'}
             </p>
 
             <ul className="mt-5 space-y-1.5 text-[12px] text-ink-mute">

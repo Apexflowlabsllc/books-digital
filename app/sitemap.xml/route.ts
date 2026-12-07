@@ -16,12 +16,11 @@ export const revalidate = 3600;
  */
 export async function GET() {
   const siteUrl = env.siteUrl.replace(/\/$/, '');
-  const today = new Date().toISOString().slice(0, 10);
 
   const entries: Array<{ loc: string; lastmod?: string }> = [
-    { loc: `${siteUrl}/sitemap-static.xml`, lastmod: today },
-    { loc: `${siteUrl}/sitemap-series.xml`, lastmod: today },
-    { loc: `${siteUrl}/sitemap-books.xml`, lastmod: today },
+    { loc: `${siteUrl}/sitemap-static.xml` },
+    { loc: `${siteUrl}/sitemap-series.xml` },
+    { loc: `${siteUrl}/sitemap-books.xml` },
   ];
 
   return new Response(sitemapIndexXml(entries), {

@@ -26,16 +26,13 @@ export const revalidate = 3600;
 export async function GET() {
   const siteUrl = env.siteUrl.replace(/\/$/, '');
   const catalog = await getCatalog();
-  const books = catalog?.books ?? [];
-
-  const today = new Date().toISOString().slice(0, 10);
-  const entries = books.map((b) => ({
-    loc: `${siteUrl}/books/${b.slug}`,
-    lastmod: today,
-    changefreq: 'weekly',
-    // A book someone can actually buy is worth more than one still to come.
-    priority: (b.formats ?? []).some((f) => f.available) ? 0.8 : 0.5,
-  }));
+  if (!catalog?.books.length || catalog.total !== catalog.books.length) {
+    return new Response('Book catalog temporarily unavailable.', {
+      status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '300' },
+    });
+  }
+  const entries = [...new Set(catalog.books.map(({ slug }) => `${siteUrl}/books/${slug}`))]
+    .map((loc) => ({ loc }));
 
   return new Response(urlsetXml(entries), {
     headers: {

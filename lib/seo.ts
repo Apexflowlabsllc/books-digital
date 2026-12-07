@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { env } from './env';
 import type { BookDetail, SeriesDetail } from './types';
 import { imageProxy } from './utils';
+import { bookEditions, retailersForBook } from './bookEditions';
 
 const SITE_NAME = 'Apex Flow Publishing House';
 const DEFAULT_DESCRIPTION =
@@ -60,7 +61,7 @@ export function buildMetadata(input: {
 // Entity unification: every Person reference points at the same @id, and the
 // sameAs array glues Brian-the-author to Brian-the-13-year-business-operator
 // across every domain so crawlers + LLMs treat them as one entity.
-const BRIAN_PERSON = {
+export const BRIAN_PERSON = {
   '@type': 'Person',
   '@id': `${APEX_LABS_URL}/about-brian#person`,
   name: 'Brian Spiker',
@@ -79,11 +80,8 @@ const BRIAN_PERSON = {
     { '@type': 'Organization', name: SITE_NAME, url: env.siteUrl },
   ],
   sameAs: [
-    SPIKER_URL,
-    APEX_LABS_URL,
-    env.siteUrl,
-    'https://www.google.com/maps/place/Spiker+Carpet+and+Tile+Care',
-    'https://www.youtube.com/@apexrawmotivation',
+    'https://www.linkedin.com/in/spikercarpetandtilecare',
+    'https://books.apple.com/us/artist/brian-spiker/1862955742',
   ],
 };
 
@@ -135,21 +133,10 @@ const SPIKER_BASED_ON = {
 };
 
 
-/**
- * Availability must reflect reality, not optimism.
- *
- * Every Offer emitted here was hardcoded to `InStock`. Audited against the
- * catalog: 252 of the 636 books have no purchasable format at all. Their pages
- * correctly tell a human "Coming soon" — and then told Google, and every
- * answer engine, that three formats were in stock. Declaring unavailable
- * products as InStock is a structured-data violation that carries a manual
- * action, and it makes an AI answer confidently wrong about what can be
- * bought.
- *
- * The `formats` array on BookDetail already carries the truth per format.
- */
 export function fallbackBookSchema(book: BookDetail): unknown[] {
   const url = `${env.siteUrl}/books/${book.slug}`;
+  const workId = `${url}#work`;
+  const seriesUrl = `${env.siteUrl}/series/${book.series_slug}`;
   const image = imageProxy(book.cover_r2_key);
   const reviews = (book.reviews ?? []).slice(0, 3).map((r) => ({
     '@type': 'Review',
@@ -160,33 +147,32 @@ export function fallbackBookSchema(book: BookDetail): unknown[] {
       : {}),
   }));
 
-  const audiobookFormat =
-    book.audiobook?.full_url || book.audiobook?.sample_url
-      ? [
-          {
-            '@context': 'https://schema.org',
-            '@type': 'Audiobook',
-            name: book.title,
-            url,
-            duration: book.audiobook.duration_seconds
-              ? `PT${Math.round(book.audiobook.duration_seconds / 60)}M`
-              : undefined,
-            author: BRIAN_PERSON,
-          },
-        ]
-      : [];
-
-  const workExample = [
-    book.paperback_isbn && { '@type': 'Book', bookFormat: 'https://schema.org/Paperback', isbn: book.paperback_isbn },
-    book.hardcover_isbn && { '@type': 'Book', bookFormat: 'https://schema.org/Hardcover', isbn: book.hardcover_isbn },
-    { '@type': 'Book', bookFormat: 'https://schema.org/EBook', ...(book.ebook_isbn ? { isbn: book.ebook_isbn } : {}) },
-    book.audiobook && { '@type': 'Book', bookFormat: 'https://schema.org/AudiobookFormat' },
-  ].filter(Boolean);
+  const workExample = bookEditions(book).map(({ format, isbn, schemaFormat }) => {
+    const offers = retailersForBook(book).filter((store) => store.format === format).map((store) => ({
+      '@type': 'Offer',
+      url: store.url,
+      seller: { '@type': 'Organization', name: store.name },
+      ...(store.price !== undefined && { price: store.price, priceCurrency: store.currency }),
+      ...(store.country && { eligibleRegion: store.country }),
+    }));
+    return {
+      '@type': format === 'audiobook' ? ['Book', 'Audiobook'] : 'Book',
+      '@id': `${url}#edition-${format}`,
+      name: book.title,
+      url: `${url}#edition-${format}`,
+      bookFormat: `https://schema.org/${schemaFormat}`,
+      ...(isbn && { isbn: isbn.replace(/-/g, '') }),
+      inLanguage: 'en',
+      exampleOfWork: { '@id': workId },
+      ...(offers.length > 0 && { offers }),
+    };
+  });
 
   return [
     {
       '@context': 'https://schema.org',
       '@type': 'Book',
+      '@id': workId,
       name: book.title,
       url,
       image,
@@ -194,17 +180,13 @@ export function fallbackBookSchema(book: BookDetail): unknown[] {
       publisher: APEX_ORG,
       inLanguage: 'en',
       description: book.description,
-      // The node is declared as the ebook, so it carries the ebook's ISBN.
-      // The other editions carry theirs in workExample.
-      ...(book.ebook_isbn ? { isbn: book.ebook_isbn } : {}),
-      bookFormat: 'https://schema.org/EBook',
-      isBasedOn: SPIKER_BASED_ON,
-      workExample,
+      position: book.book_number,
+      isPartOf: { '@type': 'BookSeries', '@id': `${seriesUrl}#series`, url: seriesUrl, name: book.series_name },
+      ...(workExample.length > 0 && { workExample }),
       ...(reviews.length ? { review: reviews } : {}),
     },
     { '@context': 'https://schema.org', ...BRIAN_PERSON },
     { '@context': 'https://schema.org', ...APEX_ORG },
-    ...audiobookFormat,
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -235,11 +217,11 @@ export function fallbackSeriesSchema(series: SeriesDetail): unknown[] {
       '@type': 'CollectionPage',
       name: `${series.name} — Apex Flow Publishing House`,
       url,
-      isBasedOn: SPIKER_BASED_ON,
+      about: { '@type': 'BookSeries', '@id': `${url}#series`, url, name: series.name, author: BRIAN_PERSON },
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: series.books?.length ?? series.book_count,
-        itemListElement: (series.books ?? []).slice(0, 25).map((b, i) => ({
+        itemListElement: (series.books ?? []).map((b, i) => ({
           '@type': 'ListItem',
           position: i + 1,
           url: `${env.siteUrl}/books/${b.slug}`,

@@ -170,6 +170,9 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
           <h1 className="font-display text-3xl leading-[1.05] text-ink md:text-5xl lg:text-6xl">
             {book.title}
           </h1>
+          <p className="mt-4 text-sm text-ink-dim">
+            By <Link href="/about-brian" className="underline">Brian Spiker</Link>
+          </p>
           <ChristmasPromo variant="badge" />
           {book.subtitle ? (
             <p className="mt-3 font-display text-base text-ink-dim md:text-2xl">{book.subtitle}</p>

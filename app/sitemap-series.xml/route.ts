@@ -7,18 +7,12 @@ export const revalidate = 3600;
 export async function GET() {
   const siteUrl = env.siteUrl.replace(/\/$/, '');
   const data = await getSeriesList();
-  const list = data?.series ?? [];
-  const today = new Date().toISOString().slice(0, 10);
-
-  const entries: Array<{ loc: string; lastmod: string; changefreq: string; priority: number }> = [
-    { loc: `${siteUrl}/series`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
-    ...list.map((s) => ({
-      loc: `${siteUrl}/series/${s.slug}`,
-      lastmod: today,
-      changefreq: 'weekly',
-      priority: 0.8,
-    })),
-  ];
+  if (!data?.series.length) {
+    return new Response('Series catalog temporarily unavailable.', {
+      status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '300' },
+    });
+  }
+  const entries = data.series.map(({ slug }) => ({ loc: `${siteUrl}/series/${slug}` }));
 
   return new Response(urlsetXml(entries), {
     headers: {

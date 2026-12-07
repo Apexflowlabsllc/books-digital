@@ -51,11 +51,9 @@ const BLOG_PATHS = BLOG_POSTS.map((p) => ({
 
 export function GET() {
   const siteUrl = env.siteUrl.replace(/\/$/, '');
-  const today = new Date().toISOString().slice(0, 10);
 
   const entries = [...STATIC_PATHS, ...CLUSTER_PATHS, ...PROBLEM_PATHS, ...BLOG_PATHS].map((s) => ({
     loc: `${siteUrl}${s.path}`,
-    lastmod: today,
     priority: s.priority,
     changefreq: s.changefreq,
   }));

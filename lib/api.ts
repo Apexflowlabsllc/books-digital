@@ -2,6 +2,7 @@ import { env } from './env';
 import { sanitizeDescription } from './sanitizeDescription';
 import { ownBackFor } from './bookBacks';
 import { isbnsForBookId } from './isbn';
+import { bookSlugOverrides } from './book-slug-overrides';
 import type {
   BookDetail,
   BookSummary,
@@ -166,6 +167,17 @@ interface RawBookDetail {
   categories?: string[];
   relatedBooks?: Array<{ id: string; type: string; score: number; rationale: string }>;
   generatedAt?: string;
+}
+
+// Three upstream slug collisions resolve to older books. Match catalog rows by
+// series and book number and retain the older books' public URLs.
+const correctedBooks: Readonly<Record<string, RawBookDetail>> = bookSlugOverrides;
+
+function canonicalCatalogBook(book: BookSummary): BookSummary {
+  const corrected = Object.values(correctedBooks).find(
+    (entry) => entry.series.slug === book.series_slug && entry.bookNumber === book.book_number,
+  );
+  return corrected ? { ...book, slug: corrected.slug } : book;
 }
 
 // Convert dollars (e.g. 6.99) to cents (699). Defaults to Master §1.5 prices
@@ -356,18 +368,19 @@ export async function getCatalog(q: CatalogQuery = {}): Promise<CatalogResponse 
 
   // Catalog returns BookSummary[] natively — no per-book transform needed.
   return {
-    books: raw.books ?? [],
+    books: (raw.books ?? []).map(canonicalCatalogBook),
     total: raw.total ?? raw.count ?? raw.books?.length ?? 0,
   };
 }
 
 export async function getBook(slug: string): Promise<BookDetail | null> {
+  const corrected = Object.prototype.hasOwnProperty.call(correctedBooks, slug) ? correctedBooks[slug] : undefined;
   const raw = await backendSafe<RawBookDetail>(`/api/v1/books/${slug}`, {
     revalidate: 3600,
     tags: ['book', `book:${slug}`],
   });
-  if (!raw) return null;
-  return adaptBookDetail(raw);
+  if (raw && (!corrected || corrected.bookId === raw.bookId)) return adaptBookDetail(raw);
+  return corrected ? adaptBookDetail(corrected) : null;
 }
 
 export async function getSeriesList(): Promise<{ series: SeriesSummary[] } | null> {
@@ -407,7 +420,7 @@ export async function getSeries(slug: string): Promise<SeriesDetail | null> {
   return {
     ...adaptSeriesSummary(rawSeries),
     long_desc: rawSeries.promise,
-    books: rawCatalog?.books ?? [],
+    books: (rawCatalog?.books ?? []).map(canonicalCatalogBook),
   };
 }
 
@@ -430,7 +443,7 @@ export async function getCluster(
     tags: ['cluster', `cluster:${slug}`],
   });
   if (raw?.books && raw.books.length > 0) {
-    return { books: raw.books };
+    return { books: raw.books.map(canonicalCatalogBook) };
   }
   // Fallback: pull catalog filtered by series and concatenate.
   const lists = await Promise.all(
@@ -443,7 +456,7 @@ export async function getCluster(
   const seen = new Set<string>();
   const books: BookSummary[] = [];
   for (const list of lists) {
-    for (const b of list?.books ?? []) {
+    for (const b of (list?.books ?? []).map(canonicalCatalogBook)) {
       if (seen.has(b.slug)) continue;
       seen.add(b.slug);
       books.push(b);

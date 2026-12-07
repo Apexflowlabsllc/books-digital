@@ -65,6 +65,7 @@ export function ComingSoonBook({ book }: ComingSoonBookProps) {
             <p className="mt-4 font-display text-xl text-ink-dim md:text-2xl">{book.subtitle}</p>
           ) : null}
           <p className="mt-4 text-sm text-ink-dim">By <Link href="/about-brian" className="underline">Brian Spiker</Link></p>
+          {book.description && <p className="mt-4 whitespace-pre-line text-ink-dim">{book.description}</p>}
           {availableAtRetail && (
             <p className="mt-3 text-sm">
               <a href="#edition-ebook" className="text-accent underline">See ebook purchase options</a>
@@ -115,7 +116,7 @@ export function ComingSoonBook({ book }: ComingSoonBookProps) {
           <p className="mt-6 text-sm text-ink-dim">
             Want something to read now?{' '}
             <Link href="/books" className="text-accent underline-offset-4 hover:underline">
-              The 5 live series are here →
+              Browse the books →
             </Link>
           </p>
 

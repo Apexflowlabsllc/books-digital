@@ -132,6 +132,7 @@ export function BookWall({ shelves, count }: { shelves: ShelfLink[]; count: numb
         </div>
         <div ref={stage} tabIndex={-1} className="af-wall-stage" data-render-mode={mode}>
           <picture className="af-wall-poster" aria-hidden={mode === 'live'}>
+            <source media="(max-width: 600px)" type="image/avif" srcSet="/wall/wall-portrait-672.avif 672w, /wall/wall-portrait-860.avif 860w" sizes="91vw" />
             <source media="(max-width: 600px)" srcSet="/wall/wall-portrait.webp" />
             <source media="(max-width: 970px)" srcSet="/wall/wall-small.webp 880w, /wall/wall-wide.webp 1610w" sizes="94vw" />
             {/* eslint-disable-next-line @next/next/no-img-element */}

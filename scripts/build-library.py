@@ -121,6 +121,10 @@ def poster(shelves, spines, out, portrait=False):
         draw.ellipse((x + 13, y + 12, x + 22, y + 21), fill=accent)
         draw.text((x + 31, y + 17), shelf["name"], fill="#fffbf5", font=font, anchor="lm")
     image.save(out / ("wall-portrait.webp" if portrait else "wall-wide.webp"), quality=84, method=6)
+    if portrait:
+        for render_width in (672, 860):
+            responsive = image.resize((render_width, round(render_width * height / width)), Image.Resampling.LANCZOS)
+            responsive.save(out / f"wall-portrait-{render_width}.avif", quality=50, speed=6, subsampling="4:4:4")
     if not portrait:
         image.resize((880, 415), Image.Resampling.LANCZOS).save(out / "wall-small.webp", quality=83, method=6)
 

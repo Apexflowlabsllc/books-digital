@@ -1,100 +1,115 @@
-import { PageShell } from '@/components/PageShell';
-import { CatalogFilters } from '@/components/CatalogFilters';
-import { ChristmasPromo } from '@/components/ChristmasPromo';
+import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
-import { getCatalog, getPageSeo, getSeriesList } from '@/lib/api';
-import { buildMetadata, fallbackPageSchema, collectionPageSchema } from '@/lib/seo';
-import { empty } from '@/lib/voice';
-import { catalogFacts } from '@/lib/catalogFacts';
+import { BookGrid } from '@/components/library/LibraryCards';
+import { LibraryShell } from '@/components/library/LibraryShell';
 import { catalogSelection } from '@/lib/catalogSelection';
+import { bookSummary, hasFormat, shelves, subjects, titles } from '@/lib/library';
+import { matchProblem } from '@/lib/problemMatch';
+import { buildMetadata, collectionPageSchema, fallbackPageSchema } from '@/lib/seo';
 
-export const metadata = buildMetadata({
-  title: 'All books — Apex Flow Publishing House',
-  description:
-    'The full Apex Flow Publishing House library — a 636-title programme across 12 series, releasing book by book. Filter by series, wave, format, or voice intensity.',
-  path: '/books',
-});
+const description = 'Browse 636 self-help books by Brian Spiker. Search by title or filter by the problem you want to work on and by book series.';
+export const metadata = buildMetadata({ title: 'Browse all books', description, path: '/books' });
+const pageSize = 20;
+const searchable = new Map(titles.map((book) => [book.id, normalize([book.title, book.subtitle, book.keyword, shelves[book.shelf].name].join(' '))]));
 
-export const revalidate = 300;
+function normalize(value: string) {
+  return value.normalize('NFKD').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
 
-/**
- * THE LIBRARY.
- *
- * This page used to open with the full marketing Hero — a 5.5rem headline on
- * an opaque panel, a gold radial wash behind it, then a gold launch-sale strip
- * — before a single book appeared. Landing on it meant a screen of gold before
- * any catalog, and then 636 large cards arriving at once underneath.
- *
- * A catalog index is not a landing page. The header is now three lines, the
- * sale lives where it already lived (the site banner and the floating pill),
- * and the books start immediately. Everything below is shelved by series in
- * CatalogFilters.
- */
 export default async function BooksPage({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const [catalog, seo, seriesData, search] = await Promise.all([
-    // No limit — getCatalog reads the backend's own `total` and fetches all of
-    // them. Passing 200 here is what kept 436 of the 636 books off this page.
-    getCatalog(),
-    getPageSeo('/books'),
-    getSeriesList(),
-    searchParams,
-  ]);
-
-  const books = catalog?.books ?? [];
-  const facts = catalogFacts(books);
-  const seriesCount = facts.seriesCount;
-  const seriesAvailability = Object.fromEntries(
-    (seriesData?.series ?? []).map((series) => [series.slug, series.books_available]),
-  );
   const values = new URLSearchParams();
-  for (const [key, value] of Object.entries(search)) {
+  for (const [key, value] of Object.entries(await searchParams)) {
     if (typeof value === 'string') values.set(key, value);
     else if (value?.[0]) values.set(key, value[0]);
   }
-  const initial = catalogSelection(values, books.map((book) => book.series_slug));
-
-  /* Audited live: this page carried only Organization/Person/WebPage. 636
-   * books listed and no ItemList, CollectionPage or BreadcrumbList — an engine
-   * saw a wall of links with no statement of what the list is. */
-  const collection = collectionPageSchema({
-    path: '/books',
-    name: 'All books',
-    description: `Every Apex Flow Publishing House title: ${facts.titlesAvailable} available now of a ${facts.titlesPlanned}-title programme across ${seriesCount} series, each a 90-day course.`,
-    items: books.map((b) => ({ url: `/books/${b.slug}`, name: b.title })),
-  });
+  const { q, series, wave, format, voice } = catalogSelection(values, shelves.map((shelf) => shelf.slug));
+  const subject = subjects.find((item) => item.key === values.get('problem'));
+  const seriesIndex = shelves.findIndex((shelf) => shelf.slug === series);
+  const restricted = titles.filter((book) =>
+    (seriesIndex < 0 || book.shelf === seriesIndex)
+    && (!subject || book.shelf === subject.shelf)
+    && (wave === 'all' || String(shelves[book.shelf].wave) === wave)
+    && hasFormat(book, format)
+    && (voice === 'all' || (book.voice != null && (book.voice < 4 ? 'low' : book.voice < 7 ? 'medium' : 'high') === voice)),
+  );
+  const query = normalize(q);
+  let matches = restricted;
+  let concept: string | undefined;
+  if (query) {
+    const words = query.split(' ');
+    const exact = restricted.filter((book) => words.every((word) => searchable.get(book.id)?.includes(word)));
+    if (exact.length) {
+      matches = exact.sort((a, b) => Number(normalize(b.title) === query) - Number(normalize(a.title) === query));
+    } else {
+      const fallback = matchProblem(q, restricted.map(bookSummary));
+      const matchingSlugs = new Map(fallback.books.map((book, index) => [book.slug, index]));
+      matches = restricted.filter((book) => matchingSlugs.has(book.slug)).sort((a, b) => matchingSlugs.get(a.slug)! - matchingSlugs.get(b.slug)!);
+      concept = fallback.concept?.term;
+    }
+  }
+  const pageCount = Math.max(1, Math.ceil(matches.length / pageSize));
+  const page = Math.min(pageCount, Math.max(1, Number.parseInt(values.get('page') ?? '1', 10) || 1));
+  const pageBooks = matches.slice((page - 1) * pageSize, page * pageSize);
+  const filtered = Boolean(q || subject || series !== 'all' || wave !== 'all' || format !== 'all' || voice !== 'all');
+  const links = (next: number) => {
+    const target = new URLSearchParams(values);
+    if (next > 1) target.set('page', String(next));
+    else target.delete('page');
+    return '/books' + (target.size ? '?' + target.toString() : '') + '#results';
+  };
 
   return (
-    <PageShell>
-      <JsonLdSchema
-        bundle={seo}
-        fallback={[...fallbackPageSchema('/books', 'All books'), ...collection]}
-      />
-
-      <section className="container-x pb-2 pt-16 sm:pt-20">
-        <p className="font-mono text-[10px] uppercase tracking-[0.36em] text-accent/75">
-          The library
-        </p>
-        <h1 className="mt-5 font-display text-[clamp(34px,5.4vw,64px)] font-light leading-[1.02] tracking-[-0.03em] text-ink">
-          Every book, by series.
-        </h1>
-        <ChristmasPromo variant="badge" />
-        <p className="mt-5 max-w-[58ch] text-[15px] leading-relaxed text-ink-dim">
-          {facts.titlesAvailable.toLocaleString()} books available now, from a {facts.titlesPlanned.toLocaleString()}-title programme across {seriesCount} series, each one a 90-day
-          course. Shelves open one at a time — pick a fight and the rest gets out of the way.
-        </p>
+    <LibraryShell>
+      <JsonLdSchema bundle={null} fallback={[
+        ...fallbackPageSchema('/books', 'Browse all books'),
+        ...collectionPageSchema({ path: '/books', name: 'Browse all books', description, items: pageBooks.map((book) => ({ url: '/books/' + book.slug, name: book.title })) }),
+      ]} />
+      <section className="af-wrap af-index-hero">
+        <p className="af-kicker"><span aria-hidden="true">✦</span> The library</p>
+        <h1>Find your next book.</h1>
+        <p>{titles.length} self-help titles by Brian Spiker across {shelves.length} series.</p>
+        <form action="/books#results" method="get" className="af-filter" role="search" aria-label="Search the book catalog">
+          <label className="af-query">Search books
+            <input type="search" name="q" defaultValue={q} placeholder="Try a title, habit, or challenge" maxLength={160} />
+          </label>
+          <label>Problem
+            <select name="problem" defaultValue={subject?.key ?? ''}>
+              <option value="">All problems</option>
+              {subjects.map((topic) => <option key={topic.key} value={topic.key}>{topic.label}</option>)}
+            </select>
+          </label>
+          <label>Series
+            <select name="series" defaultValue={series === 'all' ? '' : series}>
+              <option value="">All series</option>
+              {shelves.map((shelf) => <option key={shelf.slug} value={shelf.slug}>{shelf.name}</option>)}
+            </select>
+          </label>
+          {wave !== 'all' && <input type="hidden" name="wave" value={wave} />}
+          {format !== 'all' && <input type="hidden" name="format" value={format} />}
+          {voice !== 'all' && <input type="hidden" name="voice" value={voice} />}
+          <button type="submit" className="af-primary"><Search size={20} aria-hidden="true" /> Search</button>
+        </form>
       </section>
-
-      <section className="container-x pb-24 pt-8">
-        {books.length === 0 ? (
-          <p className="border border-line bg-bg-subtle p-8 text-sm text-ink-dim">
-            {empty.catalogColdBackend}
-          </p>
-        ) : (
-          <CatalogFilters key={JSON.stringify(initial)} books={books} initial={initial} seriesAvailability={seriesAvailability} />
+      <section id="results" aria-labelledby="results-heading" className="af-wrap af-results">
+        <div className="af-results-header">
+          <div>
+            <h2 id="results-heading">{filtered ? 'Search results' : 'All books'}</h2>
+            <p>{matches.length} {matches.length === 1 ? 'book' : 'books'}{q ? ' for “' + q + '”' : ''}{concept ? ' · Related to ' + concept : ''}</p>
+          </div>
+          {filtered && <a className="af-text-link" href="/books#results">Clear filters</a>}
+        </div>
+        {pageBooks.length ? <BookGrid books={pageBooks} /> : <p className="af-empty">Try a different title or choose one problem or series at a time.</p>}
+        {pageCount > 1 && (
+          <nav className="af-pagination" aria-label="Catalog pages">
+            {page > 1 && <a href={links(page - 1)}><ArrowLeft size={19} aria-hidden="true" /> Previous</a>}
+            <span>Page {page} of {pageCount}</span>
+            {page < pageCount && <a href={links(page + 1)}>Next <ArrowRight size={19} aria-hidden="true" /></a>}
+          </nav>
         )}
       </section>
-    </PageShell>
+    </LibraryShell>
   );
 }
+

@@ -1,18 +1,12 @@
 import { env } from '@/lib/env';
-import { getSeriesList } from '@/lib/api';
+import { shelves } from '@/lib/library';
 import { urlsetXml } from '@/lib/xml';
 
 export const revalidate = 3600;
 
-export async function GET() {
+export function GET() {
   const siteUrl = env.siteUrl.replace(/\/$/, '');
-  const data = await getSeriesList();
-  if (!data?.series.length) {
-    return new Response('Series catalog temporarily unavailable.', {
-      status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '300' },
-    });
-  }
-  const entries = data.series.map(({ slug }) => ({ loc: `${siteUrl}/series/${slug}` }));
+  const entries = shelves.map(({ slug }) => ({ loc: `${siteUrl}/series/${slug}` }));
 
   return new Response(urlsetXml(entries), {
     headers: {

@@ -1,232 +1,71 @@
-import Link from 'next/link';
-import { PageShell } from '@/components/PageShell';
+import { ArrowRight, Compass, Repeat2, Shield } from 'lucide-react';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
-import { SeriesLaunchWall } from '@/components/SeriesLaunchWall';
-import { RotatingBook } from '@/components/RotatingBook';
-import { getCatalog, getSeriesList, getPageSeo } from '@/lib/api';
+import { BookWall } from '@/components/library/BookWall';
+import { BookGrid } from '@/components/library/LibraryCards';
+import { LibraryShell } from '@/components/library/LibraryShell';
+import { findTitle, lowestVerifiedPrice, shelves, subjects, titles, usd } from '@/lib/library';
+import { env } from '@/lib/env';
 import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
-import { TERM_COUNT, PHRASE_COUNT } from '@/lib/encyclopedia';
-import { FORMAT_LABEL, FORMAT_NOTE, FORMAT_ORDER } from '@/lib/pricing';
-import { catalogFacts } from '@/lib/catalogFacts';
-import { seriesShelves } from '@/lib/seriesShelves';
-import { ChristmasPromo } from '@/components/ChristmasPromo';
 
-export async function generateMetadata() {
-  const catalog = await getCatalog();
-  const facts = catalogFacts(catalog?.books ?? []);
-  return buildMetadata({
-    title: 'Apex Flow Publishing House | 90-Day Action Books',
-    description: catalog?.books.length ? `${facts.titlesAvailable} books live now, more releasing book by book. Every one a real 90-day course. Pick your fight and the shelf opens.` : undefined,
-    path: '/',
-  });
-}
+const description = 'Apex Flow Publishing House is an independent self-help library by Brian Spiker. Explore 636 titles across 12 series, from building habits to finding direction.';
+export const metadata = buildMetadata({
+  title: 'Apex Flow Publishing House | Self-help books by Brian Spiker',
+  description, path: '/', image: { url: new URL('/wall/wall-wide.webp', env.siteUrl).href, width: 1610, height: 760 },
+});
 
-export const revalidate = 300;
+const featured = ['standards-beat-goals', 'show-up-anyway', 'the-discipline-blueprint', 'no-one-cares'].flatMap((slug) => {
+  const book = findTitle(slug);
+  return book ? [book] : [];
+});
+const startingPoints = [
+  { subject: subjects[0], icon: Repeat2 },
+  { subject: subjects[7], icon: Shield },
+  { subject: subjects[9], icon: Compass },
+];
 
-/**
- * THE HOME PAGE.
- *
- * Rebuilt around the wall rather than around a marketing stack. The previous
- * version opened with a hero and then ran nine support sections — trust bar,
- * foundation, launch offer, featured carousel, marquee, reviews, founder note,
- * ecosystem — before a visitor reached anything they could act on.
- *
- * The catalog IS the pitch here: twelve series, a real number of books live
- * right now (not the full 636-title programme yet), every one a 90-day
- * course. So the page is the wall, the proof, and the way in. Nothing else
- * competes with it above the fold.
- *
- * Every number renders from a query — series count, book total, encyclopedia
- * size. None are typed, so none can go stale.
- */
-export default async function HomePage() {
-  const [catalog, seriesData, seo] = await Promise.all([
-    getCatalog(), // full catalog: the total AND the real prices
-    getSeriesList(),
-    getPageSeo('/'),
-  ]);
-
-  const series = seriesData?.series ?? [];
-  const shelves = seriesShelves(series, catalog?.books ?? []);
-  /* PLANNED vs AVAILABLE. The site said "636 books" everywhere while 252 of
-   * them cannot be bought. Both numbers are real and both get said; the big
-   * one is never allowed to stand in for the small one. */
-  const facts = catalogFacts(catalog?.books ?? []);
-
+export default function HomePage() {
   return (
-    <PageShell>
-      <JsonLdSchema bundle={seo} fallback={fallbackPageSchema('/', 'Apex Flow Publishing House')} />
-
-      {/* ── THE OPENING ─────────────────────────────────────────────── */}
-      <section className="relative z-10 px-6 pb-8 pt-8 sm:pt-24">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:gap-12 lg:grid-cols-[1.05fr_.95fr]">
+    <LibraryShell>
+      <JsonLdSchema bundle={null} fallback={fallbackPageSchema('/', 'Apex Flow Publishing House')} />
+      <section className="af-wrap af-hero">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.36em] text-accent">
-            {facts.seriesCount || series.length || 12} series
-            {facts.titlesPlanned > 0 && (
-              <> · {facts.titlesAvailable.toLocaleString()} available now · {facts.titlesPlanned.toLocaleString()}-title programme</>
-            )}
-          </p>
+          <p className="af-kicker"><span aria-hidden="true">✦</span> The Brian Spiker library</p>
+          <h1>A library for<br /> <em>turning points.</em></h1>
+        </div>
+        <div className="af-hero-copy">
+          <p>Self-help books for building better habits, making a comeback, and deciding what comes next.</p>
+          <a className="af-primary" href="/books" data-track="browse_books">Browse all books <ArrowRight size={21} aria-hidden="true" /></a>
+          <p className="af-price-line">Ebooks from {usd.format(lowestVerifiedPrice)} on Apple Books (U.S.)</p>
+        </div>
+      </section>
 
-          <h1 className="mt-6 font-display text-[clamp(44px,8vw,104px)] font-light leading-[0.94] tracking-[-0.04em] text-ink">
-            Books that do
-            <br />
-            the <span className="foil-text italic">hard part</span>
-            <br />
-            with you.
-          </h1>
+      <BookWall shelves={shelves} count={titles.length} />
 
-          <p className="mt-8 max-w-[52ch] text-[clamp(15px,1.5vw,19px)] leading-relaxed text-ink-dim">
-            Most self-help sells you a feeling.{' '}
-            <strong className="font-normal text-ink">These are working manuals</strong> — sequenced,
-            numbered, and built to be used on the days you least feel like it.
-          </p>
-
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              href="/books"
-              className="rounded-sm bg-accent px-7 py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-bg"
-            >
-              {facts.titlesAvailable > 0
-                ? 'See all ' + facts.titlesAvailable.toLocaleString() + ' books'
-                : 'Browse all books'}
-            </Link>
-            <a
-              href="#read-sample"
-              className="rounded-sm border border-line px-7 py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink"
-            >
-              Read Day 1 free
+      <section className="af-wrap af-home-section" aria-labelledby="starting-points">
+        <div className="af-section-heading">
+          <div><p className="af-kicker">Find your starting point</p><h2 id="starting-points">What are you working on?</h2></div>
+          <a className="af-text-link" href="/problems">Browse all problems <ArrowRight size={19} aria-hidden="true" /></a>
+        </div>
+        <div className="af-topic-grid">
+          {startingPoints.map(({ subject, icon: Icon }) => (
+            <a key={subject.key} href={'/books?problem=' + subject.key} className="af-topic-card">
+              <span className="af-topic-icon"><Icon size={25} strokeWidth={1.9} aria-hidden="true" /></span>
+              <h3>{subject.label}</h3><p>{subject.description}</p>
+              <ArrowRight className="af-topic-arrow" size={22} aria-hidden="true" />
             </a>
-          </div>
-
-          <p className="mt-5 font-mono text-[10.5px] text-ink-dim">
-            Ebook · audiobook · 6×9 paperback · hardcover — every format, one catalog
-          </p>
-        </div>
-
-        <RotatingBook />
+          ))}
         </div>
       </section>
-
-      <ChristmasPromo variant="home" />
-
-      {/* ── THE WALL ────────────────────────────────────────────────────
-        * The store itself. Tap a spine: it rattles loose, ignites, climbs off
-        * the top of the screen and detonates, and the blast opens that
-        * series' entire shelf. */}
-      {series.length > 0 && (
-        <section className="relative z-10 px-6 pb-6">
-          <div className="mx-auto w-full max-w-7xl">
-            <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-10">
-              <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">The wall</h2>
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-dim">
-                Choose a series to browse
-              </span>
-            </div>
-            <SeriesLaunchWall shelves={shelves} />
+      <section className="af-home-featured" aria-labelledby="featured-books">
+        <div className="af-wrap af-home-section">
+          <div className="af-section-heading">
+            <div><p className="af-kicker">From the Discipline series</p><h2 id="featured-books">Start with discipline</h2></div>
+            <a href="/series/discipline-blueprint" className="af-text-link">See the full series <ArrowRight size={19} aria-hidden="true" /></a>
           </div>
-        </section>
-      )}
-
-      {/* ── WHAT MAKES THEM DIFFERENT ───────────────────────────────── */}
-      <section className="relative z-10 px-6 py-16">
-        <div className="mx-auto w-full max-w-7xl border-t border-line pt-14">
-          <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
-            Every book is a 90-day course.
-          </h2>
-          <p className="mt-4 max-w-[60ch] leading-relaxed text-ink-dim">
-            Not a book with a plan bolted on. Ninety numbered days, each with a truth, one action,
-            a reflection and tomorrow&rsquo;s teaser. Later books assume the work in the earlier
-            ones, so the numbering is real rather than decorative.
-          </p>
-
-          <dl className="mt-10 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {FORMAT_ORDER.map((format) => (
-              <div key={format} className="fmt-tile bg-bg p-6">
-                <dt className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-accent">
-                  {FORMAT_LABEL[format]}
-                </dt>
-                <dd className="mt-3">
-                  <span className="mt-2 block text-[13px] leading-relaxed text-ink-dim">{FORMAT_NOTE[format]}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <BookGrid books={featured} />
         </div>
       </section>
-
-      {/* ── READ IT BEFORE YOU PAY FOR IT ───────────────────────────
-        * No bookstore lets you read the opening before buying. This is the
-        * actual first page of Book 1, set on paper, with no email wall. */}
-      <section id="read-sample" className="relative z-10 scroll-mt-24 px-6 pb-16">
-        <div className="mx-auto w-full max-w-7xl border-t border-line pt-14">
-          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-            <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
-              Read it before you pay for it.
-            </h2>
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-dim">
-              Opening spread · no email required
-            </span>
-          </div>
-
-          <div className="spread">
-            <div className="leaf">
-              <p className="folio">The Mind Reset Blueprint · Day 1</p>
-              <h3 className="font-display font-light">The day you stop negotiating</h3>
-              <p>
-                There is a conversation you have been having with yourself for years, and you have
-                been losing it. It starts the moment the alarm goes, and it sounds reasonable every
-                single time. Not today. You&rsquo;re tired. You&rsquo;ll start Monday.
-              </p>
-              <p>
-                That conversation is the whole problem. Not your discipline, not your circumstances,
-                not the hour you wake up. The negotiation itself is the thing eating your life,
-                because every round of it teaches you that your word to yourself is a draft rather
-                than a decision.
-              </p>
-            </div>
-            <div className="leaf">
-              <p className="folio">Page two</p>
-              <p>
-                So this book does not begin with motivation. Motivation is what you feel after you
-                act, not before, and building a life on it is building on weather.
-              </p>
-              <p>
-                It begins with removing the negotiation. Ninety days, one decision made once, and a
-                structure that does not ask you how you feel about it each morning. The days you
-                execute while feeling nothing are the days that rebuild you.
-              </p>
-              <p>
-                You do not need to want it. You need to do it while not wanting it. That is the
-                entire mechanism, and everything after this page is how.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── THE ENCYCLOPEDIA ────────────────────────────────────────── */}
-      <section className="relative z-10 px-6 pb-24">
-        <div className="mx-auto w-full max-w-7xl border-t border-line pt-14">
-          <p className="font-mono text-[10px] uppercase tracking-[0.36em] text-accent">
-            {TERM_COUNT} terms · {PHRASE_COUNT} ways people say them
-          </p>
-          <h2 className="mt-4 font-display text-3xl font-light text-ink sm:text-4xl">
-            We explain the thing we sell.
-          </h2>
-          <p className="mt-4 max-w-[62ch] leading-relaxed text-ink-dim">
-            Nobody searches for &ldquo;rumination&rdquo;. They search for &ldquo;I can&rsquo;t stop
-            replaying that argument&rdquo;. Both are in the encyclopedia, and both find the same
-            answer — with what to actually do about it.
-          </p>
-          <a
-            href="/encyclopedia"
-            className="mt-8 inline-block rounded-sm border border-line px-7 py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink"
-          >
-            Read the encyclopedia
-          </a>
-        </div>
-      </section>
-    </PageShell>
+    </LibraryShell>
   );
 }
+

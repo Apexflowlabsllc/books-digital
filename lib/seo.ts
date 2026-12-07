@@ -133,7 +133,8 @@ const SPIKER_BASED_ON = {
 };
 
 
-export function fallbackBookSchema(book: BookDetail): unknown[] {
+export function fallbackBookSchema(book: Parameters<typeof bookEditions>[0] & Pick<BookDetail,
+  'slug' | 'series_slug' | 'series_name' | 'cover_r2_key' | 'title' | 'description' | 'book_number'> & Partial<Pick<BookDetail, 'reviews'>>): unknown[] {
   const url = `${env.siteUrl}/books/${book.slug}`;
   const workId = `${url}#work`;
   const seriesUrl = `${env.siteUrl}/series/${book.series_slug}`;
@@ -441,3 +442,4 @@ export function bookAnswersFaq(
     })),
   };
 }
+

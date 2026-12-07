@@ -1,12 +1,11 @@
-import { getSeriesList } from '@/lib/api';
+import { shelves } from '@/lib/library';
 import { env } from '@/lib/env';
 
 export const revalidate = 3600;
 
-export async function GET() {
+export function GET() {
   const site = env.siteUrl;
-  const series = (await getSeriesList())?.series ?? [];
-  const links = series.map(({ name, slug }) => `- [${name}](${site}/series/${slug})`);
+  const links = shelves.map(({ name, slug }) => `- [${name}](${site}/series/${slug})`);
   const lines = [
     '# Apex Flow Publishing House',
     '',

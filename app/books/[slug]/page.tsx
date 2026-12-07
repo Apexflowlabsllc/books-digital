@@ -11,8 +11,10 @@ import { bookAnswersFaq, buildMetadata, fallbackBookSchema, fallbackClusterSchem
 
 interface Props { params: Promise<{ slug: string }> }
 
+export const revalidate = 3600;
 export function generateStaticParams() {
-  return [...titles, ...CLUSTERS].map(({ slug }) => ({ slug }));
+  return ['the-discipline-blueprint', 'quiet-authority-build', 'guard-the-gate', ...CLUSTERS.map(({ slug }) => slug)]
+    .map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props) {

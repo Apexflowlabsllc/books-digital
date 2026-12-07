@@ -21,7 +21,7 @@ const PITCH = 12.68;
 const LEVEL = 3.73;
 const BAYS = 3;
 const COUNT = 53;
-const HEIGHT = 2.48;
+const HEIGHT = 2.29;
 const THICKNESS = .201;
 const DEPTH = .82;
 const GAP = .218;
@@ -77,7 +77,7 @@ function label(name: string, color: string) {
   context.fillText(name, 61, 33);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  return new THREE.Mesh(new THREE.PlaneGeometry(9.96, .86), new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: .98 }));
+  return new THREE.Mesh(new THREE.PlaneGeometry(11.95, .57), new THREE.MeshBasicMaterial({ map: texture }));
 }
 
 function blendTexture(beam: boolean) {
@@ -112,8 +112,12 @@ export async function createWall(host: HTMLElement, shelves: WallShelf[], events
   const desired = new THREE.Vector3();
   const target = new THREE.Vector3();
   const look = new THREE.Vector3();
-  const paper = new THREE.MeshBasicMaterial({ color: '#f2e4cf' });
-  const leather = new THREE.MeshBasicMaterial({ color: '#fffefa' });
+  const paper = new THREE.MeshStandardMaterial({ color: '#e1cbb7', roughness: .91 });
+  const leather = new THREE.MeshStandardMaterial({ color: '#fffefa', roughness: .58, metalness: .17 });
+  const ambient = new THREE.HemisphereLight('#dcd3ff', '#16112b', 1.8);
+  const keyLight = new THREE.DirectionalLight('#fff2da', 2.5);
+  keyLight.position.set(-7, 14, 12);
+  world.add(ambient, keyLight);
   const block = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), paper, all.length);
   block.frustumCulled = false;
   block.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -157,7 +161,7 @@ export async function createWall(host: HTMLElement, shelves: WallShelf[], events
     box(i + 4, [x, y - 1.51, .83], [12.08, .038, .05], color);
     box(i + 5, [x, y - .03, -.82], [12.1, 3.08, .07], '#171027');
     const sign = label(name, color);
-    sign.position.set(x - .99, y + 1.11, .81);
+    sign.position.set(x, y + 1.15, .85);
     world.add(sign);
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({
       map: glowTexture, color, opacity: .24, depthWrite: false, blending: THREE.AdditiveBlending,

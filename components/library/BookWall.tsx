@@ -148,7 +148,7 @@ export function BookWall({ shelves, count }: { shelves: ShelfLink[]; count: numb
         {mode === 'live' && (
           <div className="af-wall-controls">
             <label>Shelf
-              <select ref={shelfControl} value={shelf} onChange={(event) => selectShelf(Number(event.target.value))}>
+              <select aria-label="Shelf" ref={shelfControl} value={shelf} onChange={(event) => selectShelf(Number(event.target.value))}>
                 <option value={-1}>All shelves</option>
                 {shelves.map((entry, index) => <option key={entry.slug} value={index}>{entry.name}</option>)}
               </select>
@@ -163,7 +163,7 @@ export function BookWall({ shelves, count }: { shelves: ShelfLink[]; count: numb
             {shelf >= 0 && (
               <div className="af-wall-book-form">
                 <label>Book
-                  <select value={chosen} onChange={(event) => setChosen(event.target.value)}>
+                  <select aria-label="Book" value={chosen} onChange={(event) => setChosen(event.target.value)}>
                     <option value="">Choose a title</option>
                     {catalog[shelf].books.map((book, index) => <option key={book.slug} value={book.slug}>{index + 1}. {book.title}</option>)}
                   </select>

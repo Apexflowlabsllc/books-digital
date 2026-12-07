@@ -1,15 +1,13 @@
 /** Resize known catalog covers at their existing origin, bypassing Vercel image billing. */
 export function coverImageProps(src: string, sizes: string) {
-  const knownCover = /^https:\/\/rleowvglnvbraslessch\.supabase\.co\/storage\/v1\/object\/public\/book-assets\/s\d+_b\d+\/cover_ebook\.jpg$/.test(src);
+  const knownCover = /^https:\/\/rleowvglnvbraslessch\.supabase\.co\/storage\/v1\/object\/public\/book-assets\/(s(?:0[1-9]|1[0-2])_b(?:0[1-9]|[1-4]\d|5[0-3]))\/cover_ebook\.jpg$/.exec(src);
   if (!knownCover) return { src, width: 600, height: 900 };
-
-  const resize = (width: number) =>
-    src.replace('/v1/object/', '/v1/render/image/') + '?width=' + width + '&resize=contain&quality=72';
+  const local = (width: number) => '/jackets/' + knownCover[1] + '-' + width + '.webp';
   return {
-    src,
-    srcSet: [160, 320, 640].map((width) => resize(width) + ' ' + width + 'w').join(', ') + ', ' + src + ' 1600w',
+    src: local(480),
+    srcSet: [240, 480, 800].map((width) => local(width) + ' ' + width + 'w').join(', '),
     sizes,
-    width: 1600,
-    height: 2560,
+    width: 800,
+    height: 1280,
   };
 }

@@ -1,5 +1,5 @@
 import Script from 'next/script';
-import { PageShell } from '@/components/PageShell';
+import { LibraryShell } from '@/components/library/LibraryShell';
 import { buildMetadata } from '@/lib/seo';
 
 const TITLE = 'Apex Flow Pulse | Apex Flow Publishing House';
@@ -17,11 +17,15 @@ export const metadata = {
 
 export default function PulsePage() {
   return (
-    <PageShell>
+    <LibraryShell>
+      <section className="af-wrap af-index-hero">
+        <h1>Apex Flow Pulse</h1>
+        <p>Publishing House activity and answer engine reporting.</p>
+      </section>
       <section style={{ width: "100%", background: "#04070C" }}>
         <div data-apex-pulse-showcase="apex-flow-publishing" data-mode="page" />
         <Script src="https://www.apexflowlabs.com/pulse-showcase.js" strategy="afterInteractive" />
       </section>
-    </PageShell>
+    </LibraryShell>
   );
 }

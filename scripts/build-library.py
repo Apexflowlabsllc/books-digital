@@ -1,6 +1,7 @@
 """Build the catalog, responsive jackets and wall textures from audited sources."""
 import argparse
 import csv
+from io import BytesIO
 import json
 import math
 import random
@@ -8,6 +9,7 @@ import re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from zipfile import ZipFile
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
@@ -18,6 +20,7 @@ PALETTE = (
     "#68d8d6", "#ec8dc8", "#b99afa", "#ef896f", "#ddd8c9", "#f1c46f",
 )
 FONT = Path("C:/Windows/Fonts/arialbd.ttf")
+UPDATED_TITLES = {"s07_b22", "s08_b06", "s11_b02"}
 
 
 def as_json(path, data):
@@ -39,6 +42,9 @@ def mix(a, b, factor):
 
 def source(books, book_id):
     # Native jackets already have 1600 pixels across. Never enlarge a source.
+    if book_id in UPDATED_TITLES:
+        with ZipFile(books / "FINAL" / book_id / "ebook.epub") as epub:
+            return Image.open(BytesIO(epub.read("OEBPS/cover.jpg"))).convert("RGB")
     return Image.open(books / "FINAL" / book_id / "cover.jpg").convert("RGB")
 
 
@@ -156,7 +162,7 @@ def generate(books, audit):
         for width in (240, 480, 800):
             assert img.width >= width
             out = covers / f'{book["id"]}-{width}.webp'
-            if not out.exists():
+            if not out.exists() or book["id"] in UPDATED_TITLES:
                 img.resize((width, round(img.height * width / img.width)), Image.Resampling.LANCZOS).save(out, quality=82, method=4)
         return spine(book, img, shelf_rows[book["shelf"]]["accent"]), ImageOps.fit(img, (88, 140), method=Image.Resampling.LANCZOS)
 

@@ -12,9 +12,9 @@
   if (nav.doNotTrack === '1' || window.doNotTrack === '1' || nav.globalPrivacyControl) { window.apexTrack = function () {}; return; }
   var host = location.hostname.toLowerCase();
   var APEX = /(^|\.)apexflowlabs\.com$|(^|\.)apexflowaivideogenerator\.com$|(^|\.)spikercarpetandtilecare\.com$|(^|\.)myshopify\.com$/;
-  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(host) || /\.vercel\.app$/.test(host);
-  if (!APEX.test(host) && !LOCAL) { window.apexTrack = function () {}; return; }
-  var sameOrigin = /^(www\.)?apexflowlabs\.com$/.test(host) || /^(localhost|127\.0\.0\.1)$/.test(host);
+  var PREVIEW = /\.vercel\.app$/.test(host);
+  if (!APEX.test(host) && !PREVIEW) { window.apexTrack = function () {}; return; }
+  var sameOrigin = /^(www\.)?apexflowlabs\.com$/.test(host);
   var url = (sameOrigin ? '' : 'https://www.apexflowlabs.com') + '/api/v1/events';
   var SKIP = /^\/(admin|auth|account|api|callback|verify|sign-in|sign-up|forgot-password|reset-password)(\/|$)/;
   var q = new URLSearchParams(location.search);

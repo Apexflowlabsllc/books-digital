@@ -66,8 +66,8 @@ body:has(.af-site) { background: var(--af-paper); color-scheme: light; }
   font-size: 16px; font-weight: 750; line-height: 1.35;
 }
 .af-kicker span { font-size: 21px; line-height: 1; }
-.af-hero { display: grid; grid-template-columns: 1.54fr 1fr; align-items: end; gap: clamp(30px, 5vw, 82px); padding-block: clamp(35px, 4.2vw, 68px) clamp(30px, 3vw, 47px); }
-.af-hero h1 { font-size: clamp(57px, 7.4vw, 111px); margin: 12px 0 0; line-height: .99; }
+.af-hero { display: grid; grid-template-columns: 1.54fr 1fr; align-items: end; gap: clamp(30px, 5vw, 82px); padding-block: clamp(33px, 3.4vw, 56px) clamp(28px, 2.5vw, 38px); }
+.af-hero h1 { font-size: clamp(53px, 6.3vw, 98px); margin: 12px 0 0; line-height: .99; }
 .af-hero h1 em { color: var(--af-violet); font-style: italic; }
 .af-hero-copy { padding-bottom: 3px; }
 .af-hero-copy > p:first-child { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.43; max-width: 32ch; }
@@ -216,7 +216,7 @@ body:has(.af-site) { background: var(--af-paper); color-scheme: light; }
 
 @media (max-width: 970px) {
   .af-hero { grid-template-columns: 1.30fr 1fr; gap: 20px; }
-  .af-hero h1 { font-size: clamp(52px, 8.1vw, 82px); }
+  .af-hero h1 { font-size: clamp(47px, 6.65vw, 74px); }
   .af-shelf-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .af-book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .af-detail-body { grid-template-columns: minmax(0, 1.15fr) minmax(230px, .85fr); }

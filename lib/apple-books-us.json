@@ -51,6 +51,10 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/reps-build-identity/id6843890326"
   },
+  "9798905430183": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/comfort-is-theft/id6843890885"
+  },
   "9798905430190": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-six-am/id6843890754"
@@ -79,6 +83,10 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/no-days-off/id6843891330"
   },
+  "9798905430282": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-calendar-doesnt-lie/id6843891602"
+  },
   "9798905430299": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/standards-in-public/id6843891641"
@@ -86,6 +94,10 @@
   "9798905430305": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/cut-the-friction/id6843891914"
+  },
+  "9798905430312": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/hold-the-line/id6843891816"
   },
   "9798905430329": {
     "price": 6.99,
@@ -111,6 +123,10 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/death-of-excuses/id6843893061"
   },
+  "9798905430381": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/iron-bedtime/id6843892395"
+  },
   "9798905430398": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-boring-quarter/id6843893313"
@@ -131,9 +147,21 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/train-until-easy/id6843893249"
   },
+  "9798905430442": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-recommit-manual/id6843893424"
+  },
+  "9798905430459": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/quiet-days-win/id6843893702"
+  },
   "9798905430466": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/build-the-floor/id6843893726"
+  },
+  "9798905430473": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/no-mood-no-mercy/id6843893828"
   },
   "9798905430480": {
     "price": 6.99,
@@ -146,6 +174,26 @@
   "9798905430503": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/discipline-at-forty/id6843894221"
+  },
+  "9798905430510": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-legacy-routine/id6843894366"
+  },
+  "9798905430527": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/forever-disciplined/id6843894352"
+  },
+  "9798905430534": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-comeback-blueprint/id6843894486"
+  },
+  "9798905430541": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/rock-bottom-floor/id6843894508"
+  },
+  "9798905430558": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-restart-protocol/id6843894472"
   },
   "9798905430565": {
     "price": 6.99,
@@ -163,6 +211,10 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/rebuild-in-silence/id6843895178"
   },
+  "9798905430602": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-quiet-return/id6843894947"
+  },
   "9798905430619": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/own-the-wreckage/id6843895021"
@@ -175,6 +227,10 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-first-move/id6843895318"
   },
+  "9798905430640": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/no-loud-comebacks/id6843895466"
+  },
   "9798905430657": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-empty-wallet/id6843895423"
@@ -182,6 +238,10 @@
   "9798905430664": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/borrow-then-build/id6843895319"
+  },
+  "9798905430671": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-phoenix-tax/id6843895547"
   },
   "9798905430688": {
     "price": 6.99,
@@ -191,13 +251,25 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-hard-reset/id6843895719"
   },
+  "9798905430701": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/restart-without-sympathy/id6843896019"
+  },
   "9798905430718": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/take-the-hit/id6843896305"
   },
+  "9798905430725": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/no-heroes-welcome/id6843896214"
+  },
   "9798905430732": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-receipts-return/id6843896578"
+  },
+  "9798905430749": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/day-thirty-truth/id6843896713"
   },
   "9798905430756": {
     "price": 6.99,
@@ -207,9 +279,25 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/no-group-pity/id6843896895"
   },
+  "9798905430770": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-revenge-volume/id6843896875"
+  },
   "9798905430787": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/half-way-quiet/id6843897366"
+  },
+  "9798905430794": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-new-name/id6843897388"
+  },
+  "9798905430800": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/rebuild-the-voice/id6843897315"
+  },
+  "9798905430817": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/pay-the-tax/id6843897119"
   },
   "9798905430824": {
     "price": 6.99,
@@ -223,6 +311,10 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/restart-the-room/id6843897657"
   },
+  "9798905430855": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-comeback-math/id6843897713"
+  },
   "9798905430862": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/walk-back-quiet/id6843897868"
@@ -235,9 +327,21 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/bury-the-version/id6843897938"
   },
+  "9798905430893": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/same-name-better/id6843897900"
+  },
+  "9798905430909": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/no-closure-needed/id6843898256"
+  },
   "9798905430916": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/volume-as-answer/id6843898072"
+  },
+  "9798905430923": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/twelve-months-later/id6843898489"
   },
   "9798905430930": {
     "price": 6.99,
@@ -259,6 +363,18 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-long-run/id6843898867"
   },
+  "9798905430985": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/quiet-compounding-months/id6843899140"
+  },
+  "9798905430992": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/build-then-speak/id6843899023"
+  },
+  "9798905431005": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-second-chapter/id6843899116"
+  },
   "9798905431012": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/rebuilt-and-sharper/id6843899322"
@@ -275,9 +391,17 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/stronger-final-form/id6843899765"
   },
+  "9798905431050": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-return-complete/id6843899635"
+  },
   "9798905431067": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-mind-reset-blueprint/id6843899948"
+  },
+  "9798905431074": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/stop-overthinking-now/id6843900115"
   },
   "9798905431081": {
     "price": 6.99,
@@ -307,6 +431,10 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/dopamine-on-lease/id6843900853"
   },
+  "9798905431159": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-attention-tax/id6843901126"
+  },
   "9798905431166": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/stop-the-replay/id6843901301"
@@ -315,6 +443,10 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-loudest-room/id6843901080"
   },
+  "9798905431180": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/train-the-thought/id6843901376"
+  },
   "9798905431197": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/fire-the-committee/id6843901511"
@@ -322,6 +454,10 @@
   "9798905431203": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-inner-frame/id6843901663"
+  },
+  "9798905431210": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/own-the-mood/id6843901546"
   },
   "9798905431234": {
     "price": 6.99,
@@ -346,6 +482,18 @@
   "9798905431289": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/anxiety-is-math/id6843902413"
+  },
+  "9798905431296": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/decisions-without-drama/id6843902362"
+  },
+  "9798905431302": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/quiet-cognitive-floor/id6843902571"
+  },
+  "9798905431319": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-midnight-edit/id6843902602"
   },
   "9798905431326": {
     "price": 6.99,
@@ -375,6 +523,10 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/reframe-the-frame/id6843903534"
   },
+  "9798905431395": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/mental-discipline-daily/id6843903387"
+  },
   "9798905431401": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/reclaim-the-morning/id6843903685"
@@ -383,13 +535,37 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/train-attention-hard/id6843903793"
   },
+  "9798905431425": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-notes-app-trap/id6843904232"
+  },
   "9798905431432": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/no-more-spirals/id6843904108"
   },
+  "9798905431449": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-clear-head/id6843904287"
+  },
+  "9798905431456": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/mind-math-daily/id6843904337"
+  },
+  "9798905431463": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/quiet-the-engine/id6843904299"
+  },
   "9798905431470": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-mental-receipts/id6843904154"
+  },
+  "9798905431487": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/override-the-loop/id6843904460"
+  },
+  "9798905431494": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-identity-edit/id6843904828"
   },
   "9798905431500": {
     "price": 6.99,
@@ -399,6 +575,14 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/build-the-inside/id6843904962"
   },
+  "9798905431524": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-quiet-mind/id6843904933"
+  },
+  "9798905431531": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/pressure-tested-calm/id6843905391"
+  },
   "9798905431548": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/mind-under-pressure/id6843905765"
@@ -407,9 +591,17 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-permanent-reset/id6843905295"
   },
+  "9798905431562": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/lifetime-mental-floor/id6843905301"
+  },
   "9798905431579": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/sharp-for-decades/id6843906091"
+  },
+  "9798905431586": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-mind-owned/id6843906236"
   },
   "9798905431593": {
     "price": 6.99,
@@ -419,9 +611,17 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/broke-is-decision/id6843905990"
   },
+  "9798905431616": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-wealth-voice/id6843906564"
+  },
   "9798905431623": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/build-before-spend/id6843906715"
+  },
+  "9798905431630": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/discipline-with-money/id6843907175"
   },
   "9798905431647": {
     "price": 6.99,
@@ -431,25 +631,61 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-income-floor/id6843907067"
   },
+  "9798905431661": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/no-lifestyle-creep/id6843907258"
+  },
+  "9798905431678": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/burn-the-story/id6843907302"
+  },
+  "9798905431685": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/pick-one-leverage/id6843911553"
+  },
   "9798905431692": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/skill-capital-audience/id6843907773"
+  },
+  "9798905431708": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/stack-the-leverage/id6843907861"
   },
   "9798905431715": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/boring-money-habits/id6843907459"
   },
+  "9798905431739": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/wealth-as-schedule/id6843908121"
+  },
   "9798905431746": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/no-status-spend/id6843908210"
+  },
+  "9798905431753": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-rich-mentality/id6843908522"
   },
   "9798905431760": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/time-is-currency/id6843908513"
   },
+  "9798905431777": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/time-costs-money/id6843909001"
+  },
   "9798905431784": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/build-the-offer/id6843908847"
+  },
+  "9798905431791": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/own-the-hours/id6843908922"
+  },
+  "9798905431807": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-side-income/id6843908991"
   },
   "9798905431814": {
     "price": 6.99,
@@ -467,6 +703,14 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/skill-then-sell/id6843909695"
   },
+  "9798905431852": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/audience-builds-wealth/id6843909915"
+  },
+  "9798905431869": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/capital-buys-time/id6843909779"
+  },
   "9798905431876": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/no-linkedin-brag/id6843910254"
@@ -475,9 +719,29 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/receipts-not-vibes/id6843910568"
   },
+  "9798905431890": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-wealth-calendar/id6843910350"
+  },
   "9798905431906": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/earn-before-spend/id6843910355"
+  },
+  "9798905431913": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/quiet-compounding-years/id6843910740"
+  },
+  "9798905431937": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-boring-quarter-two/id6843911408"
+  },
+  "9798905431944": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/five-year-math/id6843911585"
+  },
+  "9798905431951": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/bigger-bets-daily/id6843911288"
   },
   "9798905431968": {
     "price": 6.99,
@@ -487,13 +751,45 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-asset-identity/id6843911856"
   },
+  "9798905431999": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/sell-what-you-own/id6843911759"
+  },
   "9798905432002": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/quiet-wealth-stacking/id6843912127"
   },
+  "9798905432019": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/position-for-pay/id6843912046"
+  },
+  "9798905432026": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/rich-without-loud/id6843912210"
+  },
   "9798905432033": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/pay-yourself-first/id6843912081"
+  },
+  "9798905432040": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-decade-outlook/id6843912785"
+  },
+  "9798905432064": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-final-income/id6843912619"
+  },
+  "9798905432071": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/own-the-outcome/id6843912679"
+  },
+  "9798905432088": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/wealth-as-identity/id6843913108"
+  },
+  "9798905432095": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/lifetime-compounding-plan/id6843913322"
   },
   "9798905432101": {
     "price": 6.99,
@@ -511,9 +807,65 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/average-is-disease/id6843913725"
   },
+  "9798905432149": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-top-tax/id6843914224"
+  },
+  "9798905432163": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/sharpen-or-shelve/id6843914317"
+  },
+  "9798905432170": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/raise-the-floor/id6843914262"
+  },
+  "9798905432187": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-daily-rep/id6843914551"
+  },
   "9798905432194": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/visible-compounding/id6843914408"
+  },
+  "9798905432200": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/cut-the-noise-hard/id6843914443"
+  },
+  "9798905432217": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-receipts-stack/id6843914419"
+  },
+  "9798905432224": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/receipts-beat-opinions/id6843914974"
+  },
+  "9798905432231": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-uncopyable-edge/id6843915145"
+  },
+  "9798905432248": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/standards-over-goals/id6843914829"
+  },
+  "9798905432255": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/elite-inputs-only/id6843916645"
+  },
+  "9798905432262": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/operate-with-proof/id6843917299"
+  },
+  "9798905432279": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/no-wasted-reps/id6843917021"
+  },
+  "9798905432286": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-1-daily/id6843917376"
+  },
+  "9798905432293": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/quiet-authority-build/id6843999316"
   },
   "9798905432309": {
     "price": 6.99,
@@ -535,6 +887,10 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/hard-standards-held/id6843917935"
   },
+  "9798905432378": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-daily-edge/id6843917895"
+  },
   "9798905432385": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/build-the-reps/id6843918124"
@@ -547,10 +903,6 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/walk-in-quiet/id6843955361"
   },
-  "9798905434471": {
-    "price": 6.99,
-    "url": "https://books.apple.com/us/book/no-loud-boasts/id6843956166"
-  },
   "9798905434488": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-quiet-operator-two/id6843956396"
@@ -562,6 +914,14 @@
   "9798905434570": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/build-the-authority/id6843958412"
+  },
+  "9798905434693": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/the-earned-decade/id6843961674"
+  },
+  "9798905434846": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/name-the-fight/id6843964532"
   },
   "9798905434938": {
     "price": 6.99,
@@ -839,10 +1199,6 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/build-the-permanent/id6843989874"
   },
-  "9798905436048": {
-    "price": 6.99,
-    "url": "https://books.apple.com/us/book/inherit-the-standard/id6843991622"
-  },
   "9798905436055": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-master-tax/id6843991384"
@@ -899,10 +1255,6 @@
     "price": 6.99,
     "url": "https://books.apple.com/us/book/the-permanent-output/id6843996181"
   },
-  "9798905436246": {
-    "price": 6.99,
-    "url": "https://books.apple.com/us/book/master-the-game/id6843995629"
-  },
   "9798905436253": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/build-for-ages/id6843996325"
@@ -914,6 +1266,10 @@
   "9798905436277": {
     "price": 6.99,
     "url": "https://books.apple.com/us/book/stand-as-standard/id6843997248"
+  },
+  "9798905436291": {
+    "price": 6.99,
+    "url": "https://books.apple.com/us/book/outlast-the-decade/id6843996627"
   },
   "9798905436321": {
     "price": 6.99,

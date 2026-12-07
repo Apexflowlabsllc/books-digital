@@ -90,7 +90,7 @@ const APEX_ORG = {
   '@id': `${env.siteUrl}#org`,
   name: SITE_NAME,
   url: env.siteUrl,
-  logo: `${env.siteUrl}/logo.png`,
+  logo: `${env.siteUrl}/icon.svg`,
   founder: BRIAN_PERSON,
   parentOrganization: {
     '@type': 'Organization',

@@ -11,7 +11,7 @@ import { getCluster } from '@/lib/api';
 import { audiobookUrl } from '@/lib/bookEditions';
 import { getClusterBySlug } from '@/lib/clusters';
 import { env } from '@/lib/env';
-import { publishedBook } from '@/lib/publishedBooks';
+import { publishedBook, publishedBookSlugs } from '@/lib/publishedBooks';
 import { buildMetadata, fallbackBookSchema, fallbackClusterSchema } from '@/lib/seo';
 
 interface BookRouteProps {
@@ -38,6 +38,10 @@ export async function generateMetadata({ params }: BookRouteProps) {
 }
 
 export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return publishedBookSlugs.map((slug) => ({ slug }));
+}
 
 export default async function BookDetailPage({ params }: BookRouteProps) {
   const { slug } = await params;

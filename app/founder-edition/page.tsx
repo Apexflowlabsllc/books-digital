@@ -66,17 +66,14 @@ export default async function FounderEditionPage() {
             <span className="text-accent">$9,999. Founding tier. Only 100 spots ever.</span>
           </>
         }
-        primary={{ href: '#apply', label: 'Reserve a spot' }}
+        primary={{ href: '#apply', label: 'Apply for Founder Edition' }}
         secondary={{ href: '/bundles', label: 'Or just grab a bundle' }}
       />
 
       <section className="container-x py-16">
         <div className="mb-10 max-w-2xl">
           <p className="eyebrow mb-3 text-accent">What you get</p>
-          <h2 className="font-display text-3xl text-ink md:text-4xl">
-            Six deliverables.{' '}
-            <span className="metallic-text">One number — 1 through 100.</span>
-          </h2>
+          <h2 className="font-display text-3xl text-ink md:text-4xl">Founder Edition benefits</h2>
         </div>
         <ol className="grid gap-4 md:grid-cols-2">
           {DELIVERABLES.map((d, i) => (

@@ -169,7 +169,7 @@ export default async function HomePage() {
             </span>
           </div>
 
-          <div className="leaf max-w-prose">
+          <div className="leaf max-w-prose rounded-sm bg-[#EDE6D6] text-[#1A1712]">
             <p className="folio">{excerpt.title}</p>
             <h3 className="font-display font-light">{excerpt.heading}</h3>
             {excerpt.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

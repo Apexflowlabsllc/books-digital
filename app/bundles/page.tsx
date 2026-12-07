@@ -3,6 +3,7 @@ import { PageShell } from '@/components/PageShell';
 import { Hero } from '@/components/Hero';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { ChristmasCollection } from '@/components/ChristmasCollection';
+import { HolidayBundleCatalog } from '@/components/HolidayBundleCatalog';
 import { christmasActive } from '@/lib/christmas';
 import { getPageSeo } from '@/lib/api';
 import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
@@ -28,11 +29,10 @@ export default async function BundlesPage() {
       <JsonLdSchema bundle={seo} fallback={fallbackPageSchema('/bundles', 'Bundles')} />
       <Hero
         eyebrow="Bundles"
-        title={active ? 'Christmas book bundles' : 'Series and library bundles'}
-        body={active
-          ? 'Give three ebooks, a full series, or the released library across all 12 series.'
-          : 'Find your next series or contact us about a collection.'}
+        title="Ebook bundles"
+        body="Start a series, choose a collection for a specific goal, or get the entire 636-ebook library by Brian Spiker."
       />
+      <HolidayBundleCatalog />
       {active ? <ChristmasCollection path="/bundles" /> : (
         <section className="container-x py-12">
           <div className="flex flex-wrap gap-3">

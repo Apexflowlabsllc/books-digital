@@ -1,6 +1,6 @@
 // Pacific time is the store's campaign clock.
 export const CHRISTMAS_DAY = Date.parse('2026-12-25T00:00:00-08:00');
-export const CHRISTMAS_END = Date.parse('2026-12-27T00:00:00-08:00');
+export const CHRISTMAS_END = CHRISTMAS_DAY;
 export const CHRISTMAS_START = Date.parse('2026-12-06T00:00:00-08:00');
 export const CHRISTMAS_PATH = '/christmas';
 

@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { env } from './env';
 import { CHRISTMAS_OFFERS } from './christmas';
+import { holidayBundles, type HolidayBundle } from './holiday-bundles';
 
 const CAMPAIGN = 'publishing-christmas-2026';
 const BOOK_ID = /^s(?:0[1-9]|1[0-2])_b(?:0[1-9]|[1-4][0-9]|5[0-3])$/;
@@ -50,6 +51,25 @@ export function checkoutManifest(form: URLSearchParams, offerId: string, bookIds
   }
 }
 
+export async function checkoutLineItem(input: { priceId: string; cents: number } | { bundle: HolidayBundle }): Promise<Record<string, string> | null> {
+  if ('bundle' in input) {
+    const { bundle } = input;
+    return {
+      'line_items[0][price_data][currency]': 'usd',
+      'line_items[0][price_data][unit_amount]': String(bundle.priceCents),
+      'line_items[0][price_data][product_data][name]': bundle.name,
+      'line_items[0][price_data][product_data][metadata][bundle_id]': bundle.id,
+    };
+  }
+  const price = await stripe<{ active: boolean; currency: string; type: string; unit_amount: number; product: { active: boolean } }>(
+    '/prices/' + input.priceId + '?expand[]=product',
+  );
+  return price?.active && price.product?.active && price.currency === 'usd' &&
+    price.type === 'one_time' && price.unit_amount === input.cents
+    ? { 'line_items[0][price]': input.priceId }
+    : null;
+}
+
 export function isChristmasSession(metadata: Record<string, string> | null | undefined) {
   return metadata?.campaign === CAMPAIGN;
 }
@@ -63,7 +83,12 @@ export async function paidChristmasOrder(id: string) {
   const charge = session.payment_intent?.latest_charge;
   if (!charge || charge.refunded || charge.disputed) return null;
 
-  const offer = CHRISTMAS_OFFERS.find((entry) => entry.id === session.metadata?.offer);
+  const legacy = CHRISTMAS_OFFERS.find((entry) => entry.id === session.metadata?.offer);
+  const bundle = holidayBundles.find((entry) => entry.id === session.metadata?.offer);
+  const offer = legacy ?? (bundle && {
+    id: bundle.id, name: bundle.name, edition: 'EPUB ebooks', cents: bundle.priceCents,
+    scope: 'fixed', audio: false,
+  });
   if (!offer || session.amount_subtotal !== offer.cents) return null;
   const books = Object.entries(session.metadata)
     .filter(([key]) => /^books_\d+$/.test(key))
@@ -71,6 +96,8 @@ export async function paidChristmasOrder(id: string) {
     .flatMap(([, value]) => value.split(','));
   if (!books.length || books.length > 636 || books.some((book) => !BOOK_ID.test(book)) ||
       new Set(books).size !== books.length || (offer.scope === 'pick' && books.length !== 3)) return null;
+  // The signed checkout manifest preserves the original purchase even if a later
+  // catalog release changes which files are offered in a bundle.
 
   return { offer, books, email: session.customer_details?.email };
 }
@@ -103,8 +130,8 @@ export async function sendChristmasLibrary(sessionId: string, to: string) {
       from,
       to: [to],
       reply_to: 'support@apexflowlabs.com',
-      subject: 'Your Apex Flow Publishing House Christmas bundle',
-      text: `Open your Christmas library to download the books and printables:\n${link}\n\nGiving the bundle as a gift? Print the gift card and forward this email when you are ready to share it. For order help, reply to this email.`,
+    subject: 'Your Apex Flow Publishing House bundle',
+    text: `Open your library to download the books and printables:\n${link}\n\nIf this order is a gift, share this private link with the recipient when you are ready. For order help, reply to this email.`,
     }),
     signal: AbortSignal.timeout(12_000),
   });

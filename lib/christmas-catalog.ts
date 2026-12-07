@@ -10,9 +10,14 @@ export function christmasPriceId(offer: ChristmasOffer) {
 }
 
 export function checkoutConfigured(offer: ChristmasOffer) {
-  return Boolean(christmasPriceId(offer) &&
+  return Boolean(christmasPriceId(offer) && deliveryConfigured());
+}
+
+export function deliveryConfigured() {
+  return Boolean(
     process.env.XMAS_STRIPE_SECRET_KEY && process.env.XMAS_STRIPE_WEBHOOK_SECRET &&
-    process.env.XMAS_RESEND_API_KEY && process.env.XMAS_ORDER_FROM_EMAIL);
+    process.env.XMAS_RESEND_API_KEY && process.env.XMAS_ORDER_FROM_EMAIL &&
+    process.env.XMAS_STORAGE_SUPABASE_URL && process.env.XMAS_STORAGE_SUPABASE_SECRET_KEY);
 }
 
 export const getChristmasCatalog = cache(async () => {
@@ -35,7 +40,7 @@ export const getChristmasCatalog = cache(async () => {
       number: book.book_number,
       series: book.series_slug,
       ebookReady: Boolean(files?.has(id + '.epub') && files.has(id + '.pdf')),
-      audioReady: book.audio_status === 'live' && (files === null || files.has(id + '.mp3')),
+      audioReady: book.audio_status === 'live' && Boolean(files?.has(id + '.mp3')),
     }];
   });
 

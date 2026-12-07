@@ -11,7 +11,7 @@ export async function ChristmasCollection({ path }: { path: '/christmas' | '/bun
     return (
       <section className="container-x py-16">
         <h2 className="font-display text-4xl">Christmas bundle dates</h2>
-        <p className="mt-4 text-ink-dim">The Christmas promotion runs December 6–26, 2026. If you placed an order, open your library through the link in your order email.</p>
+        <p className="mt-4 text-ink-dim">The Christmas promotion runs December 6–24, 2026. If you placed an order, open your library through the link in your order email.</p>
         <Link href="/books" className="cta-primary mt-6">Browse books</Link>
       </section>
     );
@@ -40,7 +40,7 @@ export async function ChristmasCollection({ path }: { path: '/christmas' | '/bun
         url: url + '#' + offer.id,
         price: (offer.cents / 100).toFixed(2),
         priceCurrency: 'USD',
-        priceValidUntil: '2026-12-26',
+        priceValidUntil: '2026-12-24',
         availability: 'https://schema.org/' + (purchasable ? 'InStock' : 'OutOfStock'),
       },
     };

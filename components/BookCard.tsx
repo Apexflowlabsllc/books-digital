@@ -10,11 +10,11 @@ interface BookCardProps {
 }
 
 export function BookCard({ book, priority }: BookCardProps) {
-  const hasEdition = book.formats?.some((format) => format.available);
 
   return (
     <Link
       href={`/books/${book.slug}`}
+      prefetch={false}
       className="group block"
       data-cursor-label="Open"
       style={
@@ -67,7 +67,6 @@ export function BookCard({ book, priority }: BookCardProps) {
           <span aria-label="Voice intensity" title="Voice intensity" className="text-accent/70 tracking-widest">
             {intensityGlyphs(book.voice_intensity)}
           </span>
-          <span className="font-mono text-cream font-medium">{hasEdition ? 'Editions listed' : 'Coming soon'}</span>
         </div>
       </div>
     </Link>

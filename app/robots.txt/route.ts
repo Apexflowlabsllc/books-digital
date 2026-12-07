@@ -17,6 +17,9 @@ User-agent: *
 Allow: /
 Disallow: /thanks
 Disallow: /api/
+Disallow: /account
+Disallow: /auth/
+Disallow: /reset-password
 
 Sitemap: ${siteUrl}/sitemap.xml
 `;

@@ -9,14 +9,15 @@ import { TERM_COUNT, PHRASE_COUNT } from '@/lib/encyclopedia';
 import { FORMAT_LABEL, FORMAT_NOTE, FORMAT_ORDER } from '@/lib/pricing';
 import { catalogFacts } from '@/lib/catalogFacts';
 import { seriesShelves } from '@/lib/seriesShelves';
-import { ChristmasPromo } from '@/components/ChristmasPromo';
+import excerpt from '@/lib/home-excerpt.json';
+import { verifiedBookAvailability } from '@/lib/publishedBooks';
 
 export async function generateMetadata() {
   const catalog = await getCatalog();
   const facts = catalogFacts(catalog?.books ?? []);
   return buildMetadata({
     title: 'Apex Flow Publishing House | 90-Day Action Books',
-    description: catalog?.books.length ? `${facts.titlesAvailable} books live now, more releasing book by book. Every one a real 90-day course. Pick your fight and the shelf opens.` : undefined,
+    description: catalog?.books.length ? `${facts.titlesPlanned} self-help books across ${facts.seriesCount} series by Brian Spiker. Browse the catalog, read an excerpt and find verified editions.` : undefined,
     path: '/',
   });
 }
@@ -47,7 +48,8 @@ export default async function HomePage() {
   ]);
 
   const series = seriesData?.series ?? [];
-  const shelves = seriesShelves(series, catalog?.books ?? []);
+  const availability = verifiedBookAvailability(catalog?.books ?? []);
+  const shelves = seriesShelves(series, catalog?.books ?? []).map((shelf) => ({ ...shelf, books_available: availability[shelf.slug] ?? 0 }));
   /* PLANNED vs AVAILABLE. The site said "636 books" everywhere while 252 of
    * them cannot be bought. Both numbers are real and both get said; the big
    * one is never allowed to stand in for the small one. */
@@ -64,7 +66,7 @@ export default async function HomePage() {
           <p className="font-mono text-[10px] uppercase tracking-[0.36em] text-accent">
             {facts.seriesCount || series.length || 12} series
             {facts.titlesPlanned > 0 && (
-              <> · {facts.titlesAvailable.toLocaleString()} available now · {facts.titlesPlanned.toLocaleString()}-title programme</>
+              <> · {facts.titlesPlanned.toLocaleString()} titles</>
             )}
           </p>
 
@@ -87,20 +89,18 @@ export default async function HomePage() {
               href="/books"
               className="rounded-sm bg-accent px-7 py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-bg"
             >
-              {facts.titlesAvailable > 0
-                ? 'See all ' + facts.titlesAvailable.toLocaleString() + ' books'
-                : 'Browse all books'}
+              Browse all books
             </Link>
             <a
               href="#read-sample"
               className="rounded-sm border border-line px-7 py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink"
             >
-              Read Day 1 free
+              Read an excerpt
             </a>
           </div>
 
           <p className="mt-5 font-mono text-[10.5px] text-ink-dim">
-            Ebook · audiobook · 6×9 paperback · hardcover — every format, one catalog
+            Find edition ISBNs and verified purchase options on each book page.
           </p>
         </div>
 
@@ -108,7 +108,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <ChristmasPromo variant="home" />
+
 
       {/* ── THE WALL ────────────────────────────────────────────────────
         * The store itself. Tap a spine: it rattles loose, ignites, climbs off
@@ -162,45 +162,20 @@ export default async function HomePage() {
         <div className="mx-auto w-full max-w-7xl border-t border-line pt-14">
           <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
             <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
-              Read it before you pay for it.
+              Read an excerpt.
             </h2>
             <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-dim">
-              Opening spread · no email required
+              An excerpt from the book
             </span>
           </div>
 
-          <div className="spread">
-            <div className="leaf">
-              <p className="folio">The Mind Reset Blueprint · Day 1</p>
-              <h3 className="font-display font-light">The day you stop negotiating</h3>
-              <p>
-                There is a conversation you have been having with yourself for years, and you have
-                been losing it. It starts the moment the alarm goes, and it sounds reasonable every
-                single time. Not today. You&rsquo;re tired. You&rsquo;ll start Monday.
-              </p>
-              <p>
-                That conversation is the whole problem. Not your discipline, not your circumstances,
-                not the hour you wake up. The negotiation itself is the thing eating your life,
-                because every round of it teaches you that your word to yourself is a draft rather
-                than a decision.
-              </p>
-            </div>
-            <div className="leaf">
-              <p className="folio">Page two</p>
-              <p>
-                So this book does not begin with motivation. Motivation is what you feel after you
-                act, not before, and building a life on it is building on weather.
-              </p>
-              <p>
-                It begins with removing the negotiation. Ninety days, one decision made once, and a
-                structure that does not ask you how you feel about it each morning. The days you
-                execute while feeling nothing are the days that rebuild you.
-              </p>
-              <p>
-                You do not need to want it. You need to do it while not wanting it. That is the
-                entire mechanism, and everything after this page is how.
-              </p>
-            </div>
+          <div className="leaf max-w-prose">
+            <p className="folio">{excerpt.title}</p>
+            <h3 className="font-display font-light">{excerpt.heading}</h3>
+            {excerpt.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <Link href="/books/the-discipline-blueprint" className="mt-5 inline-flex min-h-11 items-center underline underline-offset-4">
+              See editions of {excerpt.title}
+            </Link>
           </div>
         </div>
       </section>

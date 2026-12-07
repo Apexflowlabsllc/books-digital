@@ -3,6 +3,7 @@ import { sanitizeDescription } from './sanitizeDescription';
 import { ownBackFor } from './bookBacks';
 import { isbnsForBookId } from './isbn';
 import { bookSlugOverrides } from './book-slug-overrides';
+import { publishedBookSummary } from './publishedBooks';
 import type {
   BookDetail,
   BookSummary,
@@ -177,7 +178,7 @@ function canonicalCatalogBook(book: BookSummary): BookSummary {
   const corrected = Object.values(correctedBooks).find(
     (entry) => entry.series.slug === book.series_slug && entry.bookNumber === book.book_number,
   );
-  return corrected ? { ...book, slug: corrected.slug } : book;
+  return publishedBookSummary(corrected ? { ...book, slug: corrected.slug } : book);
 }
 
 // Convert dollars (e.g. 6.99) to cents (699). Defaults to Master §1.5 prices

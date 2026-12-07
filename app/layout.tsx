@@ -5,7 +5,6 @@ import { env } from '@/lib/env';
 import Script from 'next/script';
 import { Suspense } from 'react';
 import { ReferralCapture } from '@/components/ReferralCapture';
-import { ChristmasPromo } from '@/components/ChristmasPromo';
 
 import './globals.css';
 import './christmas.css';
@@ -77,13 +76,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           hydrates. Scoped to this element only — the rest of the tree
           still gets full hydration checking. */}
       <body suppressHydrationWarning>
-        <ChristmasPromo variant="banner" />
         {children}
         <Suspense fallback={null}>
           <ReferralCapture />
         </Suspense>
-        <Script src="/pulse-status.js" strategy="afterInteractive" />
-        <Script src="https://www.apexflowlabs.com/embed/apex-arcade.js" data-side="left" data-bottom="92" strategy="lazyOnload" />
+        <Script src="/pulse-status.js" strategy="lazyOnload" />
+        <Script src="/apex-events.js" strategy="lazyOnload" />
         <NetworkFooter site="publishing" />
       </body>
     </html>

@@ -9,6 +9,7 @@ export function cn(...inputs: ClassValue[]) {
 
 export function imageProxy(r2Key: string | undefined): string {
   if (!r2Key) return '';
+  if (r2Key.startsWith('/covers/')) return r2Key;
   if (r2Key.startsWith('http')) return r2Key;
   const trimmed = r2Key.replace(/^\/+/, '');
   return `${env.backendUrl}/api/shop/image/${trimmed}`;

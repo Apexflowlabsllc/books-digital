@@ -1,5 +1,5 @@
 import type { BookDetail } from './types';
-import appleBooks from './apple-books-us.json';
+import { appleListingForIsbn } from './publishedBooks';
 import verifiedAudiobooks from './verified-audiobooks.json';
 import { env } from './env';
 
@@ -19,24 +19,28 @@ type Retailer = {
   country?: string;
 };
 
-const apple: Readonly<Record<string, { url: string; price: number }>> = appleBooks;
 const verifiedAudioIds = new Set(verifiedAudiobooks);
 
-function hasOwnAudio(book: BookDetail): boolean {
+export type BookEditionData = Pick<BookDetail, 'ebook_isbn' | 'paperback_isbn' | 'hardcover_isbn' | 'audiobook_isbn' | 'book_id' | 'audiobook' | 'is_authentic'>;
+
+function hasOwnAudio(book: BookEditionData): boolean {
   if (!book.book_id || !book.audiobook?.full_url || !book.is_authentic) return false;
   if (!verifiedAudioIds.has(book.book_id)) return false;
   const expected = new URL(`/api/v1/books/audio/${book.book_id}/audiobook.mp3`, env.backendUrl);
   return book.audiobook.full_url === expected.href;
 }
 
-export function bookEditions(book: BookDetail) {
+export function bookEditions(book: BookEditionData) {
   return formats
     .map((edition) => ({ ...edition, isbn: book[edition.key] }))
     .filter(({ isbn, format }) => isbn || (format === 'audiobook' && hasOwnAudio(book)));
 }
 
-export function retailersForBook(book: BookDetail): Retailer[] {
-  const isbn = book.ebook_isbn?.replace(/-/g, '');
-  const listing = isbn && apple[isbn];
+export function retailersForBook(book: Pick<BookDetail, 'ebook_isbn'>): Retailer[] {
+  const listing = appleListingForIsbn(book.ebook_isbn);
   return listing ? [{ ...listing, format: 'ebook', name: 'Apple Books', currency: 'USD', country: 'US' }] : [];
+}
+
+export function audiobookUrl(bookId: string): string | undefined {
+  return verifiedAudioIds.has(bookId) ? `${env.backendUrl}/api/v1/books/audio/${bookId}/audiobook.mp3` : undefined;
 }

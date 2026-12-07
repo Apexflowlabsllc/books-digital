@@ -18,6 +18,10 @@ export const metadata = {
 export default function PulsePage() {
   return (
     <PageShell>
+      <header className="container-x py-8">
+        <h1 className="font-display text-4xl text-ink">Apex Flow Pulse</h1>
+        <p className="mt-2 text-ink-dim">Publishing activity and search visibility for Apex Flow Publishing House.</p>
+      </header>
       <section style={{ width: "100%", background: "#04070C" }}>
         <div data-apex-pulse-showcase="apex-flow-publishing" data-mode="page" />
         <Script src="https://www.apexflowlabs.com/pulse-showcase.js" strategy="afterInteractive" />

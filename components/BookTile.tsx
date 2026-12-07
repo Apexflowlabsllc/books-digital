@@ -32,12 +32,12 @@ import { imageProxy } from '@/lib/utils';
 export function BookTile({ book }: { book: BookSummary }) {
   const [failed, setFailed] = useState(false);
   const src = imageProxy(book.cover_r2_key);
-  const hasEdition = book.formats?.some((format) => format.available);
   const showArt = Boolean(src) && !failed;
 
   return (
     <Link
       href={`/books/${book.slug}`}
+      prefetch={false}
       className="tile"
       data-cursor-label="Open"
       style={{ ['--series' as string]: book.series_color ?? '#C98B3E' }}
@@ -61,7 +61,6 @@ export function BookTile({ book }: { book: BookSummary }) {
         )}
       </span>
       <span className="tile-title">{book.title}</span>
-      <span className="tile-price">{hasEdition ? 'Editions listed' : 'Coming soon'}</span>
     </Link>
   );
 }

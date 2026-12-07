@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { env } from './env';
 import type { BookDetail, SeriesDetail } from './types';
 import { imageProxy } from './utils';
-import { bookEditions, retailersForBook } from './bookEditions';
+import { bookEditions, retailersForBook, type BookEditionData } from './bookEditions';
 
 const SITE_NAME = 'Apex Flow Publishing House';
 const DEFAULT_DESCRIPTION =
@@ -19,7 +19,7 @@ export function buildMetadata(input: {
   image?: { url: string; width?: number; height?: number };
   type?: 'website' | 'article' | 'book';
 }): Metadata {
-  const url = `${env.siteUrl.replace(/\/$/, '')}${input.path}`;
+  const url = new URL(input.path, env.siteUrl).href;
   const description = input.description ?? DEFAULT_DESCRIPTION;
   const image = input.image ?? {
     url: new URL('/og-default.jpg', env.siteUrl).href,
@@ -133,19 +133,13 @@ const SPIKER_BASED_ON = {
 };
 
 
-export function fallbackBookSchema(book: BookDetail): unknown[] {
+type BookSchemaData = Pick<BookDetail, 'slug' | 'series_slug' | 'series_name' | 'cover_r2_key' | 'title' | 'description' | 'book_number'> & BookEditionData;
+
+export function fallbackBookSchema(book: BookSchemaData): unknown[] {
   const url = `${env.siteUrl}/books/${book.slug}`;
   const workId = `${url}#work`;
   const seriesUrl = `${env.siteUrl}/series/${book.series_slug}`;
-  const image = imageProxy(book.cover_r2_key);
-  const reviews = (book.reviews ?? []).slice(0, 3).map((r) => ({
-    '@type': 'Review',
-    reviewBody: r.body,
-    author: { '@type': 'Person', name: r.author },
-    ...(r.rating
-      ? { reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5 } }
-      : {}),
-  }));
+  const image = new URL(imageProxy(book.cover_r2_key), env.siteUrl).href;
 
   const workExample = bookEditions(book).map(({ format, isbn, schemaFormat }) => {
     const offers = retailersForBook(book).filter((store) => store.format === format).map((store) => ({
@@ -183,7 +177,6 @@ export function fallbackBookSchema(book: BookDetail): unknown[] {
       position: book.book_number,
       isPartOf: { '@type': 'BookSeries', '@id': `${seriesUrl}#series`, url: seriesUrl, name: book.series_name },
       ...(workExample.length > 0 && { workExample }),
-      ...(reviews.length ? { review: reviews } : {}),
     },
     { '@context': 'https://schema.org', ...BRIAN_PERSON },
     { '@context': 'https://schema.org', ...APEX_ORG },

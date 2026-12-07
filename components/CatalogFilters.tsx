@@ -309,7 +309,7 @@ export function CatalogFilters({ books, initial, seriesAvailability }: CatalogFi
                 <h2 className="shelf-name">{s.name}</h2>
                 <span className="shelf-count">
                   {s.books.length} titles listed
-                  {typeof seriesAvailability[s.slug] === 'number' && ` · ${seriesAvailability[s.slug]} released`}
+                  {typeof seriesAvailability[s.slug] === 'number' && ` · ${seriesAvailability[s.slug]} on Apple Books`}
                 </span>
               </header>
 

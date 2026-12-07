@@ -1,5 +1,8 @@
 /** Resize known catalog covers at their existing origin, bypassing Vercel image billing. */
 export function coverImageProps(src: string, sizes: string) {
+  if (/^\/covers\/s\d{2}_b\d{2}-640\.webp$/.test(src)) {
+    return { src, srcSet: `${src.replace('-640.webp', '-256.webp')} 256w, ${src} 640w`, sizes, width: 640, height: 1024 };
+  }
   const knownCover = /^https:\/\/rleowvglnvbraslessch\.supabase\.co\/storage\/v1\/object\/public\/book-assets\/s\d+_b\d+\/cover_ebook\.jpg$/.test(src);
   if (!knownCover) return { src, width: 600, height: 900 };
 

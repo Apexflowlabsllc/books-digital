@@ -77,7 +77,7 @@ export function SeriesLaunchWall({ shelves }: { shelves: Shelf[] }) {
                 </span>
                 <span className="shelf-cap">
                   <span className="shelf-cap-name">{shelf.name}</span>
-                  <span className="shelf-cap-count">{shelf.books_available}{shelf.planned ? ' of ' + shelf.planned : ''} available</span>
+                  <span className="shelf-cap-count">{shelf.planned ?? shelf.books.length} titles</span>
                 </span>
               </a>
             </li>

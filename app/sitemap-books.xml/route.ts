@@ -1,5 +1,5 @@
 import { env } from '@/lib/env';
-import { getCatalog } from '@/lib/api';
+import { publishedBookSlugs } from '@/lib/publishedBooks';
 import { urlsetXml } from '@/lib/xml';
 
 export const revalidate = 3600;
@@ -23,16 +23,9 @@ export const revalidate = 3600;
  * page arithmetic to get wrong, and stays correct until the library grows by
  * two orders of magnitude.
  */
-export async function GET() {
+export function GET() {
   const siteUrl = env.siteUrl.replace(/\/$/, '');
-  const catalog = await getCatalog();
-  if (!catalog?.books.length || catalog.total !== catalog.books.length) {
-    return new Response('Book catalog temporarily unavailable.', {
-      status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '300' },
-    });
-  }
-  const entries = [...new Set(catalog.books.map(({ slug }) => `${siteUrl}/books/${slug}`))]
-    .map((loc) => ({ loc }));
+  const entries = publishedBookSlugs.map((slug) => ({ loc: `${siteUrl}/books/${slug}` }));
 
   return new Response(urlsetXml(entries), {
     headers: {

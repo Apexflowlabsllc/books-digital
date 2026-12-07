@@ -1,8 +1,8 @@
 import { PageShell } from '@/components/PageShell';
 import { CatalogFilters } from '@/components/CatalogFilters';
-import { ChristmasPromo } from '@/components/ChristmasPromo';
+import { verifiedBookAvailability } from '@/lib/publishedBooks';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
-import { getCatalog, getPageSeo, getSeriesList } from '@/lib/api';
+import { getCatalog, getPageSeo } from '@/lib/api';
 import { buildMetadata, fallbackPageSchema, collectionPageSchema } from '@/lib/seo';
 import { empty } from '@/lib/voice';
 import { catalogFacts } from '@/lib/catalogFacts';
@@ -33,21 +33,18 @@ export const revalidate = 300;
 export default async function BooksPage({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const [catalog, seo, seriesData, search] = await Promise.all([
+  const [catalog, seo, search] = await Promise.all([
     // No limit — getCatalog reads the backend's own `total` and fetches all of
     // them. Passing 200 here is what kept 436 of the 636 books off this page.
     getCatalog(),
     getPageSeo('/books'),
-    getSeriesList(),
     searchParams,
   ]);
 
   const books = catalog?.books ?? [];
   const facts = catalogFacts(books);
   const seriesCount = facts.seriesCount;
-  const seriesAvailability = Object.fromEntries(
-    (seriesData?.series ?? []).map((series) => [series.slug, series.books_available]),
-  );
+  const seriesAvailability = verifiedBookAvailability(books);
   const values = new URLSearchParams();
   for (const [key, value] of Object.entries(search)) {
     if (typeof value === 'string') values.set(key, value);
@@ -61,7 +58,7 @@ export default async function BooksPage({ searchParams }: {
   const collection = collectionPageSchema({
     path: '/books',
     name: 'All books',
-    description: `Every Apex Flow Publishing House title: ${facts.titlesAvailable} available now of a ${facts.titlesPlanned}-title programme across ${seriesCount} series, each a 90-day course.`,
+    description: `Explore ${facts.titlesPlanned} books by Brian Spiker across ${seriesCount} series.`,
     items: books.map((b) => ({ url: `/books/${b.slug}`, name: b.title })),
   });
 
@@ -77,12 +74,11 @@ export default async function BooksPage({ searchParams }: {
           The library
         </p>
         <h1 className="mt-5 font-display text-[clamp(34px,5.4vw,64px)] font-light leading-[1.02] tracking-[-0.03em] text-ink">
-          Every book, by series.
+          Browse the book catalog
         </h1>
-        <ChristmasPromo variant="badge" />
         <p className="mt-5 max-w-[58ch] text-[15px] leading-relaxed text-ink-dim">
-          {facts.titlesAvailable.toLocaleString()} books available now, from a {facts.titlesPlanned.toLocaleString()}-title programme across {seriesCount} series, each one a 90-day
-          course. Shelves open one at a time — pick a fight and the rest gets out of the way.
+          Browse {facts.titlesPlanned.toLocaleString()} books by Brian Spiker across {seriesCount} series.
+          Open a title for its description, edition ISBNs and verified purchase options.
         </p>
       </section>
 

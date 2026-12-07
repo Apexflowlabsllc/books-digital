@@ -77,9 +77,6 @@ export default async function DetailPage({ params }: Props) {
           <span aria-hidden="true">/</span><span aria-current="page">Book {book.number}</span>
         </nav>
         <div className="af-detail-hero">
-          <div className="af-detail-art" style={{ '--shelf-color': shelf.accent } as React.CSSProperties}>
-            <Jacket book={book} sizes="(max-width: 580px) 64vw, (max-width: 900px) 32vw, 330px" priority />
-          </div>
           <div className="af-detail-intro">
             <p className="af-kicker">{shelf.name} series · Book {book.number} of {siblings.length}</p>
             <h1>{book.title}</h1>
@@ -97,6 +94,9 @@ export default async function DetailPage({ params }: Props) {
                 <a className="af-primary" href={'/series/' + shelf.slug}>Browse the {shelf.name} series <ArrowRight size={20} aria-hidden="true" /></a>
               </div>
             )}
+          </div>
+          <div className="af-detail-art" style={{ '--shelf-color': shelf.accent } as React.CSSProperties}>
+            <Jacket book={book} sizes="(max-width: 600px) 64vw, (max-width: 900px) 32vw, 330px" priority />
           </div>
         </div>
         <div className="af-detail-body">

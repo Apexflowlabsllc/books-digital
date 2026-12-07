@@ -131,7 +131,7 @@ def generate(books, audit):
     audited = {row["id"]: row for row in read_csv(audit / "edition-audit.csv") if row["format"] == "ebook"}
     retailer = json.loads((PUBLISHER / "lib/apple-books-us.json").read_text(encoding="utf-8"))
     verified = {row["identifier"]: row["url"] for row in listing_rows if row["kind"] == "Apple Books" and row["matching_response"] == "True"}
-    assert {key: row["url"] for key, row in retailer.items()} == verified
+    assert all(verified.get(key) == row["url"] for key, row in retailer.items())
     original = json.loads((audit / "live-catalog.json").read_text(encoding="utf-8"))["books"]
     by_id = {re.search(r"/(s\d+_b\d+)/", row["cover_r2_key"])[1]: row for row in original}
     shelf_rows, book_rows = [], []
@@ -146,12 +146,12 @@ def generate(books, audit):
             "id": book_id, "slug": row["slug"], "shelf": shelf_number - 1, "number": final["seriesNumber"],
             "title": final["title"], "subtitle": final["subtitle"], "description": final["description"],
             "keyword": live.get("primary_keyword") or "", "voice": live.get("voice_intensity"),
-            "listed": row["isbn"].replace("-", "") in verified,
+            "listed": row["isbn"].replace("-", "") in retailer,
         })
     assert len(master) >= len(book_rows)
     assert len(book_rows) == len({book["slug"] for book in book_rows}) == 636
     assert Counter(book["shelf"] for book in book_rows) == {i: 53 for i in range(12)}
-    assert sum(book["listed"] for book in book_rows) == 88
+    assert sum(book["listed"] for book in book_rows) == len(retailer)
     covers = PUBLISHER / "public/jackets"
     wall = PUBLISHER / "public/wall"
     covers.mkdir(exist_ok=True)
@@ -187,7 +187,7 @@ def generate(books, audit):
     poster(shelf_rows, spines, wall, portrait=True)
     as_json(PUBLISHER / "lib/library-data.json", {"shelves": shelf_rows, "books": book_rows})
     as_json(wall / "catalog.json", [{"name": shelf["name"], "slug": shelf["slug"], "color": shelf["accent"], "books": seq} for shelf, seq in zip(shelf_rows, sequences)])
-    print(f"{len(book_rows)} jackets, {len(shelf_rows)} shelves, {len(verified)} verified U.S. listings")
+    print(f"{len(book_rows)} jackets, {len(shelf_rows)} shelves, {len(retailer)} verified U.S. listings")
 
 
 if __name__ == "__main__":

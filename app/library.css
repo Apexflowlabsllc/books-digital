@@ -66,7 +66,7 @@ body:has(.af-site) { background: var(--af-paper); color-scheme: light; }
   font-size: 16px; font-weight: 750; line-height: 1.35;
 }
 .af-kicker span { font-size: 21px; line-height: 1; }
-.af-hero { display: grid; grid-template-columns: 1.54fr 1fr; align-items: end; gap: clamp(30px, 5vw, 82px); padding-block: clamp(33px, 3.4vw, 56px) clamp(28px, 2.5vw, 38px); }
+.af-hero { display: grid; grid-template-columns: 1.54fr 1fr; align-items: center; gap: clamp(30px, 5vw, 82px); padding-block: clamp(33px, 3.4vw, 56px) clamp(28px, 2.5vw, 38px); }
 .af-hero h1 { font-size: clamp(53px, 6.3vw, 98px); margin: 12px 0 0; line-height: .99; }
 .af-hero h1 em { color: var(--af-violet); font-style: italic; }
 .af-hero-copy { padding-bottom: 3px; }

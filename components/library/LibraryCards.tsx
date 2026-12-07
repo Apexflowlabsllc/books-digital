@@ -23,7 +23,7 @@ export function BookGrid({ books }: { books: readonly LibraryBook[] }) {
           <li key={book.id}>
             <a className="af-book-card" href={'/books/' + book.slug}>
               <div className="af-card-art" style={{ '--shelf-color': shelves[book.shelf].accent } as React.CSSProperties}>
-                <Jacket book={book} sizes="(max-width: 580px) 37vw, (max-width: 950px) 23vw, 190px" />
+                <Jacket book={book} sizes="(max-width: 600px) 23vw, (max-width: 970px) 14vw, 134px" />
               </div>
               <div className="af-card-copy">
                 <p>{shelves[book.shelf].name} · Book {book.number}</p>

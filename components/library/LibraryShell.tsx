@@ -5,9 +5,9 @@ export function LibraryHeader({ account }: { account?: ReactNode }) {
   return (
     <header className="af-header">
       <div className="af-wrap af-header-inner">
-        <a className="af-brand" href="/" aria-label="Apex Flow Publishing House home">
+        <a className="af-brand" href="/">
           <span className="af-brand-mark"><BookOpen size={22} strokeWidth={2} aria-hidden="true" /></span>
-          <span>Apex Flow<span className="af-brand-sub">Publishing House</span></span>
+          <span>Apex Flow{' '}<span className="af-brand-sub">Publishing House</span></span>
         </a>
         <nav aria-label="Main navigation" className="af-nav">
           <a href="/books"><Search className="af-search-icon" size={17} aria-hidden="true" /> Books</a>

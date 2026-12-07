@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import { env } from '@/lib/env';
-import Script from 'next/script';
 import { Suspense } from 'react';
 import { ReferralCapture } from '@/components/ReferralCapture';
 
@@ -28,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body suppressHydrationWarning>
         {children}
         <Suspense fallback={null}><ReferralCapture /></Suspense>
-        <Script src="/embed/apex-events.js" strategy="lazyOnload" />
+        <script src="/embed/apex-events.js" async fetchPriority="low" />
       </body>
     </html>
   );

@@ -8,7 +8,7 @@ import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
 export const metadata = buildMetadata({
   title: 'Press — Apex Flow Publishing House',
   description:
-    'Press kit for Apex Flow Publishing House. Boilerplate, bio, high-res assets, and the answer to "is the rug-cleaning thing real?" — yes.',
+    'Facts about Apex Flow Publishing House, a short biography of Brian Spiker and contact information for interviews and review copies.',
   path: '/press',
 });
 
@@ -20,7 +20,7 @@ const FACTS = [
   ['What Spiker does', 'Carpet cleaning + protection · upholstery cleaning + protection · tile and grout cleaning + sealing · pet odor removal (enzymes for urine, treatment for wet-dog oils)'],
   ['Library size', '636-title programme · 12 series · 53 titles per series · releasing book by book'],
   ['Cadence', 'One short chapter per day · 90 chapters per book'],
-  ['Pricing', 'Ebook $6.99 · Paperback $14.99 · Hardcover $24.99 · Audiobook $14.99'],
+  ['Retail listings', 'See each book page for verified sellers and prices.'],
   ['Founder Edition', '$9,999 — 100 founding spots ever · application only'],
   ['Audiobook narration', 'AI-narrated · supervised by Brian'],
 ];
@@ -39,7 +39,7 @@ export default async function PressPage() {
             <span className="metallic-text">Press kit.</span> Just the facts.
           </>
         }
-        body="If you write about books, podcasts, or self-help and want to interview Brian or get review copies — this is for you. If you're a customer who just wants to check that the carpet business is real, go straight to spikercarpetandtilecare.com."
+        body="Request an interview with Brian Spiker or review copies from Apex Flow Publishing House."
       />
 
       <section className="container-x py-16">
@@ -61,10 +61,10 @@ export default async function PressPage() {
               {FACTS.map(([k, v], i) => (
                 <div
                   key={i}
-                  className="grid grid-cols-[140px_1fr] gap-4 border-b border-line p-4 last:border-b-0 md:grid-cols-[180px_1fr]"
+                  className="grid gap-1 border-b border-line p-4 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-4"
                 >
                   <dt className="text-xs uppercase tracking-widest text-ink-mute">{k}</dt>
-                  <dd className="text-sm text-ink">{v}</dd>
+                  <dd className="min-w-0 break-words text-sm text-ink">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -80,11 +80,8 @@ export default async function PressPage() {
               Brian Spiker started Spiker Carpet and Tile Care in 2013. The business does carpet
               cleaning, upholstery cleaning, tile and grout cleaning and sealing, and pet odor
               removal — including enzyme treatment for urine and microbiological oil treatment
-              for wet-dog smells. After 13 years of running it, he started writing Apex Book
-              Publishing, a 636-book self-help catalog across 12 series in an R-rated, savage,
-              plain-spoken voice. He&apos;s the founder of Apex Flow Labs, a 12-brand ecosystem
-              spanning books, podcasts, courses, digital products, apparel, AI tools, and
-              consumer brands.
+              for wet-dog smells. He writes the self-help books published by Apex Flow Publishing
+              House, a catalog of 636 titles across 12 series, and founded Apex Flow Labs.
             </p>
           </div>
         </div>

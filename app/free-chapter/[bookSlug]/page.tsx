@@ -6,6 +6,7 @@ import { EmailGate } from '@/components/EmailGate';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { getBook, getPageSeo } from '@/lib/api';
 import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
+import { publishedBook } from '@/lib/publishedBooks';
 
 interface FreeChapterProps {
   params: Promise<{ bookSlug: string }>;
@@ -35,6 +36,7 @@ export default async function FreeChapterPage({ params, searchParams }: FreeChap
   ]);
 
   if (!book) notFound();
+  const edition = publishedBook(book.slug);
 
   const utmSource = sp.utm_source ?? sp.utm_campaign ?? 'free-chapter-landing';
 
@@ -48,8 +50,8 @@ export default async function FreeChapterPage({ params, searchParams }: FreeChap
       <section className="container-x grid gap-12 py-16 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:py-24">
         <div className="md:max-w-sm">
           <Cover
-            r2Key={book.cover_r2_key}
-            alt={book.cover_alt ?? `${book.title} — cover`}
+            r2Key={edition?.cover_r2_key ?? book.cover_r2_key}
+            alt={edition?.cover_alt ?? book.cover_alt ?? `${book.title} — cover`}
             priority
             className="border border-line"
             sizes="(min-width: 768px) 24rem, 100vw"
@@ -81,8 +83,8 @@ export default async function FreeChapterPage({ params, searchParams }: FreeChap
               href={`/books/${book.slug}`}
               className="border border-line bg-bg-subtle p-4 text-sm hover:border-accent transition-colors"
             >
-              <p className="eyebrow">Or just buy</p>
-              <p className="mt-1 text-ink">See pricing & formats →</p>
+              <p className="eyebrow">Book details</p>
+              <p className="mt-1 text-ink">See editions and availability →</p>
             </Link>
             <Link
               href={`/series/${book.series_slug}`}

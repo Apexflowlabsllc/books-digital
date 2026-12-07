@@ -41,8 +41,7 @@ export function ClusterHub({ cluster, books }: ClusterHubProps) {
           {cluster.description}
         </p>
         <p className="mt-3 max-w-2xl text-sm text-ink-mute">
-          Curated from the Apex Flow Publishing House library — direct links to every book
-          we publish on this topic. All formats, real prices.
+          Browse books on this topic. Each book page lists its editions and verified sellers.
         </p>
       </section>
 
@@ -58,7 +57,7 @@ export function ClusterHub({ cluster, books }: ClusterHubProps) {
                 {books.length} book{books.length === 1 ? '' : 's'}
               </h2>
               <Link href="/books" className="text-xs uppercase tracking-widest text-accent hover:text-ink">
-                See all 636 →
+                All books →
               </Link>
             </div>
             <div className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -82,12 +81,9 @@ export function ClusterHub({ cluster, books }: ClusterHubProps) {
               <li key={s.slug}>
                 <Link
                   href={`/books/${s.slug}`}
-                  className="block border border-line bg-bg p-4 transition-colors hover:border-accent/60"
+                  className="block h-full min-w-0 border border-line bg-bg p-4 transition-colors hover:border-accent/60"
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent/70">
-                    /books/{s.slug}
-                  </p>
-                  <p className="mt-2 font-display text-base text-ink leading-tight">
+                  <p className="font-display text-base text-ink leading-tight">
                     {s.name}
                   </p>
                 </Link>
@@ -97,7 +93,7 @@ export function ClusterHub({ cluster, books }: ClusterHubProps) {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/books" className="cta-secondary">
-              <span>Browse the full 636</span>
+              <span>Browse the catalog</span>
             </Link>
             <Link href="/series" className="cta-secondary">
               <span>Browse by series</span>

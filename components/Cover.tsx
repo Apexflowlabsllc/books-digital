@@ -48,7 +48,8 @@ export function Cover({ r2Key, alt, priority, className, sizes, tilt }: CoverPro
   return (
     <div
       className={cn(
-        'relative aspect-[2/3] w-full overflow-hidden rounded-md',
+        'relative w-full overflow-hidden rounded-md',
+        src.startsWith('/covers/') ? 'aspect-[5/8]' : 'aspect-[2/3]',
         tilt && 'tilt-card',
         className,
       )}

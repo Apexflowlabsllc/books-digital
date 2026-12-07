@@ -2,86 +2,49 @@ import Link from 'next/link';
 import { PageShell } from '@/components/PageShell';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { SeriesLaunchWall } from '@/components/SeriesLaunchWall';
-import { RotatingBook } from '@/components/RotatingBook';
-import { getCatalog, getSeriesList, getPageSeo } from '@/lib/api';
+import { Cover } from '@/components/Cover';
 import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
 import { TERM_COUNT, PHRASE_COUNT } from '@/lib/encyclopedia';
 import { FORMAT_LABEL, FORMAT_NOTE, FORMAT_ORDER } from '@/lib/pricing';
-import { catalogFacts } from '@/lib/catalogFacts';
-import { seriesShelves } from '@/lib/seriesShelves';
 import excerpt from '@/lib/home-excerpt.json';
-import { verifiedBookAvailability } from '@/lib/publishedBooks';
+import { appleListingForIsbn, publishedBook, publishedBookSlugs } from '@/lib/publishedBooks';
 
-export async function generateMetadata() {
-  const catalog = await getCatalog();
-  const facts = catalogFacts(catalog?.books ?? []);
-  return buildMetadata({
-    title: 'Apex Flow Publishing House | 90-Day Action Books',
-    description: catalog?.books.length ? `${facts.titlesPlanned} self-help books across ${facts.seriesCount} series by Brian Spiker. Browse the catalog, read an excerpt and find verified editions.` : undefined,
-    path: '/',
-  });
-}
+const books = publishedBookSlugs.map((slug) => publishedBook(slug)!);
+const series = Map.groupBy(books, (book) => book.series_slug);
+const shelves = Array.from(series, ([slug, titles]) => ({
+  slug,
+  name: titles[0].series_name,
+  color_hex: titles[0].series_color,
+  planned: titles.length,
+  books: titles.slice(0, 8).map((book) => ({ slug: book.slug, title: book.title, cover: book.cover_r2_key })),
+}));
+const retailBooks = books.filter((book) => appleListingForIsbn(book.ebook_isbn)).length;
 
-export const revalidate = 300;
+export const metadata = buildMetadata({
+  title: 'Self-help books by Brian Spiker',
+  description: `${books.length} self-help books across ${series.size} series by Brian Spiker. Browse the catalog, read an excerpt and find verified editions.`,
+  path: '/',
+});
 
-/**
- * THE HOME PAGE.
- *
- * Rebuilt around the wall rather than around a marketing stack. The previous
- * version opened with a hero and then ran nine support sections — trust bar,
- * foundation, launch offer, featured carousel, marquee, reviews, founder note,
- * ecosystem — before a visitor reached anything they could act on.
- *
- * The catalog IS the pitch here: twelve series, a real number of books live
- * right now (not the full 636-title programme yet), every one a 90-day
- * course. So the page is the wall, the proof, and the way in. Nothing else
- * competes with it above the fold.
- *
- * Every number renders from a query — series count, book total, encyclopedia
- * size. None are typed, so none can go stale.
- */
-export default async function HomePage() {
-  const [catalog, seriesData, seo] = await Promise.all([
-    getCatalog(), // full catalog: the total AND the real prices
-    getSeriesList(),
-    getPageSeo('/'),
-  ]);
-
-  const series = seriesData?.series ?? [];
-  const availability = verifiedBookAvailability(catalog?.books ?? []);
-  const shelves = seriesShelves(series, catalog?.books ?? []).map((shelf) => ({ ...shelf, books_available: availability[shelf.slug] ?? 0 }));
-  /* PLANNED vs AVAILABLE. The site said "636 books" everywhere while 252 of
-   * them cannot be bought. Both numbers are real and both get said; the big
-   * one is never allowed to stand in for the small one. */
-  const facts = catalogFacts(catalog?.books ?? []);
-
+export default function HomePage() {
   return (
     <PageShell>
-      <JsonLdSchema bundle={seo} fallback={fallbackPageSchema('/', 'Apex Flow Publishing House')} />
+      <JsonLdSchema bundle={null} fallback={fallbackPageSchema('/', 'Apex Flow Publishing House')} />
 
       {/* ── THE OPENING ─────────────────────────────────────────────── */}
-      <section className="relative z-10 px-6 pb-8 pt-8 sm:pt-24">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:gap-12 lg:grid-cols-[1.05fr_.95fr]">
+      <section className="container-x pb-10 pt-9 sm:pb-14 sm:pt-16 lg:pt-20">
+        <div className="grid items-center gap-8 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-14">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.36em] text-accent">
-            {facts.seriesCount || series.length || 12} series
-            {facts.titlesPlanned > 0 && (
-              <> · {facts.titlesPlanned.toLocaleString()} titles</>
-            )}
+            {series.size} series · {books.length} titles
           </p>
 
-          <h1 className="mt-6 font-display text-[clamp(44px,8vw,104px)] font-light leading-[0.94] tracking-[-0.04em] text-ink">
-            Books that do
-            <br />
-            the <span className="foil-text italic">hard part</span>
-            <br />
-            with you.
+          <h1 className="mt-5 max-w-[15ch] font-display text-[clamp(40px,6vw,88px)] font-light leading-[1.02] tracking-[-0.04em] text-ink">
+            Self-help books <span className="foil-text italic">you can put to work.</span>
           </h1>
 
-          <p className="mt-8 max-w-[52ch] text-[clamp(15px,1.5vw,19px)] leading-relaxed text-ink-dim">
-            Most self-help sells you a feeling.{' '}
-            <strong className="font-normal text-ink">These are working manuals</strong> — sequenced,
-            numbered, and built to be used on the days you least feel like it.
+          <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-ink-dim sm:text-lg">
+            Each book by Brian Spiker pairs a short daily reading with an action and a reflection for 90 days.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
@@ -100,28 +63,25 @@ export default async function HomePage() {
           </div>
 
           <p className="mt-5 font-mono text-[10.5px] text-ink-dim">
-            Find edition ISBNs and verified purchase options on each book page.
+            {retailBooks} ebooks have verified U.S. Apple Books listings. Find prices and edition ISBNs on individual book pages.
           </p>
         </div>
 
-        <RotatingBook />
+        <Link
+          href="/books/the-discipline-blueprint"
+          className="mx-auto hidden w-full max-w-[260px] sm:block lg:max-w-[300px]"
+          aria-label="Explore The Discipline Blueprint"
+        >
+          <Cover r2Key="/covers/s01_b01-640.webp" alt="The Discipline Blueprint cover"
+            className="border border-line shadow-2xl" sizes="(min-width: 1024px) 300px, 260px" />
+        </Link>
         </div>
       </section>
-
-
-
-      {/* ── THE WALL ────────────────────────────────────────────────────
-        * The store itself. Tap a spine: it rattles loose, ignites, climbs off
-        * the top of the screen and detonates, and the blast opens that
-        * series' entire shelf. */}
-      {series.length > 0 && (
+      {shelves.length > 0 && (
         <section className="relative z-10 px-6 pb-6">
           <div className="mx-auto w-full max-w-7xl">
             <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-10">
-              <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">The wall</h2>
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-dim">
-                Choose a series to browse
-              </span>
+              <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">Browse the series</h2>
             </div>
             <SeriesLaunchWall shelves={shelves} />
           </div>
@@ -135,9 +95,7 @@ export default async function HomePage() {
             Every book is a 90-day course.
           </h2>
           <p className="mt-4 max-w-[60ch] leading-relaxed text-ink-dim">
-            Not a book with a plan bolted on. Ninety numbered days, each with a truth, one action,
-            a reflection and tomorrow&rsquo;s teaser. Later books assume the work in the earlier
-            ones, so the numbering is real rather than decorative.
+            The daily readings include an action to take and a question to reflect on. Series pages list books in reading order.
           </p>
 
           <dl className="mt-10 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
@@ -155,18 +113,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── READ IT BEFORE YOU PAY FOR IT ───────────────────────────
-        * No bookstore lets you read the opening before buying. This is the
-        * actual first page of Book 1, set on paper, with no email wall. */}
       <section id="read-sample" className="relative z-10 scroll-mt-24 px-6 pb-16">
         <div className="mx-auto w-full max-w-7xl border-t border-line pt-14">
           <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
             <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
               Read an excerpt.
             </h2>
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-dim">
-              An excerpt from the book
-            </span>
           </div>
 
           <div className="leaf max-w-prose rounded-sm bg-[#EDE6D6] text-[#1A1712]">

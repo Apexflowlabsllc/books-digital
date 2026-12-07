@@ -12,20 +12,14 @@ import './christmas.css';
 const geist = Geist({
   subsets: ['latin'],
   variable: '--font-sans',
-  display: 'swap',
+  display: 'optional',
   preload: false,
 });
 
-/*
- * Only the optical-size axis. Every variable axis ships inside the woff2
- * whether it is used or not, and dropping SOFT cut this file materially.
- * `swap` is kept: switching to `optional` was measured and changed LCP by
- * nothing, so there is no reason to risk the fallback face showing.
- */
 const fraunces = Fraunces({
   subsets: ['latin'],
   variable: '--font-display',
-  display: 'swap',
+  display: 'optional',
   axes: ['opsz'],
   preload: true,
 });

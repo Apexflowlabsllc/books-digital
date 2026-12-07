@@ -20,10 +20,8 @@ const SUGGESTED = [
 ];
 
 const VOICE_FALLBACK = [
-  "Backend concierge isn't wired yet — Brian is shipping it. In the meantime:",
-  '· If you run anything with payroll: start at /series/the-discipline-blueprint.',
-  '· If you want the cheapest entry: /free-chapter/the-discipline-blueprint sends you chapter one.',
-  "· If you're a former Spiker customer: /brian-spiker-real-world-proof.",
+  'The Books Concierge is temporarily unavailable.',
+  'Browse the reading order at /series/discipline-blueprint or read the excerpt at /#read-sample.',
 ].join('\n');
 
 export function BooksConcierge() {

@@ -7,7 +7,7 @@ import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
 export const metadata = buildMetadata({
   title: 'Contact — Apex Flow Publishing House',
   description:
-    'Reach Brian. Press, speaking, bulk orders, interview requests. Real inbox, real reply within 7 days.',
+    'Contact Apex Flow Publishing House about press, speaking, bulk orders, the Founder Edition or order support.',
   path: '/contact',
 });
 
@@ -22,14 +22,8 @@ export default async function ContactPage() {
 
       <Hero
         eyebrow="Contact"
-        title={
-          <>
-            Real inbox.
-            <br />
-            <span className="metallic-text">Real reply within 7 days.</span>
-          </>
-        }
-        body="Press, speaking, bulk orders, interview requests, partnership inbounds. Choose the right inbox below — picking the wrong one just slows the reply."
+        title="Contact Apex Flow Publishing House"
+        body="Find the right address for interviews, bulk orders, Founder Edition applications and order support."
       />
 
       <section className="container-x py-16">
@@ -37,22 +31,22 @@ export default async function ContactPage() {
           <Card
             label="Press + interviews"
             email="press@apexflowlabs.com"
-            body="Podcasts, magazines, podcasts-of-podcasts. Brian replies personally — usually within 72 hours. Please include the angle and the audience size."
+            body="For press, podcast and speaking inquiries, include your topic, audience and deadline."
           />
           <Card
             label="Bulk orders / corporate gifts"
             email="orders@apexflowlabs.com"
-            body="50+ copies. Custom hardcover wraps via Printful. Tell us the quantity, the deadline, and the shipping country."
+            body="Include the titles, quantity, deadline and shipping country."
           />
           <Card
             label="Founder Edition follow-ups"
             email="founder@apexflowlabs.com"
-            body="Already applied at /founder-edition and need to amend or follow up? This inbox routes straight to Brian."
+            body="Use this address to update or follow up on a Founder Edition application."
           />
           <Card
             label="Support / fulfillment"
             email="support@apexflowlabs.com"
-            body="Missing audiobook download, broken Pass access, refund? Backend support team — usually replies within 24 hours."
+            body="For downloads, access or refund questions, include the email address used to order."
           />
         </div>
       </section>
@@ -66,7 +60,7 @@ function Card({ label, email, body }: { label: string; email: string; body: stri
       <p className="eyebrow mb-2">{label}</p>
       <a
         href={`mailto:${email}`}
-        className="font-display text-2xl text-ink underline decoration-line underline-offset-4 hover:text-accent"
+        className="font-display text-2xl text-ink underline decoration-line underline-offset-4 [overflow-wrap:anywhere] hover:text-accent"
       >
         {email}
       </a>

@@ -21,6 +21,9 @@ export default function PulsePage() {
       <header className="container-x py-8">
         <h1 className="font-display text-4xl text-ink">Apex Flow Pulse</h1>
         <p className="mt-2 text-ink-dim">Publishing activity and search visibility for Apex Flow Publishing House.</p>
+        <a href="https://www.apexflowlabs.com/pulse/apex-flow-publishing/live" className="mt-2 inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+          Open the publishing console
+        </a>
       </header>
       <section style={{ width: "100%", background: "#04070C" }}>
         <div data-apex-pulse-showcase="apex-flow-publishing" data-mode="page" />

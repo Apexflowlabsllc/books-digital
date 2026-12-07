@@ -5,7 +5,7 @@ import type { CSSProperties, KeyboardEvent, MouseEvent } from 'react';
 import type { SeriesSummary } from '@/lib/types';
 import { coverImageProps } from '@/lib/coverImage';
 
-type Shelf = Pick<SeriesSummary, 'slug' | 'name' | 'color_hex' | 'short_desc' | 'books_available'> & {
+type Shelf = Pick<SeriesSummary, 'slug' | 'name' | 'color_hex' | 'short_desc'> & {
   planned: number | null;
   books: { slug: string; title: string; cover: string }[];
 };

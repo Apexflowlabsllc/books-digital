@@ -1,5 +1,6 @@
 import type { BookDetail } from './types';
 import appleBooks from './apple-books-us.json';
+import verifiedAudiobooks from './verified-audiobooks.json';
 import { env } from './env';
 
 const formats = [
@@ -19,9 +20,11 @@ type Retailer = {
 };
 
 const apple: Readonly<Record<string, { url: string; price: number }>> = appleBooks;
+const verifiedAudioIds = new Set(verifiedAudiobooks);
 
 function hasOwnAudio(book: BookDetail): boolean {
   if (!book.book_id || !book.audiobook?.full_url || !book.is_authentic) return false;
+  if (!verifiedAudioIds.has(book.book_id)) return false;
   const expected = new URL(`/api/v1/books/audio/${book.book_id}/audiobook.mp3`, env.backendUrl);
   return book.audiobook.full_url === expected.href;
 }

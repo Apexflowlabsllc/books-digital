@@ -1,4 +1,11 @@
 import { notFound } from 'next/navigation';
+import stores from '@/lib/store-links.json';
+import listings from '@/lib/seo-listings.json';
+import { LANE_PAGES } from '@/lib/lanes';
+import { termSlug } from '@/lib/encyclopedia';
+type Listing = { metaTitle: string; own: string; keywords: string[]; faq: { q: string; a: string }[] };
+const listingFor = (id: string) => (listings as Record<string, Listing>)[id];
+import { PrintBuy } from '@/components/library/PrintBuy';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { BookGrid, Jacket } from '@/components/library/LibraryCards';
@@ -25,7 +32,7 @@ export async function generateMetadata({ params }: Props) {
   if (!book) return buildMetadata({ title: 'Book', path: '/books/' + slug });
   const lead = book.description.split('\n\n')[0];
   return buildMetadata({
-    title: book.title + ' | ' + shelves[book.shelf].name,
+    title: (listingFor(book.id)?.metaTitle || book.title + ' | ' + shelves[book.shelf].name).replace(/ \| Brian Spiker$/, ''),
     description: lead.length > 200 ? lead.slice(0, 197) + '…' : lead,
     path: '/books/' + slug,
     image: { url: new URL(jacket(book, 800), env.siteUrl).href, width: 800, height: 1280 },
@@ -61,12 +68,19 @@ export default async function DetailPage({ params }: Props) {
   const editionData = editionBook(book);
   const editions = bookEditions(editionData);
   const offer = retailOffer(book);
+  const amazonUrl = (stores.amazon as Record<string, string>)[book.slug];
+  const printLinks = ((stores.print as Record<string, { name: string; url: string }[]>)[book.id]) ?? [];
   const [lead, ...paragraphs] = book.description.split(/\n\n+/);
   const answers = [
     { q: 'What is ' + book.title + ' about?', a: lead },
     { q: 'Who wrote ' + book.title + '?', a: 'Brian Spiker wrote ' + book.title + '. Apex Flow Publishing House is the publisher.' },
     { q: 'Where does ' + book.title + ' fit in the series?', a: 'It is book ' + book.number + ' of ' + siblings.length + ' in the ' + shelf.name + ' series.' },
   ];
+  const listing = listingFor(book.id);
+  for (const f of listing?.faq ?? []) if (!answers.some((x) => x.q === f.q)) answers.push(f);
+  const helpLinks = (listing?.keywords ?? []).map((k) => LANE_PAGES.find((p) => p.slug === termSlug(k))).filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const ownHelp = LANE_PAGES.find((p) => p.slug === termSlug(listing?.own ?? ''));
+  if (ownHelp && !helpLinks.includes(ownHelp)) helpLinks.unshift(ownHelp);
 
   return (
     <LibraryShell>
@@ -83,17 +97,26 @@ export default async function DetailPage({ params }: Props) {
             {book.subtitle && <p className="af-subtitle">{book.subtitle}</p>}
             <p className="af-byline">By <a href="/about-brian">Brian Spiker</a></p>
             <p className="af-detail-lead">{lead}</p>
-            {offer?.price != null ? (
-              <div className="af-buy">
-                <p><strong>{usd.format(offer.price)}</strong> <span>U.S. ebook</span></p>
-                <a className="af-primary" href={offer.url} data-track="apple_books_buy">Buy on Apple Books <ArrowUpRight size={21} aria-hidden="true" /></a>
+            <div className="af-buy af-stores">
+              <p className="af-stores-label">Ebook</p>
+              <div className="af-stores-row">
+                {offer?.url && <a className="af-primary" href={offer.url} data-track="apple_books_buy">Apple Books{offer.price != null ? ' · ' + usd.format(offer.price) : ''} <ArrowUpRight size={18} aria-hidden="true" /></a>}
+                {(stores.books[book.id as keyof typeof stores.books] ?? []).map((r) => (
+                  <a key={r.url} className="af-store" href={r.url} data-track={r.name.toLowerCase() + '_buy'}>{r.name} <ArrowUpRight size={16} aria-hidden="true" /></a>
+                ))}
+                {amazonUrl && <a className="af-store" href={amazonUrl} data-track="amazon_buy">Amazon <ArrowUpRight size={16} aria-hidden="true" /></a>}
               </div>
-            ) : (
-              <div className="af-buy">
-                <p>Retail availability for this title has yet to be verified.</p>
-                <a className="af-primary" href={'/series/' + shelf.slug}>Browse the {shelf.name} series <ArrowRight size={20} aria-hidden="true" /></a>
+              <p className="af-stores-label">Paperback &amp; hardcover · printed and shipped to your door</p>
+              <div className="af-stores-row">
+                <PrintBuy bookId={book.id} backend={env.backendUrl} prices={((stores.printPrices as unknown as Record<string, [number, number]>)[book.id] ?? [20.09, 34.99])} />
+                {printLinks.map((r) => <a key={r.url} className="af-store" href={r.url}>{r.name} <ArrowUpRight size={16} aria-hidden="true" /></a>)}
               </div>
-            )}
+              <p className="af-stores-label">Whole series</p>
+              <div className="af-stores-row">
+                <a className="af-store is-hot" href={stores.seriesGumroad[shelf.slug as keyof typeof stores.seriesGumroad]}>All {siblings.length} {shelf.name} books on Gumroad <ArrowUpRight size={16} aria-hidden="true" /></a>
+                <a className="af-store" href="/christmas">Bundles &amp; sale</a>
+              </div>
+            </div>
           </div>
           <div className="af-detail-art" style={{ '--shelf-color': shelf.accent } as React.CSSProperties}>
             <Jacket book={book} sizes="(max-width: 600px) 64vw, (max-width: 900px) 32vw, 330px" priority />
@@ -102,11 +125,19 @@ export default async function DetailPage({ params }: Props) {
         <div className="af-detail-body">
           <section aria-labelledby="inside-book">
             <h2 id="inside-book">About this book</h2>
-            {paragraphs.map((paragraph, index) => (
-              <p key={index} className="af-paragraph">{paragraph}</p>
-            ))}
+            {paragraphs.map((paragraph, index) => {
+              const lines = paragraph.split(/\n/).map((l) => l.trim()).filter(Boolean);
+              const items = lines.filter((l) => /^[-•]\s*/.test(l));
+              if (items.length >= 2) {
+                const head = lines.filter((l) => !/^[-•]\s*/.test(l));
+                return <div key={index}>{head.map((h, i) => <p key={i} className="af-paragraph">{h}</p>)}<ul className="af-paragraph">{items.map((l, i) => <li key={i}>{l.replace(/^[-•]\s*/, '')}</li>)}</ul></div>;
+              }
+              return <p key={index} className="af-paragraph">{lines.join(' ')}</p>;
+            })}
             <h2>Common questions</h2>
             <dl className="af-faq">{answers.map(({ q, a }) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+            {helpLinks.length > 0 && <><h2>Built for people searching</h2><ul className="enc-rel">{helpLinks.slice(0, 8).map((p) => <li key={p.slug}><a href={'/help/' + p.slug}>{p.query}</a></li>)}</ul></>}
+            <p className="af-paragraph">Like every Brian Spiker book, this is a 90-day course: one honest read, then one small action a day from Day 1 to Day 90. <a href="/how-it-works">How the system works</a>.</p>
           </section>
           <aside aria-labelledby="book-editions" className="af-editions">
             <h2 id="book-editions">Editions</h2>

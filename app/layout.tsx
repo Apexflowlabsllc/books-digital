@@ -2,12 +2,16 @@ import type { Metadata, Viewport } from 'next';
 import { env } from '@/lib/env';
 import { Suspense } from 'react';
 import { ReferralCapture } from '@/components/ReferralCapture';
+import { PainBanner } from '@/components/library/PainBanner';
+import { BookMagic } from '@/components/library/BookMagic';
 
 import './globals.css';
 import './christmas.css';
 import './library.css';
+import './legacy.css';
 
 export const metadata: Metadata = {
+  facebook: { appId: '1014923684650270' },
   metadataBase: new URL(env.siteUrl),
   title: { default: 'Apex Flow Publishing House', template: '%s | Apex Flow Publishing House' },
   description: 'An independent self-help library by Brian Spiker. Explore 636 titles across 12 series.',
@@ -25,6 +29,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <body suppressHydrationWarning>
+        <BookMagic />
+        <PainBanner />
         {children}
         <Suspense fallback={null}><ReferralCapture /></Suspense>
         <script src="/embed/apex-events.js" async fetchPriority="low" />

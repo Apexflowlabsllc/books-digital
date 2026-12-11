@@ -1,0 +1,300 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
+
+export type FilmBook = { id: string; slug: string; title: string };
+export type FilmShelf = { name: string; slug: string; accent: string; first: string; books: FilmBook[] };
+
+const PER = 53, ATLAS = 159, RINGS = 12, R = 11, GAP = 2.75;
+const TEAL = new THREE.Color('#5ca19e'), GLOW = new THREE.Color('#3fe0d0');
+const ease = (t: number) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const span = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
+
+// Scroll timeline: 0-.08 opening, .08-.2 storm, .2-.9 the tower (12 chapters), .9-1 finale
+const OPEN = .08, STORM = .2, TOWER = .76;
+const C = new THREE.Vector3(0, 44, 0);
+
+function coverMesh(texture: THREE.Texture, count: number) {
+  const geo = new THREE.PlaneGeometry(1, 1.6);
+  const rects = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) {
+    const x = (i % 16) * 92 + 2, y = Math.floor(i / 16) * 144 + 2;
+    rects.set([(x + .65) / 1472, 1 - (y + 140 - .65) / 1440, 86.7 / 1472, 138.7 / 1440], i * 4);
+  }
+  geo.setAttribute('atlasRect', new THREE.InstancedBufferAttribute(rects, 4));
+  const mat = new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide, fog: true });
+  mat.onBeforeCompile = (s) => {
+    s.vertexShader = 'attribute vec4 atlasRect;\n' + s.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n vMapUv = vMapUv * atlasRect.zw + atlasRect.xy;');
+  };
+  mat.customProgramCacheKey = () => 'film-atlas';
+  const mesh = new THREE.InstancedMesh(geo, mat, count);
+  mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  mesh.frustumCulled = false;
+  return mesh;
+}
+
+function glowSprite() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d')!; const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.25, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+
+export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: number }) {
+  const host = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [ok, setOk] = useState(true);
+  const [open, setOpen] = useState<number | null>(null);
+  const openRef = useRef(setOpen); openRef.current = setOpen;
+
+  useEffect(() => {
+    const el = host.current, canvas = canvasRef.current;
+    if (!el || !canvas) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setOk(false); return; }
+    let renderer: THREE.WebGLRenderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+    catch { setOk(false); return; }
+    const phone = innerWidth < 760;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.5 : 1.75));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#020b0a');
+    scene.fog = new THREE.FogExp2('#03110f', .045);
+    const cam = new THREE.PerspectiveCamera(phone ? 72 : 55, 1, .1, 200);
+
+    const loader = new THREE.TextureLoader();
+    const tex = (p: string) => { const t = loader.load(p); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+    const batches = Array.from({ length: Math.ceil(total / ATLAS) }, (_, b) => coverMesh(tex('/wall/jackets-' + b + '.webp'), Math.min(ATLAS, total - b * ATLAS)));
+    batches.forEach((m) => scene.add(m));
+
+    // Hero book: the first cover, large, with a page block and teal rim light
+    const heroGroup = new THREE.Group();
+    const hero = new THREE.Mesh(new THREE.PlaneGeometry(3, 4.8), new THREE.MeshBasicMaterial({ map: tex('/jackets/' + shelves[0].first + '-800.webp'), fog: false }));
+    hero.position.z = .18;
+    const block = new THREE.Mesh(new THREE.BoxGeometry(3, 4.8, .34), new THREE.MeshBasicMaterial({ color: '#d9d2bd', fog: false }));
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowSprite(), color: GLOW, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: .9 }));
+    halo.scale.set(14, 14, 1); halo.position.z = -1;
+    heroGroup.add(halo, block, hero);
+    scene.add(heroGroup);
+
+    // Each cover: tower slot (ring s, index k) and a storm slot
+    const N = total, slot: THREE.Vector3[] = [], storm: THREE.Vector3[] = [], spin: number[] = [];
+    for (let g = 0; g < N; g++) {
+      const s = Math.floor(g / PER), k = g % PER, a = (k / PER) * Math.PI * 2 + s * .37;
+      slot.push(new THREE.Vector3(Math.cos(a) * R, s * GAP + Math.sin(k * 1.7) * .35, Math.sin(a) * R));
+      const sa = Math.random() * Math.PI * 2, sr = 4 + Math.random() * 22;
+      storm.push(new THREE.Vector3(Math.cos(sa) * sr, (Math.random() - .3) * 30, Math.sin(sa) * sr - 6));
+      spin.push(Math.random() * 6 - 3);
+    }
+
+    // Ring lights + floor glow per series
+    const glowTex = glowSprite();
+    const ringGlow = shelves.map((sh, s) => {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: new THREE.Color(sh.accent).lerp(TEAL, .55), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+      sp.scale.set(30, 9, 1); sp.position.set(0, s * GAP, 0); scene.add(sp); return sp;
+    });
+
+    // The constellation: 12 real 3D books, one per series, orbiting. Touch one to open its series.
+    const pageMat = new THREE.MeshBasicMaterial({ color: '#e9e3d0' });
+    const darkMat = new THREE.MeshBasicMaterial({ color: '#06201d' });
+    const stars = shelves.map((sh) => {
+      const g = new THREE.Group();
+      const w = 1.7, h = 2.72, d = .32;
+      const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [pageMat, darkMat, pageMat, pageMat, darkMat, darkMat]);
+      const front = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex('/jackets/' + sh.first + '-480.webp') }));
+      front.position.z = d / 2 + .002;
+      const aura = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowSprite(), color: new THREE.Color(sh.accent).lerp(GLOW, .6), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+      aura.scale.set(6, 7, 1); aura.position.z = -.4;
+      g.add(aura, body, front); g.userData.aura = aura; g.scale.setScalar(.0001);
+      scene.add(g); return g;
+    });
+    const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(9, 9);
+    let hover = -1, pick = -1, pickT = 0;
+    const hitOf = (x: number, y: number) => {
+      mouse.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(mouse, cam);
+      const hits = ray.intersectObjects(stars, true); if (!hits.length) return -1;
+      let o: THREE.Object3D | null = hits[0].object; while (o && !stars.includes(o as THREE.Group)) o = o.parent; return o ? stars.indexOf(o as THREE.Group) : -1;
+    };
+    const onMove = (e: PointerEvent) => { hover = finNow > .7 ? hitOf(e.clientX, e.clientY) : -1; canvas.style.cursor = hover >= 0 ? 'pointer' : ''; };
+    const onDown = (e: PointerEvent) => { if (finNow < .7) return; const i = hitOf(e.clientX, e.clientY); if (i >= 0) { pick = i; pickT = performance.now(); setTimeout(() => openRef.current(i), 650); } };
+    let finNow = 0;
+    canvas.addEventListener('pointermove', onMove); canvas.addEventListener('pointerdown', onDown);
+
+    // Teal light shelves: a glowing ring under every series
+    const shelfMat = new THREE.MeshBasicMaterial({ color: GLOW, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+    const shelfLines = shelves.map((_, s) => { const t = new THREE.Mesh(new THREE.TorusGeometry(R - .15, .035, 6, 160), shelfMat.clone()); t.rotation.x = Math.PI / 2; t.position.y = s * GAP - 1.18; scene.add(t); return t; });
+
+    // Light dust: thousands of teal embers rising through the tower
+    const P = phone ? 1800 : 4500, pos = new Float32Array(P * 3), seed = new Float32Array(P);
+    for (let i = 0; i < P; i++) { const a = Math.random() * 6.283, r = Math.random() * 16; pos.set([Math.cos(a) * r, Math.random() * 40 - 6, Math.sin(a) * r], i * 3); seed[i] = Math.random(); }
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    dustGeo.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
+    const dustMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uColor: { value: GLOW.clone() }, uScale: { value: renderer.getPixelRatio() } },
+      vertexShader: `attribute float seed; uniform float uTime; uniform float uScale; varying float vA;
+        void main(){ vec3 p=position; p.y=mod(p.y+uTime*(.4+seed*.9)+6.,40.)-6.; p.x+=sin(uTime*.6+seed*40.)*.5; p.z+=cos(uTime*.5+seed*30.)*.5;
+        vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv; gl_PointSize=(14.*seed+4.)*uScale/-mv.z; vA=.35+.65*seed; }`,
+      fragmentShader: `uniform vec3 uColor; varying float vA; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor=vec4(uColor, (1.-d*2.)*vA); }`,
+    });
+    scene.add(new THREE.Points(dustGeo, dustMat));
+
+    const m = new THREE.Object3D(), tmp = new THREE.Vector3(), look = new THREE.Vector3();
+    let progress = 0, smooth = 0, raf = 0, visible = true, t0 = performance.now();
+    const chapters = el.querySelectorAll<HTMLElement>('[data-ch]');
+    const opener = el.querySelector<HTMLElement>('[data-open]'), finale = el.querySelector<HTMLElement>('[data-final]'), bar = el.querySelector<HTMLElement>('[data-bar]');
+
+    const resize = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    const onScroll = () => { const r = el.getBoundingClientRect(); progress = clamp(-r.top / (r.height - innerHeight)); };
+    resize(); onScroll();
+    addEventListener('resize', resize); addEventListener('scroll', onScroll, { passive: true });
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '200px' }); io.observe(el);
+
+    const frame = () => {
+      raf = requestAnimationFrame(frame);
+      if (!visible) return;
+      const time = (performance.now() - t0) / 1000;
+      smooth += (progress - smooth) * .075;
+      const p = smooth;
+      const intro = ease(clamp(time / 2.4));
+      const burst = ease(span(p, OPEN, STORM)), tower = ease(span(p, STORM * .85, STORM + .08));
+      const tp = span(p, STORM, TOWER), fin = ease(span(p, TOWER, 1));
+      const raw = tp * (RINGS - 1), ci = Math.floor(raw), cf = raw - ci;
+      const chapter = Math.min(RINGS - 1, ci + ease(clamp((cf - .35) / .65)));
+
+      // Hero book: floats in, then tears into the storm
+      heroGroup.position.set((phone ? 0 : 2.4) * (1 - burst), (phone ? 1.3 : -.1) + Math.sin(time * 1.1) * .12, 0);
+      heroGroup.rotation.set(Math.sin(time * .7) * .06, -.35 + intro * .35 + Math.sin(time * .5) * .08 + burst * 2.4, 0);
+      heroGroup.scale.setScalar((.6 + intro * .4) * (1 - burst));
+      heroGroup.visible = burst < .99;
+
+      // Covers: hidden in the hero -> storm -> tower; tower opens up at the finale
+      for (let g = 0; g < N; g++) {
+        const d = clamp(burst * 1.6 - (g / N) * .6);
+        tmp.set(0, 0, 0).lerp(storm[g], ease(d)).lerp(slot[g], tower);
+        m.position.copy(tmp);
+        if (tower > .01) { look.set(0, tmp.y, 0); m.lookAt(look); }
+        m.rotation.z += (1 - tower) * spin[g] * (1 - d * .3) + (1 - tower) * time * .2 * spin[g];
+        m.scale.setScalar(((.05 + d * .95) * (burst > 0 ? 1 : 0) + .0001) * (1 + tower * .32));
+        m.updateMatrix();
+        batches[Math.floor(g / ATLAS)].setMatrixAt(g % ATLAS, m.matrix);
+      }
+      batches.forEach((b) => (b.instanceMatrix.needsUpdate = true));
+
+      // Camera: front of the book -> rises into the storm -> rides the tower ring by ring -> pulls out
+      const camY = chapter * GAP, orbit = tp * Math.PI * 7.2 + time * .02;
+      const towerCam = new THREE.Vector3(Math.cos(orbit) * 3.2, camY + .6, Math.sin(orbit) * 3.2);
+      const startCam = new THREE.Vector3(0, .2, (phone ? 13 : 11) - intro * 1.6);
+      const stormCam = new THREE.Vector3(Math.sin(burst * 2) * 6, burst * 3, 12 - burst * 4);
+      cam.position.copy(startCam).lerp(stormCam, burst).lerp(towerCam, tower);
+      const finalCam = new THREE.Vector3(0, C.y + .4, phone ? 15 : 12.5);
+      cam.position.lerp(finalCam, fin);
+      const lookTower = new THREE.Vector3(Math.cos(orbit + .9) * R, camY + .2, Math.sin(orbit + .9) * R);
+      look.set(0, 0, 0).lerp(lookTower, tower).lerp(C, fin);
+      cam.lookAt(look);
+      (scene.fog as THREE.FogExp2).density = .045 - tower * .02 - fin * .02;
+
+      // Constellation: books rise out of the tower and orbit; hover lifts, touch pulls one forward
+      finNow = fin;
+      const sinceP = pick >= 0 ? clamp((performance.now() - pickT) / 700) : 0;
+      stars.forEach((g, i) => {
+        const a = (i / stars.length) * Math.PI * 2 + time * .12;
+        const rx = phone ? 3.6 : 6.4, rz = phone ? 3 : 3.8;
+        const arrive = ease(clamp(fin * 1.4 - (i / stars.length) * .4));
+        const target = new THREE.Vector3(C.x + Math.cos(a) * rx, C.y + Math.sin(a * 2 + i) * .5 + (phone ? Math.sin(a) * 1.6 : 0), C.z + Math.sin(a) * rz);
+        g.position.copy(slot[i * PER]).lerp(target, arrive);
+        const hv = i === hover ? 1 : 0, pk = i === pick ? ease(sinceP) : 0;
+        if (pk > 0) g.position.lerp(new THREE.Vector3(0, C.y + .3, cam.position.z - 3.2), pk);
+        g.lookAt(cam.position); g.rotateY(Math.sin(time * .8 + i) * .35 * (1 - hv) * (1 - pk)); g.rotateZ(Math.sin(time * .6 + i * 2) * .08 * (1 - pk));
+        const sc = arrive * (1 + hv * .18 + Math.max(0, Math.sin(a)) * .12);
+        g.scale.setScalar(Math.max(.0001, sc));
+        (g.userData.aura as THREE.Sprite).material.opacity = arrive * (.25 + hv * .6 + pk * .5);
+      });
+      if (pick >= 0 && fin < .7) pick = -1;
+
+      ringGlow.forEach((sp, s) => { const near = Math.max(0, 1 - Math.abs(chapter - s) * .8); (sp.material as THREE.SpriteMaterial).opacity = tower * (.12 + near * .5) + fin * .3; });
+      dustMat.uniforms.uTime.value = time;
+      shelfLines.forEach((t, s) => { const near = Math.max(0, 1 - Math.abs(chapter - s) * .6); (t.material as THREE.MeshBasicMaterial).opacity = tower * (.25 + near * .75); });
+
+      // HTML layers
+      if (opener) { opener.style.opacity = String(intro * (1 - span(p, .02, OPEN))); opener.style.transform = `translateY(${-span(p, 0, OPEN) * 60}px)`; }
+      chapters.forEach((c, s) => { const a = tower * Math.max(0, 1 - Math.abs(chapter - s) * 2.2) * (1 - fin); c.style.opacity = String(a); c.style.transform = `translateY(${(chapter - s) * -40}px)`; c.style.pointerEvents = a > .5 ? 'auto' : 'none'; });
+      if (finale) { finale.style.opacity = String(fin); finale.style.pointerEvents = fin > .6 ? 'auto' : 'none'; }
+      if (bar) bar.style.transform = `scaleX(${p})`;
+      renderer.render(scene, cam);
+    };
+    frame();
+    return () => { canvas.removeEventListener('pointermove', onMove); canvas.removeEventListener('pointerdown', onDown); cancelAnimationFrame(raf); io.disconnect(); removeEventListener('resize', resize); removeEventListener('scroll', onScroll); renderer.dispose(); };
+  }, [shelves, total]);
+
+  useEffect(() => {
+    if (open === null) return;
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(null); };
+    addEventListener('keydown', k); document.body.style.overflow = 'hidden';
+    (document.querySelector('.film-panel-close') as HTMLElement | null)?.focus();
+    return () => { removeEventListener('keydown', k); document.body.style.overflow = ''; };
+  }, [open]);
+
+  if (!ok) return (
+    <section className="film-static">
+      <p className="film-kicker">The Brian Spiker Library</p>
+      <h1>{total} books. One life to build.</h1>
+      <a className="film-cta" href="#series-shelves">Browse the shelves</a>
+    </section>
+  );
+
+  return (
+    <section ref={host} className="film" aria-label="The Brian Spiker Library">
+      <div className="film-pin">
+        <canvas ref={canvasRef} className="film-canvas" aria-hidden="true" />
+        <div className="film-vignette" aria-hidden="true" />
+        <div className="film-open" data-open>
+          <p className="film-kicker">Apex Flow Publishing House presents</p>
+          <h1>{total} books.<br /><em>One life to build.</em></h1>
+          <p className="film-lead">Twelve series by Brian Spiker. Scroll to enter the library.</p>
+          <span className="film-scroll" aria-hidden="true" />
+        </div>
+        {shelves.map((s, i) => (
+          <div key={s.slug} className="film-ch" data-ch={i}>
+            <span className="film-num">{String(i + 1).padStart(2, '0')} / 12</span>
+            <h2>{s.name}</h2>
+            <p>53 books</p>
+            <a href={'#' + s.slug}>Open the {s.name} shelf</a>
+          </div>
+        ))}
+        <div className="film-final" data-final>
+          <p className="film-kicker">The twelve series</p>
+          <h2>Touch a book.<br /><em>Open a series.</em></h2>
+          <div className="film-final-links">
+            <a className="film-cta" href="#series-shelves">Browse all {total} books</a>
+            <a className="film-ghost" href={'/books/' + 'the-discipline-blueprint'}>Start with Book 1</a>
+          </div>
+        </div>
+        <nav className="film-final-list" aria-label="Open a series">
+          {shelves.map((s, i) => <button key={s.slug} type="button" onClick={() => setOpen(i)}>{s.name}</button>)}
+        </nav>
+        <div className="film-bar" aria-hidden="true"><i data-bar /></div>
+        {open !== null && (
+          <div className="film-panel" role="dialog" aria-modal="true" aria-label={shelves[open].name + ' series'} style={{ ['--accent' as string]: shelves[open].accent }}>
+            <div className="film-panel-head">
+              <div><span className="film-num">{String(open + 1).padStart(2, '0')} / 12</span><h2>{shelves[open].name}</h2><p>{shelves[open].books.length} books</p></div>
+              <button type="button" className="film-panel-close" onClick={() => setOpen(null)} aria-label="Close">Close</button>
+            </div>
+            <ul className="film-panel-grid">
+              {shelves[open].books.map((b, k) => (
+                <li key={b.id} style={{ animationDelay: Math.min(k * 18, 700) + 'ms' }}>
+                  <a href={'/books/' + b.slug}><img src={'/jackets/' + b.id + '-240.webp'} alt="" width={240} height={384} loading="lazy" /><span>{b.title}</span></a>
+                </li>
+              ))}
+            </ul>
+            <a className="film-cta" href={'/series/' + shelves[open].slug}>See the {shelves[open].name} series</a>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

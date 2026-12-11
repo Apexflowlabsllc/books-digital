@@ -1,3 +1,4 @@
+import { MORE_ENTRIES } from './encyclopedia-more';
 /**
  * The Apex Flow Self-Help Encyclopedia.
  *
@@ -36,7 +37,11 @@ export type EncyclopediaEntry = {
    *  mined directly from real chapter text carry one, so this never becomes
    *  a template filled in for its own sake. */
   hook?: string;
+  /** Series (0-11) whose 90-day protocol works on this. */
+  shelf?: number;
 };
+
+export const termSlug = (t: string) => t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export const ENCYCLOPEDIA: EncyclopediaEntry[] = [
   {
@@ -2721,6 +2726,7 @@ export const ENCYCLOPEDIA: EncyclopediaEntry[] = [
     ],
     hook: 'You never opened the hatch. Knowing it was unlocked was enough to soften your grip the whole way.',
   },
+  ...MORE_ENTRIES,
 ];
 
 /** Derived, never hardcoded — a literal count goes stale on the first edit. */

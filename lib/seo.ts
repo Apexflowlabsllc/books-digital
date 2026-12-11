@@ -94,9 +94,14 @@ const APEX_ORG = {
   founder: BRIAN_PERSON,
   parentOrganization: {
     '@type': 'Organization',
+    '@id': 'https://www.apexflowlabs.com/#organization',
     name: 'Apex Flow Labs',
     url: APEX_LABS_URL,
   },
+  sameAs: [
+    'https://www.youtube.com/@ApexFlowPublishingHouse',
+    'https://www.facebook.com/1204899492712789',
+  ],
 };
 
 // LocalBusiness schema for Spiker — services list is the canonical authorized

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03.1",
+  "version": "2026-12-08.1",
   "parent": {
     "name": "Apex Flow Labs",
     "url": "https://www.apexflowlabs.com",
@@ -246,6 +246,21 @@
               "url": "https://www.pinterest.com/health0545/"
             }
           ]
+        },
+        {
+          "id": "nutrition",
+          "name": "Apex Flow Nutrition",
+          "url": "https://nutrition.apexflowlabs.com"
+        },
+        {
+          "id": "cards",
+          "name": "Apex Flow Cards",
+          "url": "https://cards.apexflowlabs.com"
+        },
+        {
+          "id": "autopilot",
+          "name": "Apex Flow Store Autopilot",
+          "url": "https://autopilot.apexflowlabs.com"
         },
         {
           "id": "pets",

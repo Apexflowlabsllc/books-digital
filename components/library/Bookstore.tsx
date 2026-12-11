@@ -87,11 +87,7 @@ export function Bookstore() {
         </ul>
       </nav>
 
-      <LampShelves shelves={shelves.map((shelf, index) => ({ name: shelf.name, slug: shelf.slug, label: subjects[index].label, books: booksByShelf[index].map((b) => {
-        const [lead, rest = ''] = b.description.split('\n\nInside this book:');
-        return { id: b.id, slug: b.slug, title: b.title, subtitle: b.subtitle.replace(/\uFFFD/g, '\u2019'), number: b.number, blurb: lead.trim(),
-          inside: rest.split('\n').filter((l) => l.startsWith('- ')).map((l) => l.slice(2)).slice(0, 5) };
-      }) }))} />
+      <LampShelves shelves={shelves.map((shelf, index) => ({ name: shelf.name, slug: shelf.slug, label: subjects[index].label, books: booksByShelf[index].map((b) => ({ id: b.id, slug: b.slug, title: b.title, number: b.number })) }))} />
     </div>
   );
 }

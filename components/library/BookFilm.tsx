@@ -40,7 +40,18 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
   const openRef = useRef(setOpen); openRef.current = setOpen;
   const n = shelves.length;
 
+  const [go, setGo] = useState(false);
   useEffect(() => {
+    // Start the 3D scene after the page has painted and the browser is idle, so text shows instantly
+    let done = false; const start = () => { if (!done) { done = true; setGo(true); } };
+    const ric = (window as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    const t = setTimeout(() => (ric ? ric(start, { timeout: 2500 }) : start()), 1200);
+    ['pointerdown', 'scroll', 'keydown'].forEach((ev) => addEventListener(ev, start, { once: true, passive: true }));
+    return () => { clearTimeout(t); ['pointerdown', 'scroll', 'keydown'].forEach((ev) => removeEventListener(ev, start)); };
+  }, []);
+
+  useEffect(() => {
+    if (!go) return;
     const el = host.current, canvas = canvasRef.current;
     if (!el || !canvas) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setOk(false); return; }
@@ -48,7 +59,7 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
     try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
     catch { setOk(false); return; }
     // Full device resolution: sharp on 4K and retina screens
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 760 ? 2 : 2.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
     const maxAniso = renderer.capabilities.getMaxAnisotropy();

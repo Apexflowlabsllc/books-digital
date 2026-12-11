@@ -17,7 +17,8 @@ export function BookMagic() {
 
   useEffect(() => {
     const idle = (window as { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
-    idle(() => { loadIndex().then(setIdx).catch(() => {}); });
+    const warm = () => { idle(() => { loadIndex().then(setIdx).catch(() => {}); }); };
+    addEventListener('pointerdown', warm, { once: true, passive: true });
 
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

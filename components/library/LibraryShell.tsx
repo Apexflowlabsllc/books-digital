@@ -62,7 +62,7 @@ export function LibraryFooter() {
             <div key={g.label}>
               <h2>{g.label}</h2>
               {g.sites.filter((x) => !x.url.includes('books.apexflowlabs.com')).map((x) => (
-                <a key={x.id} href={x.url} rel="noopener">{x.name}</a>
+                <a key={x.id} href={x.url} rel="nofollow noopener">{x.name}</a>
               ))}
             </div>
           ))}

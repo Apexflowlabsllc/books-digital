@@ -43,6 +43,16 @@
               "platform": "youtube",
               "label": "YouTube",
               "url": "https://www.youtube.com/@ApexFlowAI"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/1450832971449156"
+            },
+            {
+              "platform": "instagram",
+              "label": "Instagram",
+              "url": "https://www.instagram.com/apexflow.aivideo/"
             }
           ]
         },
@@ -55,6 +65,16 @@
               "platform": "youtube",
               "label": "YouTube",
               "url": "https://www.youtube.com/@APEXFLOW3D"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/1543912295461667"
+            },
+            {
+              "platform": "instagram",
+              "label": "Instagram",
+              "url": "https://www.instagram.com/apexflow3d/"
             }
           ]
         },
@@ -67,6 +87,16 @@
               "platform": "youtube",
               "label": "YouTube",
               "url": "https://www.youtube.com/@ApexFlowShield"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/1426516877217608"
+            },
+            {
+              "platform": "instagram",
+              "label": "Instagram",
+              "url": "https://www.instagram.com/apexflowshield/"
             }
           ]
         },
@@ -79,6 +109,16 @@
               "platform": "youtube",
               "label": "YouTube",
               "url": "https://www.youtube.com/@ApexFlowRAINBO"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/1485801514615347"
+            },
+            {
+              "platform": "instagram",
+              "label": "Instagram",
+              "url": "https://www.instagram.com/apexflowrainboai/"
             }
           ]
         },
@@ -115,6 +155,16 @@
               "platform": "youtube",
               "label": "YouTube",
               "url": "https://www.youtube.com/@ApexFlowWebScraper"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/1479346898593125"
+            },
+            {
+              "platform": "instagram",
+              "label": "Instagram",
+              "url": "https://www.instagram.com/apexflow.webscraper/"
             }
           ]
         }
@@ -132,6 +182,16 @@
               "platform": "youtube",
               "label": "YouTube",
               "url": "https://www.youtube.com/@ApexFlowDigitalOfficial"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/1143364688869069"
+            },
+            {
+              "platform": "instagram",
+              "label": "Instagram",
+              "url": "https://www.instagram.com/digitalapex2026/"
             }
           ]
         },
@@ -186,7 +246,29 @@
         {
           "id": "spiker",
           "name": "Spiker Carpet & Tile Care",
-          "url": "https://www.spikercarpetandtilecare.com"
+          "url": "https://www.spikercarpetandtilecare.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@spikercarpetandtilecare7655"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/224676901063846"
+            },
+            {
+              "platform": "instagram",
+              "label": "Instagram",
+              "url": "https://www.instagram.com/spikercarpetandtile.care/"
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok",
+              "url": "https://www.tiktok.com/@spikercarpetandtilecare"
+            }
+          ]
         }
       ]
     },
@@ -214,6 +296,11 @@
               "url": "https://www.instagram.com/apexflowbeauty/"
             },
             {
+              "platform": "tiktok",
+              "label": "TikTok",
+              "url": "https://www.tiktok.com/@apexflowbeauty"
+            },
+            {
               "platform": "pinterest",
               "label": "Pinterest",
               "url": "https://www.pinterest.com/beauty3725/"
@@ -239,6 +326,11 @@
               "platform": "instagram",
               "label": "Instagram",
               "url": "https://www.instagram.com/apexflowhealth/"
+            },
+            {
+              "platform": "tiktok",
+              "label": "TikTok",
+              "url": "https://www.tiktok.com/@apexflowhealth"
             },
             {
               "platform": "pinterest",
@@ -283,6 +375,11 @@
               "url": "https://www.instagram.com/apexflowpets/"
             },
             {
+              "platform": "tiktok",
+              "label": "TikTok",
+              "url": "https://www.tiktok.com/@apexflowpets"
+            },
+            {
               "platform": "pinterest",
               "label": "Pinterest",
               "url": "https://www.pinterest.com/pets0332/"
@@ -304,7 +401,14 @@
         {
           "id": "lukas-deans",
           "name": "Lukas Dean’s",
-          "url": "https://lukasdeans.com"
+          "url": "https://lukasdeans.com",
+          "social": [
+            {
+              "platform": "youtube",
+              "label": "YouTube",
+              "url": "https://www.youtube.com/@LukasDeans"
+            }
+          ]
         },
         {
           "id": "bug-out",
@@ -325,6 +429,16 @@
               "platform": "youtube",
               "label": "YouTube",
               "url": "https://www.youtube.com/@ApexFlowAudio"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/1444122455455205"
+            },
+            {
+              "platform": "instagram",
+              "label": "Instagram",
+              "url": "https://www.instagram.com/apexflowaudio/"
             }
           ]
         },
@@ -337,6 +451,11 @@
               "platform": "youtube",
               "label": "YouTube",
               "url": "https://www.youtube.com/@ApexFlowPublishingHouse"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/1204899492712789"
             }
           ]
         },
@@ -349,6 +468,11 @@
               "platform": "youtube",
               "label": "YouTube",
               "url": "https://www.youtube.com/@ApexFlowAcademy"
+            },
+            {
+              "platform": "facebook",
+              "label": "Facebook",
+              "url": "https://www.facebook.com/1266608189871717"
             }
           ]
         },

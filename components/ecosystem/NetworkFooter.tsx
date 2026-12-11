@@ -28,7 +28,7 @@ export default function NetworkFooter({ site }: { site: string }) {
                 {sites.map((entry) => (
                   <li key={entry.id}>
                     <a href={entry.url} aria-current={site === entry.id ? true : undefined}
-                      rel={entry.id === 'spiker' ? 'nofollow' : undefined}>{entry.name}</a>
+                      rel="nofollow">{entry.name}</a>
                     <Social links={socialOf(entry)} label={`${entry.name} on social media`} />
                   </li>
                 ))}

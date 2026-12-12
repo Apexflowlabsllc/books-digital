@@ -9,6 +9,7 @@ export default function QuestionsPage(){
   return <LibraryShell><article className="legacy-question">
     <h1>Reader questions</h1>
     <p>Start with what you’re going through.</p>
+    <p><a href="/faq">All the questions people ask, answered</a></p>
     <ul>{legacyQuestions.map(topic=><li key={topic.slug}><a href={'/questions/'+topic.slug}>{topic.question}</a></li>)}</ul>
   </article></LibraryShell>;
 }

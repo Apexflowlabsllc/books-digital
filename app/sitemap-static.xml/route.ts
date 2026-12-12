@@ -56,7 +56,7 @@ const BLOG_PATHS = BLOG_POSTS.map((p) => ({
 export function GET() {
   const siteUrl = env.siteUrl.replace(/\/$/, '');
 
-  const questionPaths = ["/questions", ...legacyQuestions.map(({ slug }) => "/questions/" + slug)].map(path => ({path,priority:.8,changefreq:"monthly"}));
+  const questionPaths = ["/faq", "/questions", ...legacyQuestions.map(({ slug }) => "/questions/" + slug)].map(path => ({path,priority:.8,changefreq:"monthly"}));
   const termPaths = ENCYCLOPEDIA.map((e) => ({ path: '/encyclopedia/' + termSlug(e.term), priority: .8, changefreq: 'monthly' }));
   const helpPaths = [{ path: '/help', priority: .9, changefreq: 'weekly' }, ...LANE_PAGES.map((x) => ({ path: '/help/' + x.slug, priority: .8, changefreq: 'monthly' }))];
   const entries = [...helpPaths, ...termPaths, ...questionPaths, ...STATIC_PATHS, ...CLUSTER_PATHS, ...PROBLEM_PATHS, ...BLOG_PATHS].map((s) => ({

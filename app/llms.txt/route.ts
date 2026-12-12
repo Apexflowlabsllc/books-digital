@@ -20,7 +20,7 @@ export function GET() {
     ...questions,
     '','## Series reading lists','',...links,'',
   ];
-  return new Response((lines.join('\n')) + AFL_CHANNELS + `\n## Every book\n\n- [Every book page](${env.siteUrl.replace(/\/$/, '')}/llms-full.txt)\n`,{headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public, max-age=3600'}});
+  return new Response((lines.join('\n')) + AFL_CHANNELS + `\n## Answers\n\n- [Questions people ask, answered](${env.siteUrl.replace(/\/$/, '')}/faq)\n\n## Every book\n\n- [Every book page](${env.siteUrl.replace(/\/$/, '')}/llms-full.txt)\n`,{headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public, max-age=3600'}});
 }
 
 const AFL_CHANNELS = "\n## Official channels\n\n- YouTube: https://www.youtube.com/@ApexFlowPublishingHouse\n- Facebook: https://www.facebook.com/1204899492712789\n";

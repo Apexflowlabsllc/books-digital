@@ -1,0 +1,2206 @@
+[
+{
+"id": "discipline-habits-and-focus",
+"title": "Discipline, habits and focus",
+"items": [
+{
+"id": "90-day-discipline-challenge",
+"q": "90 day discipline challenge",
+"term": "behavioral commitment",
+"a": "Pick one behavior you can do daily, set a minimum small enough for a bad day, and mark each day for 90 days. Miss one, restart the next day.",
+"books": [
+{
+"slug": "no-one-cares",
+"title": "No One Cares"
+}
+]
+},
+{
+"id": "daily-routine-for-men",
+"q": "Daily routine for men",
+"term": "daily structure",
+"a": "Fix your wake time first. Add movement, one block of your most important work and a set time to shut down.",
+"books": [
+{
+"slug": "standards-beat-goals",
+"title": "Standards Beat Goals"
+}
+]
+},
+{
+"id": "focus-and-discipline-book",
+"q": "What is a good focus and discipline book?",
+"term": "attentional control",
+"a": "Look for daily actions rather than speeches. The books below cover holding attention and working when you do not feel like it.",
+"books": [
+{
+"slug": "cut-the-friction",
+"title": "Cut The Friction"
+}
+]
+},
+{
+"id": "habit-building-plan",
+"q": "Habit building plan",
+"term": "habit formation",
+"a": "Tie a new habit to something you already do, make it tiny and track it. Add size only after it happens without a fight.",
+"books": []
+},
+{
+"id": "how-to-be-a-man-of-your-word",
+"q": "How do I be a man of your word?",
+"term": "integrity",
+"a": "Promise less, write down what you promised and give it a date. If you will miss it, say so before the date.",
+"books": [
+{
+"slug": "what-they-say",
+"title": "What They Say"
+},
+{
+"slug": "the-master-tax",
+"title": "The Master Tax"
+},
+{
+"slug": "hold-the-crown",
+"title": "Hold The Crown"
+}
+]
+},
+{
+"id": "how-to-be-consistent",
+"q": "How do I be consistent?",
+"term": "adherence",
+"a": "Lower the daily minimum until you cannot talk yourself out of it. Consistency comes from repeating a small thing.",
+"books": [
+{
+"slug": "the-boring-quarter",
+"title": "The Boring Quarter"
+}
+]
+},
+{
+"id": "how-to-build-good-habits",
+"q": "How do I build good habits?",
+"term": "habit formation",
+"a": "Choose one habit, decide when and where it happens, remove what gets in the way and notice each time you show up.",
+"books": [
+{
+"slug": "standards-beat-goals",
+"title": "Standards Beat Goals"
+}
+]
+},
+{
+"id": "how-to-build-self-discipline",
+"q": "How do I build self discipline?",
+"term": "self-regulation",
+"a": "Decide ahead of time so you are not debating in the moment. Start with one daily promise to yourself and keep it.",
+"books": []
+},
+{
+"id": "how-to-finish-what-you-start",
+"q": "How do I finish what you start?",
+"term": "goal persistence",
+"a": "Limit how many things are open. Define what done looks like, then work the next small step until it is finished.",
+"books": []
+},
+{
+"id": "how-to-follow-through",
+"q": "How do I follow through?",
+"term": "implementation intentions",
+"a": "Turn the goal into an if-then plan: at this time, in this place, I do this action.",
+"books": [
+{
+"slug": "no-one-cares",
+"title": "No One Cares"
+},
+{
+"slug": "the-audit-day",
+"title": "The Audit Day"
+}
+]
+},
+{
+"id": "how-to-stick-to-a-routine",
+"q": "How do I stick to a routine?",
+"term": "routine adherence",
+"a": "Keep the order the same, prepare the night before and have a short version for bad days.",
+"books": []
+},
+{
+"id": "how-to-stop-being-lazy",
+"q": "How do I stop being lazy?",
+"term": "low activation",
+"a": "What looks like laziness is often poor sleep, an unclear first step or no reason that matters. Fix those, then start for five minutes.",
+"books": [
+{
+"slug": "show-up-anyway",
+"title": "Show Up Anyway"
+},
+{
+"slug": "just-one-more",
+"title": "Just One More"
+}
+]
+},
+{
+"id": "how-to-stop-making-excuses",
+"q": "How do I stop making excuses?",
+"term": "rationalization",
+"a": "Write the excuse down, ask what part is still in your hands and act on that part today.",
+"books": [
+{
+"slug": "show-up-anyway",
+"title": "Show Up Anyway"
+},
+{
+"slug": "just-one-more",
+"title": "Just One More"
+}
+]
+},
+{
+"id": "how-to-stop-procrastinating",
+"q": "How do I stop procrastinating?",
+"term": "task avoidance",
+"a": "Procrastination is usually avoiding a feeling, not the work. Shrink the first step, set a ten minute timer and begin badly.",
+"books": []
+},
+{
+"id": "how-to-stop-wasting-time",
+"q": "How do I stop wasting time?",
+"term": "time-use audit",
+"a": "Write down where the hours go for three days. Cut the biggest drain first and put your most important task in its place.",
+"books": []
+},
+{
+"id": "how-to-stop-giving-up",
+"q": "How do I stop giving up?",
+"term": "frustration tolerance",
+"a": "Expect the dull middle. Decide in advance what you will do on the day you want to quit, such as the smallest version of the task.",
+"books": []
+},
+{
+"id": "how-to-stop-quitting",
+"q": "How do I stop quitting?",
+"term": "persistence",
+"a": "Stop deciding every day. Set a review date and keep going until then; change the method if needed.",
+"books": [
+{
+"slug": "the-audit-day",
+"title": "The Audit Day"
+}
+]
+},
+{
+"id": "self-discipline-books-for-men",
+"q": "What are good self discipline books for men?",
+"term": "self-regulation",
+"a": "Choose books that tell you what to do today. The books below focus on standards, routines and keeping your word to yourself.",
+"books": [
+{
+"slug": "death-of-excuses",
+"title": "Death Of Excuses"
+}
+]
+},
+{
+"id": "willpower-training",
+"q": "Willpower training",
+"term": "self-control",
+"a": "Willpower is weaker when you are tired or tempted. Rely on setup: remove the temptation and schedule the action.",
+"books": [
+{
+"slug": "cut-the-friction",
+"title": "Cut The Friction"
+},
+{
+"slug": "death-of-excuses",
+"title": "Death Of Excuses"
+}
+]
+},
+{
+"id": "how-to-do-hard-things",
+"q": "How do I do hard things?",
+"term": "distress tolerance",
+"a": "Break the thing into steps, start before you feel ready and practice small discomfort on purpose.",
+"books": [
+{
+"slug": "the-warrior-blueprint",
+"title": "The Warrior Blueprint"
+},
+{
+"slug": "stop-hiding-pain",
+"title": "Stop Hiding Pain"
+},
+{
+"slug": "the-honest-pain",
+"title": "The Honest Pain"
+}
+]
+},
+{
+"id": "how-to-finish-hard-things",
+"q": "How do I finish hard things?",
+"term": "goal persistence",
+"a": "Set checkpoints, protect a regular work block and measure progress so the middle does not feel endless.",
+"books": []
+},
+{
+"id": "morning-routine-that-works",
+"q": "Morning routine that works",
+"term": "morning structure",
+"a": "Same wake time, daylight, water, a little movement and your top task before messages.",
+"books": []
+},
+{
+"id": "time-management-book-for-men",
+"q": "What is a good time management book for men?",
+"term": "time management",
+"a": "Useful ones teach you to choose what not to do. The books below deal with priorities and protecting your hours.",
+"books": []
+},
+{
+"id": "productivity-system-for-men",
+"q": "Productivity system for men",
+"term": "task management",
+"a": "One list, three priorities a day, one protected work block and a weekly review is enough for most people.",
+"books": []
+},
+{
+"id": "how-to-be-more-productive",
+"q": "How do I be more productive?",
+"term": "prioritization",
+"a": "Do the task that matters most first, turn off alerts during it and stop counting busyness as progress.",
+"books": []
+},
+{
+"id": "how-to-manage-your-time",
+"q": "How do I manage your time?",
+"term": "time blocking",
+"a": "Put important work on the calendar like an appointment, batch small jobs and leave room for surprises.",
+"books": []
+},
+{
+"id": "how-to-prioritize",
+"q": "How do I prioritize?",
+"term": "priority setting",
+"a": "Ask which single task would make the rest easier or unnecessary. Do that one first.",
+"books": []
+},
+{
+"id": "how-to-plan-your-week",
+"q": "How do I plan your week?",
+"term": "weekly review",
+"a": "Once a week, list your commitments, pick three outcomes and give each a day and time.",
+"books": []
+},
+{
+"id": "how-to-set-goals-and-reach-them",
+"q": "How do I set goals and reach them?",
+"term": "goal setting",
+"a": "Make the goal measurable, give it a date, write the weekly action that moves it and review it every week.",
+"books": []
+}
+]
+},
+{
+"id": "confidence-courage-and-standing-up-for-yourself",
+"title": "Confidence, courage and standing up for yourself",
+"items": [
+{
+"id": "90-day-confidence-plan",
+"q": "90 day confidence plan",
+"term": "self-efficacy",
+"a": "Confidence follows evidence. Do one slightly uncomfortable thing daily for 90 days and write down that you did it.",
+"books": []
+},
+{
+"id": "90-day-courage-challenge",
+"q": "90 day courage challenge",
+"term": "graded exposure",
+"a": "List fears from smallest to largest and work up the list, repeating each step until it feels manageable.",
+"books": [
+{
+"slug": "become-unbreakable",
+"title": "Become Unbreakable"
+},
+{
+"slug": "no-flinch-daily",
+"title": "No Flinch Daily"
+},
+{
+"slug": "no-soft-talk",
+"title": "No Soft Talk"
+}
+]
+},
+{
+"id": "confidence-book-for-men",
+"q": "What is a good confidence book for men?",
+"term": "self-efficacy",
+"a": "Pick one with exercises you act on. The books below are about speaking up, holding your ground and building proof.",
+"books": [
+{
+"slug": "build-the-frame",
+"title": "Build The Frame"
+}
+]
+},
+{
+"id": "courage-book-for-men",
+"q": "What is a good courage book for men?",
+"term": "courage",
+"a": "Courage is acting while afraid. The books below give ways to take the next step anyway.",
+"books": [
+{
+"slug": "the-hard-recovery",
+"title": "The Hard Recovery"
+},
+{
+"slug": "build-back-iron",
+"title": "Build Back Iron"
+},
+{
+"slug": "no-quiet-quit",
+"title": "No Quiet Quit"
+}
+]
+},
+{
+"id": "how-to-act-in-spite-of-fear",
+"q": "How do I act in spite of fear?",
+"term": "values-based action",
+"a": "Name the fear and why the action matters, then take the smallest step before the fear finishes arguing.",
+"books": [
+{
+"slug": "become-unbreakable",
+"title": "Become Unbreakable"
+},
+{
+"slug": "pay-the-tax-two",
+"title": "Pay The Tax Two"
+},
+{
+"slug": "no-soft-talk",
+"title": "No Soft Talk"
+}
+]
+},
+{
+"id": "how-to-be-assertive",
+"q": "How do I be assertive?",
+"term": "assertive communication",
+"a": "Say what you want in one plain sentence, without apology or attack, then stop talking.",
+"books": [
+{
+"slug": "build-the-frame",
+"title": "Build The Frame"
+}
+]
+},
+{
+"id": "how-to-be-brave",
+"q": "How do I be brave?",
+"term": "courage",
+"a": "Practice small brave acts often. Each one makes the next a little easier.",
+"books": [
+{
+"slug": "grief-is-job",
+"title": "Grief Is Job"
+},
+{
+"slug": "the-rebuild-manual",
+"title": "The Rebuild Manual"
+},
+{
+"slug": "no-self-pity",
+"title": "No Self Pity"
+}
+]
+},
+{
+"id": "how-to-be-more-confident",
+"q": "How do I be more confident?",
+"term": "self-efficacy",
+"a": "Keep small promises, prepare well and collect wins. Confidence grows from the memory of having done it.",
+"books": []
+},
+{
+"id": "how-to-be-respected",
+"q": "How do I be respected?",
+"term": "credibility",
+"a": "Do what you said, treat people fairly and keep clear limits.",
+"books": [
+{
+"slug": "raise-the-standard-two",
+"title": "Raise The Standard Two"
+},
+{
+"slug": "the-legend-math",
+"title": "The Legend Math"
+},
+{
+"slug": "no-loud-mastery",
+"title": "No Loud Mastery"
+}
+]
+},
+{
+"id": "how-to-command-respect",
+"q": "How do I command respect?",
+"term": "presence and authority",
+"a": "Speak less and mean it, stay calm when pushed and be the one who follows through.",
+"books": []
+},
+{
+"id": "how-to-face-your-fears",
+"q": "How do I face your fears?",
+"term": "exposure",
+"a": "Approach the fear in steps and stay long enough for it to ease. For severe fear or panic, a licensed therapist can guide this.",
+"books": [
+{
+"slug": "rejected-rebuild-manual",
+"title": "Rejected Rebuild Manual"
+},
+{
+"slug": "pain-is-weapon",
+"title": "Pain Is Weapon"
+},
+{
+"slug": "take-the-loss",
+"title": "Take The Loss"
+}
+]
+},
+{
+"id": "how-to-overcome-fear",
+"q": "How do I overcome fear?",
+"term": "fear extinction",
+"a": "Avoidance keeps fear alive. Gentle repeated contact weakens it; get professional help if it runs your life.",
+"books": [
+{
+"slug": "the-warrior-blueprint",
+"title": "The Warrior Blueprint"
+},
+{
+"slug": "stop-hiding-pain",
+"title": "Stop Hiding Pain"
+},
+{
+"slug": "build-the-floor-two",
+"title": "Build The Floor Two"
+}
+]
+},
+{
+"id": "how-to-say-no",
+"q": "How do I say no?",
+"term": "boundary setting",
+"a": "Try: No, I am not able to take that on. Thanks for asking. A long explanation is not required.",
+"books": []
+},
+{
+"id": "how-to-set-boundaries",
+"q": "How do I set boundaries?",
+"term": "interpersonal boundaries",
+"a": "Decide what you will and will not accept, say it plainly and decide what you will do if it is crossed.",
+"books": []
+},
+{
+"id": "how-to-speak-up",
+"q": "How do I speak up?",
+"term": "assertiveness",
+"a": "Prepare one sentence before the meeting and say it early, before your nerves build.",
+"books": []
+},
+{
+"id": "how-to-stand-up-for-yourself",
+"q": "How do I stand up for yourself?",
+"term": "self-advocacy",
+"a": "State what happened, how it affects you and what you need. If you feel unsafe, get help first.",
+"books": []
+},
+{
+"id": "how-to-stop-being-a-pushover",
+"q": "How do I stop being a pushover?",
+"term": "passive communication",
+"a": "Pause before agreeing. Say you will check and get back to them, then answer with what you want.",
+"books": []
+},
+{
+"id": "how-to-stop-being-afraid-of-conflict",
+"q": "How do I stop being afraid of conflict?",
+"term": "conflict avoidance",
+"a": "Treat disagreement as problem solving. Start with a low-stakes one and stick to the facts.",
+"books": []
+},
+{
+"id": "how-to-stop-being-intimidated",
+"q": "How do I stop being intimidated?",
+"term": "social anxiety",
+"a": "Focus on what the other person needs, not how they see you. Breathe out slowly and speak at your own pace.",
+"books": [
+{
+"slug": "walk-through-heat",
+"title": "Walk Through Heat"
+}
+]
+},
+{
+"id": "how-to-stop-being-scared",
+"q": "How do I stop being scared?",
+"term": "anxiety",
+"a": "Notice what you predict will happen and test it in a small way. Ongoing fear is worth discussing with a doctor or therapist.",
+"books": [
+{
+"slug": "grief-is-job",
+"title": "Grief Is Job"
+},
+{
+"slug": "no-self-pity",
+"title": "No Self Pity"
+},
+{
+"slug": "the-final-armor",
+"title": "The Final Armor"
+}
+]
+},
+{
+"id": "how-to-stop-caring-what-people-think",
+"q": "How do I stop caring what people think?",
+"term": "need for approval",
+"a": "You will still notice opinions. Decide whose opinion counts and act on your own values.",
+"books": []
+},
+{
+"id": "how-to-stop-seeking-approval",
+"q": "How do I stop seeking approval?",
+"term": "external validation",
+"a": "Before asking what others think, write your own answer first.",
+"books": []
+},
+{
+"id": "how-to-stop-people-pleasing",
+"q": "How do I stop people pleasing?",
+"term": "people pleasing, sometimes called fawning",
+"a": "Delay your yes, treat resentment as a warning sign and practice small honest noes.",
+"books": [
+{
+"slug": "walk-through-heat",
+"title": "Walk Through Heat"
+}
+]
+},
+{
+"id": "how-to-stop-hesitating",
+"q": "How do I stop hesitating?",
+"term": "indecision",
+"a": "Set a deadline for decisions you can reverse, then choose. You learn more by moving.",
+"books": [
+{
+"slug": "pain-is-weapon",
+"title": "Pain Is Weapon"
+},
+{
+"slug": "the-iron-identity",
+"title": "The Iron Identity"
+},
+{
+"slug": "stand-in-hit",
+"title": "Stand In Hit"
+}
+]
+},
+{
+"id": "how-to-take-risks",
+"q": "How do I take risks?",
+"term": "risk tolerance",
+"a": "Name the worst realistic outcome, limit what you stake, then take the step.",
+"books": [
+{
+"slug": "the-steady-loss",
+"title": "The Steady Loss"
+},
+{
+"slug": "stand-in-hit",
+"title": "Stand In Hit"
+}
+]
+},
+{
+"id": "how-to-trust-yourself",
+"q": "How do I trust yourself?",
+"term": "self-trust",
+"a": "Make small promises to yourself and keep them. Trust is built the same way it is with anyone.",
+"books": []
+},
+{
+"id": "rebuilding-confidence-after-failure",
+"q": "Rebuilding confidence after failure",
+"term": "self-efficacy recovery",
+"a": "Write what you learned, pick a task you can win this week and build from there.",
+"books": []
+},
+{
+"id": "self-confidence-training-book",
+"q": "What is a good self confidence training book?",
+"term": "self-efficacy training",
+"a": "Choose one that asks you to practice. The books below are built around doing.",
+"books": []
+}
+]
+},
+{
+"id": "stress-sleep-energy-and-burnout",
+"title": "Stress, sleep, energy and burnout",
+"items": [
+{
+"id": "90-day-energy-reset",
+"q": "90 day energy reset",
+"term": "sleep and recovery",
+"a": "Regular wake time, daylight, movement, steady meals and a wind-down hour. See a doctor if tiredness does not lift.",
+"books": []
+},
+{
+"id": "burnout-book-for-men",
+"q": "What is a good burnout book for men?",
+"term": "occupational burnout",
+"a": "Burnout is exhaustion, distance from the work and feeling ineffective. The books below deal with load, limits and recovery.",
+"books": []
+},
+{
+"id": "burnout-recovery-plan",
+"q": "Burnout recovery plan",
+"term": "burnout recovery",
+"a": "Cut or hand off some load, protect sleep, take real breaks and tell someone. See a professional if you feel hopeless.",
+"books": []
+},
+{
+"id": "how-to-calm-your-nervous-system",
+"q": "How do I calm your nervous system?",
+"term": "down-regulation of the stress response",
+"a": "Breathe out longer than you breathe in for a few minutes, unclench your jaw and shoulders and take a slow walk.",
+"books": []
+},
+{
+"id": "how-to-clear-your-head",
+"q": "How do I clear your head?",
+"term": "cognitive offloading",
+"a": "Write everything down, pick the next action and get outside for ten minutes without your phone.",
+"books": []
+},
+{
+"id": "how-to-fix-your-sleep-schedule",
+"q": "How do I fix your sleep schedule?",
+"term": "circadian rhythm",
+"a": "Hold one wake time every day, get morning light, cut late caffeine and keep the bed for sleep.",
+"books": []
+},
+{
+"id": "how-to-have-more-energy",
+"q": "How do I have more energy?",
+"term": "fatigue management",
+"a": "Check sleep, movement, food and water first. Lasting fatigue needs a medical check.",
+"books": []
+},
+{
+"id": "how-to-handle-pressure",
+"q": "How do I handle pressure?",
+"term": "performance under stress",
+"a": "Slow your breathing, shrink your attention to the next step and rehearse hard moments beforehand.",
+"books": [
+{
+"slug": "build-the-floor-two",
+"title": "Build The Floor Two"
+},
+{
+"slug": "walk-through-grief",
+"title": "Walk Through Grief"
+},
+{
+"slug": "the-warrior-decade",
+"title": "The Warrior Decade"
+}
+]
+},
+{
+"id": "how-to-handle-stress-at-work",
+"q": "How do I handle stress at work?",
+"term": "occupational stress",
+"a": "List what you control, raise the workload early with facts and have a clear end to the day.",
+"books": []
+},
+{
+"id": "how-to-lower-anxiety-naturally",
+"q": "How do I lower anxiety naturally?",
+"term": "anxiety self-management",
+"a": "Exercise, sleep, less caffeine and slow breathing help many people. Anxiety that disrupts life deserves professional care.",
+"books": []
+},
+{
+"id": "how-to-recover-from-burnout",
+"q": "How do I recover from burnout?",
+"term": "burnout recovery",
+"a": "Rest alone is often not enough; change what drained you. Reduce load, restore sleep and get support.",
+"books": []
+},
+{
+"id": "how-to-reduce-stress-naturally",
+"q": "How do I reduce stress naturally?",
+"term": "stress management",
+"a": "Movement, time outdoors, talking to someone and finishing one open task all help lower the load.",
+"books": []
+},
+{
+"id": "how-to-relax-your-body",
+"q": "How do I relax your body?",
+"term": "progressive muscle relaxation",
+"a": "Tense one muscle group for five seconds, release, and move from feet to face.",
+"books": []
+},
+{
+"id": "how-to-reset-your-nervous-system",
+"q": "How do I reset your nervous system?",
+"term": "autonomic regulation",
+"a": "There is no off switch, but long exhales, sleep, movement and safe company help the body settle.",
+"books": []
+},
+{
+"id": "how-to-sleep-better",
+"q": "How do I sleep better?",
+"term": "sleep hygiene",
+"a": "Cool dark room, fixed wake time, no screens in bed. If you lie awake, get up briefly. Ask a doctor about CBT-I for long insomnia.",
+"books": []
+},
+{
+"id": "how-to-stay-calm-under-pressure",
+"q": "How do I stay calm under pressure?",
+"term": "emotional regulation",
+"a": "Exhale slowly, name the problem in one sentence and do the first step.",
+"books": [
+{
+"slug": "calm-under-threat",
+"title": "Calm Under Threat"
+},
+{
+"slug": "no-flinch-daily",
+"title": "No Flinch Daily"
+},
+{
+"slug": "build-the-calm-two",
+"title": "Build The Calm Two"
+}
+]
+},
+{
+"id": "how-to-stop-being-on-edge",
+"q": "How do I stop being on edge?",
+"term": "hypervigilance",
+"a": "Reduce stimulants, give yourself quiet blocks and move daily. If it follows trauma, see a trauma-trained therapist.",
+"books": []
+},
+{
+"id": "how-to-stop-feeling-exhausted",
+"q": "How do I stop feeling exhausted?",
+"term": "chronic fatigue",
+"a": "Track when it happens for a week and take that to a doctor, especially if rest does not help.",
+"books": []
+},
+{
+"id": "how-to-stop-feeling-wired-and-tired",
+"q": "How do I stop feeling wired and tired?",
+"term": "hyperarousal",
+"a": "Cut late caffeine and alcohol, dim lights at night and wind down slowly before bed.",
+"books": []
+},
+{
+"id": "stress-relief-for-men",
+"q": "Stress relief for men",
+"term": "stress management",
+"a": "Exercise, a project with your hands and saying out loud what is going on to someone you trust.",
+"books": []
+},
+{
+"id": "why-am-i-always-tired",
+"q": "Why am I always tired?",
+"term": "fatigue",
+"a": "Common causes include short sleep, stress, low mood, sleep apnea, anemia and thyroid trouble. A doctor can test for them.",
+"books": []
+}
+]
+},
+{
+"id": "overthinking-mindset-and-self-talk",
+"title": "Overthinking, mindset and self-talk",
+"items": [
+{
+"id": "90-day-mindset-reset",
+"q": "90 day mindset reset",
+"term": "cognitive restructuring",
+"a": "Each day catch one unhelpful thought, check the evidence and write a fairer one.",
+"books": []
+},
+{
+"id": "90-day-mental-toughness-plan",
+"q": "90 day mental toughness plan",
+"term": "resilience training",
+"a": "Add one controlled challenge a day, such as a hard workout or a hard conversation, and recover properly.",
+"books": []
+},
+{
+"id": "how-to-be-mentally-strong",
+"q": "How do I be mentally strong?",
+"term": "psychological resilience",
+"a": "Accept what you cannot change, act on what you can and ask for help when you need it.",
+"books": []
+},
+{
+"id": "how-to-be-mentally-tough",
+"q": "How do I be mentally tough?",
+"term": "mental toughness",
+"a": "Practice staying with discomfort, talk to yourself like a good coach and keep your routine under stress.",
+"books": [
+{
+"slug": "rejected-rebuild-manual",
+"title": "Rejected Rebuild Manual"
+},
+{
+"slug": "take-the-loss",
+"title": "Take The Loss"
+},
+{
+"slug": "walk-through-grief",
+"title": "Walk Through Grief"
+}
+]
+},
+{
+"id": "how-to-build-mental-toughness",
+"q": "How do I build mental toughness?",
+"term": "resilience",
+"a": "Train in steps: do hard things, review them calmly and raise the challenge.",
+"books": []
+},
+{
+"id": "how-to-build-inner-strength",
+"q": "How do I build inner strength?",
+"term": "resilience",
+"a": "Know what you stand for, keep your word and recover after hits.",
+"books": [
+{
+"slug": "pay-the-tax-two",
+"title": "Pay The Tax Two"
+},
+{
+"slug": "walk-through-loss",
+"title": "Walk Through Loss"
+},
+{
+"slug": "endure-the-heat",
+"title": "Endure The Heat"
+}
+]
+},
+{
+"id": "how-to-change-your-mindset",
+"q": "How do I change your mindset?",
+"term": "cognitive reframing",
+"a": "Change what you do daily; beliefs follow evidence. Ask what the next step is instead of arguing with yourself.",
+"books": []
+},
+{
+"id": "how-to-control-your-thoughts",
+"q": "How do I control your thoughts?",
+"term": "metacognition",
+"a": "You do not choose which thoughts appear. You can choose which ones to act on and bring attention back.",
+"books": []
+},
+{
+"id": "how-to-quiet-your-mind",
+"q": "How do I quiet your mind?",
+"term": "mindfulness",
+"a": "Put attention on your breathing or a physical task, and return each time it wanders.",
+"books": []
+},
+{
+"id": "how-to-stop-catastrophizing",
+"q": "How do I stop catastrophizing?",
+"term": "catastrophizing, a cognitive distortion",
+"a": "Ask what is most likely, not what is worst, and what you would do either way.",
+"books": []
+},
+{
+"id": "how-to-stop-negative-thoughts",
+"q": "How do I stop negative thoughts?",
+"term": "negative automatic thoughts",
+"a": "Write the thought, weigh the evidence for and against and state it more accurately. CBT teaches this.",
+"books": []
+},
+{
+"id": "how-to-stop-overthinking",
+"q": "How do I stop overthinking?",
+"term": "rumination",
+"a": "Set a time to think it through, write the options, choose a next step and then move your body.",
+"books": []
+},
+{
+"id": "how-to-stop-racing-thoughts-at-night",
+"q": "How do I stop racing thoughts at night?",
+"term": "pre-sleep cognitive arousal",
+"a": "Keep paper by the bed, write it all down and get up briefly if the loop will not quit.",
+"books": []
+},
+{
+"id": "how-to-stop-ruminating",
+"q": "How do I stop ruminating?",
+"term": "rumination",
+"a": "Notice the loop, ask whether it is producing a decision, and if not switch to a task that needs your hands.",
+"books": []
+},
+{
+"id": "how-to-stop-worrying",
+"q": "How do I stop worrying?",
+"term": "generalized worry",
+"a": "Separate worries you can act on from ones you do not control. Act on the first; give the rest a short worry time.",
+"books": []
+},
+{
+"id": "how-to-stop-self-sabotage",
+"q": "How do I stop self sabotage?",
+"term": "self-handicapping",
+"a": "Spot when it happens, often near success, and plan your response before that point.",
+"books": []
+},
+{
+"id": "how-to-stop-feeling-like-a-failure",
+"q": "How do I stop feeling like a failure?",
+"term": "negative self-evaluation",
+"a": "A failed attempt is an event, not an identity. If the feeling is constant or you think of self-harm, call or text 988 in the US.",
+"books": []
+},
+{
+"id": "mental-clarity-habits",
+"q": "Mental clarity habits",
+"term": "cognitive clarity",
+"a": "Sleep, one notebook, fewer inputs and a daily quiet block.",
+"books": []
+},
+{
+"id": "mental-reset-plan",
+"q": "Mental reset plan",
+"term": "psychological reset",
+"a": "Cut noise for a week, restore sleep, write what matters and restart with three priorities.",
+"books": []
+},
+{
+"id": "mental-toughness-for-men",
+"q": "Mental toughness for men",
+"term": "resilience",
+"a": "Toughness includes asking for help. Train discipline, recovery and honest talk.",
+"books": []
+},
+{
+"id": "mental-toughness-habits",
+"q": "Mental toughness habits",
+"term": "resilience habits",
+"a": "Daily training, honest review, a fixed bedtime and keeping promises.",
+"books": []
+},
+{
+"id": "mind-management-book",
+"q": "What is a good mind management book?",
+"term": "metacognition",
+"a": "The books below deal with thought loops, inner criticism and directing attention.",
+"books": []
+},
+{
+"id": "overthinking-book-for-men",
+"q": "What is a good overthinking book for men?",
+"term": "rumination",
+"a": "Choose one with actions that break the loop. The books below are written for that.",
+"books": []
+},
+{
+"id": "self-talk-for-men",
+"q": "Self talk for men",
+"term": "internal dialogue",
+"a": "Speak to yourself as you would to a teammate: direct, honest and on your side.",
+"books": []
+},
+{
+"id": "stoic-habits-for-men",
+"q": "Stoic habits for men",
+"term": "Stoicism",
+"a": "Sort each problem into what you control and what you do not, and put effort into the first.",
+"books": [
+{
+"slug": "the-warrior-standard",
+"title": "The Warrior Standard"
+},
+{
+"slug": "the-rebuild-manual",
+"title": "The Rebuild Manual"
+},
+{
+"slug": "hold-in-loss",
+"title": "Hold In Loss"
+}
+]
+},
+{
+"id": "warrior-mindset-book",
+"q": "What is a good warrior mindset book?",
+"term": "resilience",
+"a": "The books below cover taking hits, loss and fear without quitting.",
+"books": [
+{
+"slug": "the-warrior-standard",
+"title": "The Warrior Standard"
+},
+{
+"slug": "walk-through-loss",
+"title": "Walk Through Loss"
+},
+{
+"slug": "hold-in-loss",
+"title": "Hold In Loss"
+}
+]
+},
+{
+"id": "grit-and-determination-book",
+"q": "What is a good grit and determination book?",
+"term": "grit, passion plus perseverance",
+"a": "The books below are about staying with a long goal.",
+"books": []
+},
+{
+"id": "how-to-build-grit",
+"q": "How do I build grit?",
+"term": "perseverance",
+"a": "Pick a goal you care about, practice where you are weak and keep showing up.",
+"books": []
+},
+{
+"id": "resilience-training-book",
+"q": "What is a good resilience training book?",
+"term": "resilience",
+"a": "The books below give drills for setbacks and pressure.",
+"books": []
+}
+]
+},
+{
+"id": "setbacks-and-starting-over",
+"title": "Setbacks and starting over",
+"items": [
+{
+"id": "comeback-story-self-help",
+"q": "Comeback story self help",
+"term": "recovery narrative",
+"a": "The books below are for rebuilding after things went wrong.",
+"books": []
+},
+{
+"id": "getting-back-on-your-feet",
+"q": "Getting back on your feet",
+"term": "recovery",
+"a": "Stabilize sleep, food, money and housing first, then set one goal for the month.",
+"books": []
+},
+{
+"id": "how-to-bounce-back-after-losing-everything",
+"q": "How do I bounce back after losing everything?",
+"term": "adversity recovery",
+"a": "Secure the basics, tell someone, list what you still have and take one step a day. US help lines: 211 and 988.",
+"books": [
+{
+"slug": "burn-the-receipts",
+"title": "Burn The Receipts"
+}
+]
+},
+{
+"id": "how-to-handle-setbacks",
+"q": "How do I handle setbacks?",
+"term": "adaptive coping",
+"a": "Pause, separate facts from story, find the lesson and choose the next action.",
+"books": []
+},
+{
+"id": "how-to-keep-going-when-it-gets-hard",
+"q": "How do I keep going when it gets hard?",
+"term": "perseverance",
+"a": "Shrink the horizon to today and get support.",
+"books": []
+},
+{
+"id": "how-to-move-on-from-the-past",
+"q": "How do I move on from the past?",
+"term": "acceptance",
+"a": "Acknowledge what happened, take what it taught and put your effort into today. A therapist helps with trauma and grief.",
+"books": []
+},
+{
+"id": "how-to-never-give-up",
+"q": "How do I never give up?",
+"term": "persistence",
+"a": "Change tactics freely and keep the aim. Rest is not quitting.",
+"books": []
+},
+{
+"id": "how-to-push-through-hard-times",
+"q": "How do I push through hard times?",
+"term": "coping",
+"a": "Keep a basic routine, accept help and count small wins.",
+"books": []
+},
+{
+"id": "how-to-rebuild-your-life",
+"q": "How do I rebuild your life?",
+"term": "life reconstruction",
+"a": "Start with health and money, then work, then relationships, one move at a time.",
+"books": []
+},
+{
+"id": "how-to-recover-from-failure",
+"q": "How do I recover from failure?",
+"term": "learning from failure",
+"a": "Feel it, review it without insults and try again with one change.",
+"books": []
+},
+{
+"id": "how-to-recover-from-rock-bottom",
+"q": "How do I recover from rock bottom?",
+"term": "crisis recovery",
+"a": "Ask for help first. Then secure the next day, and the next. In a US crisis, call or text 988.",
+"books": []
+},
+{
+"id": "how-to-start-again-with-nothing",
+"q": "How do I start again with nothing?",
+"term": "rebuilding from zero",
+"a": "Find steady income, keep costs low and build one skill people pay for.",
+"books": []
+},
+{
+"id": "how-to-start-over-in-life",
+"q": "How do I start over in life?",
+"term": "life transition",
+"a": "Decide what you are leaving, what you keep and the first step this week.",
+"books": []
+},
+{
+"id": "how-to-stay-motivated",
+"q": "How do I stay motivated?",
+"term": "motivation",
+"a": "Motivation comes and goes. Track progress and rely on a schedule.",
+"books": [
+{
+"slug": "the-boring-quarter",
+"title": "The Boring Quarter"
+}
+]
+},
+{
+"id": "how-to-stay-strong-in-tough-times",
+"q": "How do I stay strong in tough times?",
+"term": "resilience",
+"a": "Sleep, move, talk to people and focus on today.",
+"books": []
+},
+{
+"id": "life-after-divorce-for-men",
+"q": "Life after divorce for men",
+"term": "post-divorce adjustment",
+"a": "Look after your health, keep showing up for your children, get legal advice on money and do not isolate.",
+"books": [
+{
+"slug": "burn-the-receipts",
+"title": "Burn The Receipts"
+}
+]
+},
+{
+"id": "rebuilding-after-job-loss",
+"q": "Rebuilding after job loss",
+"term": "job loss recovery",
+"a": "File for any benefits, set job search hours, tell your network and keep a daily routine.",
+"books": []
+},
+{
+"id": "recovering-from-bankruptcy",
+"q": "Recovering from bankruptcy",
+"term": "financial recovery",
+"a": "Keep a written budget, pay on time, save a small emergency fund and check your credit reports. A nonprofit credit counselor can help.",
+"books": []
+},
+{
+"id": "second-chance-in-life",
+"q": "Second chance in life",
+"term": "renewal",
+"a": "It starts with owning what happened and doing the next right thing repeatedly.",
+"books": []
+},
+{
+"id": "starting-over-at-40",
+"q": "Starting over at 40",
+"term": "midlife transition",
+"a": "You bring experience. Pick one direction, learn the missing skill and protect your finances while you shift.",
+"books": []
+},
+{
+"id": "90-day-life-reset",
+"q": "90 day life reset",
+"term": "behavior change",
+"a": "Choose three areas, one daily action each, and review every two weeks.",
+"books": []
+},
+{
+"id": "how-to-stop-running-from-problems",
+"q": "How do I stop running from problems?",
+"term": "avoidance coping",
+"a": "Name the problem in writing and take the first step today.",
+"books": [
+{
+"slug": "the-hard-recovery",
+"title": "The Hard Recovery"
+},
+{
+"slug": "build-back-iron",
+"title": "Build Back Iron"
+},
+{
+"slug": "lifetime-iron-frame",
+"title": "Lifetime Iron Frame"
+}
+]
+},
+{
+"id": "how-to-stop-avoiding",
+"q": "How do I stop avoiding?",
+"term": "experiential avoidance",
+"a": "Do the avoided thing for five minutes and notice how the feeling changes.",
+"books": [
+{
+"slug": "calm-under-threat",
+"title": "Calm Under Threat"
+},
+{
+"slug": "build-the-calm-two",
+"title": "Build The Calm Two"
+},
+{
+"slug": "the-steady-loss",
+"title": "The Steady Loss"
+}
+]
+},
+{
+"id": "how-to-stop-settling",
+"q": "How do I stop settling?",
+"term": "personal standards",
+"a": "Write what you will no longer accept and one thing you will pursue instead.",
+"books": []
+}
+]
+},
+{
+"id": "purpose-direction-and-legacy",
+"title": "Purpose, direction and legacy",
+"items": [
+{
+"id": "90-day-legacy-plan",
+"q": "90 day legacy plan",
+"term": "generativity",
+"a": "Decide what you want to hand down, then spend time on it weekly for 90 days.",
+"books": [
+{
+"slug": "teach-what-owned",
+"title": "Teach What Owned"
+},
+{
+"slug": "build-the-cathedral",
+"title": "Build The Cathedral"
+},
+{
+"slug": "the-permanent-mark",
+"title": "The Permanent Mark"
+}
+]
+},
+{
+"id": "90-day-purpose-plan",
+"q": "90 day purpose plan",
+"term": "values clarification",
+"a": "Write your values, try actions that match them and keep what gives energy.",
+"books": [
+{
+"slug": "earn-the-decade",
+"title": "Earn The Decade"
+}
+]
+},
+{
+"id": "feeling-lost-in-life",
+"q": "Feeling lost in life",
+"term": "identity and direction",
+"a": "That is common at turning points. Test small things instead of waiting for certainty. If mood stays low, see a professional.",
+"books": [
+{
+"slug": "earn-the-why",
+"title": "Earn The Why"
+}
+]
+},
+{
+"id": "how-to-feel-fulfilled",
+"q": "How do I feel fulfilled?",
+"term": "life satisfaction",
+"a": "Contribution, relationships and growth matter. Put time into each.",
+"books": [
+{
+"slug": "the-real-identity",
+"title": "The Real Identity"
+},
+{
+"slug": "build-past-self",
+"title": "Build Past Self"
+}
+]
+},
+{
+"id": "how-to-find-direction",
+"q": "How do I find direction?",
+"term": "goal clarity",
+"a": "Look at what you keep returning to and run a one month experiment.",
+"books": [
+{
+"slug": "walk-your-calling",
+"title": "Walk Your Calling"
+},
+{
+"slug": "no-empty-quarters",
+"title": "No Empty Quarters"
+}
+]
+},
+{
+"id": "how-to-find-meaning-in-life",
+"q": "How do I find meaning in life?",
+"term": "meaning-making",
+"a": "Meaning often comes from people you serve and work you do well.",
+"books": [
+{
+"slug": "the-stewardship-year",
+"title": "The Stewardship Year"
+},
+{
+"slug": "lifetime-sworn-fight",
+"title": "Lifetime Sworn Fight"
+}
+]
+},
+{
+"id": "how-to-find-what-you-are-good-at",
+"q": "How do I find what you are good at?",
+"term": "strengths identification",
+"a": "Notice what others ask you for help with and test it in real tasks.",
+"books": [
+{
+"slug": "the-steady-mission",
+"title": "The Steady Mission"
+}
+]
+},
+{
+"id": "how-to-find-your-calling",
+"q": "How do I find your calling?",
+"term": "vocation",
+"a": "A calling is usually found by doing. Follow the problems you care about.",
+"books": [
+{
+"slug": "build-past-self",
+"title": "Build Past Self"
+}
+]
+},
+{
+"id": "how-to-find-your-purpose",
+"q": "How do I find your purpose?",
+"term": "purpose in life",
+"a": "Ask who you want to help and how, then start small.",
+"books": [
+{
+"slug": "walk-your-calling",
+"title": "Walk Your Calling"
+}
+]
+},
+{
+"id": "how-to-know-what-you-want",
+"q": "How do I know what you want?",
+"term": "values clarification",
+"a": "Write what you envy, what you regret and what you would defend.",
+"books": [
+{
+"slug": "forever-locked-in",
+"title": "Forever Locked In"
+}
+]
+},
+{
+"id": "how-to-live-a-life-that-matters",
+"q": "How do I live a life that matters?",
+"term": "values-based living",
+"a": "Choose who benefits from your effort and show up for them.",
+"books": [
+{
+"slug": "dominate-your-category",
+"title": "Dominate Your Category"
+},
+{
+"slug": "quiet-mastery-decade",
+"title": "Quiet Mastery Decade"
+},
+{
+"slug": "stand-as-standard",
+"title": "Stand As Standard"
+}
+]
+},
+{
+"id": "how-to-live-with-intention",
+"q": "How do I live with intention?",
+"term": "intentional living",
+"a": "Decide your priorities in the morning and check them at night.",
+"books": [
+{
+"slug": "earn-the-why",
+"title": "Earn The Why"
+},
+{
+"slug": "the-steady-mission",
+"title": "The Steady Mission"
+}
+]
+},
+{
+"id": "how-to-build-a-meaningful-life",
+"q": "How do I build a meaningful life?",
+"term": "eudaimonic well-being",
+"a": "Invest in people, craft and service over time.",
+"books": [
+{
+"slug": "no-quiet-drift-two",
+"title": "No Quiet Drift Two"
+}
+]
+},
+{
+"id": "how-to-stop-drifting",
+"q": "How do I stop drifting?",
+"term": "lack of direction",
+"a": "Set one goal with a date and a weekly action.",
+"books": [
+{
+"slug": "the-real-identity",
+"title": "The Real Identity"
+},
+{
+"slug": "forever-locked-in",
+"title": "Forever Locked In"
+}
+]
+},
+{
+"id": "how-to-stop-feeling-stuck",
+"q": "How do I stop feeling stuck?",
+"term": "stagnation",
+"a": "Change one input: your routine, your company or your next step.",
+"books": [
+{
+"slug": "build-to-outlast",
+"title": "Build To Outlast"
+},
+{
+"slug": "lifetime-sworn-fight",
+"title": "Lifetime Sworn Fight"
+}
+]
+},
+{
+"id": "life-direction-self-help-book",
+"q": "What is a good life direction self help book?",
+"term": "goal clarity",
+"a": "The books below help you pick a direction and act on it.",
+"books": []
+},
+{
+"id": "life-legacy-self-help-book",
+"q": "What is a good life legacy self help book?",
+"term": "generativity",
+"a": "The books below are about what you build and leave behind.",
+"books": [
+{
+"slug": "no-borrowed-greatness",
+"title": "No Borrowed Greatness"
+},
+{
+"slug": "master-the-stack",
+"title": "Master The Stack"
+}
+]
+},
+{
+"id": "legacy-book-for-men",
+"q": "What is a good legacy book for men?",
+"term": "generativity",
+"a": "The books below cover fathers, standards and what lasts.",
+"books": [
+{
+"slug": "the-legend-tax",
+"title": "The Legend Tax"
+},
+{
+"slug": "dominate-your-category",
+"title": "Dominate Your Category"
+},
+{
+"slug": "quiet-mastery-decade",
+"title": "Quiet Mastery Decade"
+}
+]
+},
+{
+"id": "purpose-book-for-men",
+"q": "What is a good purpose book for men?",
+"term": "purpose in life",
+"a": "The books below deal with drift, mission and finding your fight.",
+"books": [
+{
+"slug": "no-quiet-drift-two",
+"title": "No Quiet Drift Two"
+},
+{
+"slug": "earn-the-decade",
+"title": "Earn The Decade"
+}
+]
+},
+{
+"id": "midlife-crisis-men-what-to-do",
+"q": "Midlife crisis men what to do",
+"term": "midlife transition",
+"a": "Slow down big decisions, check your health, talk honestly and test changes small.",
+"books": [
+{
+"slug": "build-to-outlast",
+"title": "Build To Outlast"
+},
+{
+"slug": "no-empty-quarters",
+"title": "No Empty Quarters"
+}
+]
+},
+{
+"id": "what-should-i-do-with-my-life",
+"q": "What should I do with my life?",
+"term": "career and life planning",
+"a": "You do not need the whole answer. Pick a direction worth testing for 90 days.",
+"books": [
+{
+"slug": "no-borrowed-calling",
+"title": "No Borrowed Calling"
+},
+{
+"slug": "the-stewardship-year",
+"title": "The Stewardship Year"
+}
+]
+},
+{
+"id": "how-to-leave-a-legacy",
+"q": "How do I leave a legacy?",
+"term": "generativity",
+"a": "Teach what you know, keep your word and give time to the people who come after you.",
+"books": [
+{
+"slug": "the-legend-blueprint",
+"title": "The Legend Blueprint"
+},
+{
+"slug": "no-day-off-decade",
+"title": "No Day Off Decade"
+}
+]
+},
+{
+"id": "how-to-build-a-family-legacy",
+"q": "How do I build a family legacy?",
+"term": "intergenerational transmission",
+"a": "Set family habits, tell your stories and model what you want copied.",
+"books": [
+{
+"slug": "the-legend-math",
+"title": "The Legend Math"
+},
+{
+"slug": "build-the-cathedral",
+"title": "Build The Cathedral"
+},
+{
+"slug": "the-permanent-mark",
+"title": "The Permanent Mark"
+}
+]
+},
+{
+"id": "how-to-be-remembered",
+"q": "How do I be remembered?",
+"term": "legacy",
+"a": "People remember how you treated them and what you built.",
+"books": [
+{
+"slug": "mastery-is-religion",
+"title": "Mastery Is Religion"
+},
+{
+"slug": "forever-inherited-standard",
+"title": "Forever Inherited Standard"
+}
+]
+},
+{
+"id": "how-to-build-something-that-lasts",
+"q": "How do I build something that lasts?",
+"term": "long-term thinking",
+"a": "Choose quality, document it and train someone to carry it on.",
+"books": [
+{
+"slug": "the-legend-tax",
+"title": "The Legend Tax"
+},
+{
+"slug": "outlive-the-moment",
+"title": "Outlive The Moment"
+}
+]
+},
+{
+"id": "how-to-pass-on-what-you-know",
+"q": "How do I pass on what you know?",
+"term": "knowledge transfer",
+"a": "Show it, let them try it, correct kindly and repeat.",
+"books": [
+{
+"slug": "become-the-standard",
+"title": "Become The Standard"
+},
+{
+"slug": "no-borrowed-greatness",
+"title": "No Borrowed Greatness"
+},
+{
+"slug": "the-sacred-standard",
+"title": "The Sacred Standard"
+}
+]
+},
+{
+"id": "how-to-mentor-others",
+"q": "How do I mentor others?",
+"term": "mentoring",
+"a": "Listen first, share what worked and let them own the decision.",
+"books": [
+{
+"slug": "raise-the-standard-two",
+"title": "Raise The Standard Two"
+},
+{
+"slug": "no-loud-mastery",
+"title": "No Loud Mastery"
+},
+{
+"slug": "build-for-ages",
+"title": "Build For Ages"
+}
+]
+},
+{
+"id": "how-to-be-a-role-model",
+"q": "How do I be a role model?",
+"term": "modeling",
+"a": "Do in private what you ask of others.",
+"books": [
+{
+"slug": "teach-what-owned",
+"title": "Teach What Owned"
+}
+]
+}
+]
+},
+{
+"id": "marriage-fatherhood-and-friendship",
+"title": "Marriage, fatherhood and friendship",
+"items": [
+{
+"id": "90-day-marriage-reset",
+"q": "90 day marriage reset",
+"term": "relationship repair",
+"a": "A weekly check-in, daily appreciation and one honest talk at a time for 90 days. Couples therapy helps.",
+"books": []
+},
+{
+"id": "how-to-apologize-the-right-way",
+"q": "How do I apologize the right way?",
+"term": "repair attempt",
+"a": "Name what you did, say how it hurt, leave out the word but and change the behavior.",
+"books": []
+},
+{
+"id": "how-to-be-a-better-father",
+"q": "How do I be a better father?",
+"term": "parenting",
+"a": "Give time without a screen, stay calm when correcting and repair after mistakes.",
+"books": []
+},
+{
+"id": "how-to-be-a-better-husband",
+"q": "How do I be a better husband?",
+"term": "relationship maintenance",
+"a": "Listen, share the load and keep small promises.",
+"books": []
+},
+{
+"id": "how-to-be-a-present-dad",
+"q": "How do I be a present dad?",
+"term": "engaged fathering",
+"a": "Set a daily time that belongs to your child and protect it.",
+"books": []
+},
+{
+"id": "how-to-talk-to-your-kids",
+"q": "How do I talk to your kids?",
+"term": "parent-child communication",
+"a": "Ask open questions, listen longer than you speak and talk during ordinary moments.",
+"books": []
+},
+{
+"id": "how-to-fix-a-marriage",
+"q": "How do I fix a marriage?",
+"term": "marital repair",
+"a": "Stop the worst habit first, rebuild daily goodwill and see a couples therapist. If there is violence or fear, seek safety first.",
+"books": []
+},
+{
+"id": "how-to-reconnect-with-your-wife",
+"q": "How do I reconnect with your wife?",
+"term": "emotional intimacy",
+"a": "Ask about her day and remember it, plan time together and be affectionate without expecting more.",
+"books": []
+},
+{
+"id": "how-to-repair-a-relationship",
+"q": "How do I repair a relationship?",
+"term": "rupture and repair",
+"a": "Own your part, ask what would help and follow through.",
+"books": []
+},
+{
+"id": "how-to-rebuild-trust",
+"q": "How do I rebuild trust?",
+"term": "trust repair",
+"a": "Be transparent, be consistent and accept that it takes time.",
+"books": []
+},
+{
+"id": "how-to-stop-arguing",
+"q": "How do I stop arguing?",
+"term": "conflict de-escalation",
+"a": "Take a break when voices rise, return at an agreed time and discuss one issue.",
+"books": []
+},
+{
+"id": "how-to-have-hard-conversations",
+"q": "How do I have hard conversations?",
+"term": "difficult conversations",
+"a": "State your goal, stick to facts, ask their view and agree on one next step.",
+"books": []
+},
+{
+"id": "how-to-communicate-better",
+"q": "How do I communicate better?",
+"term": "communication skills",
+"a": "Say it plainly, then check what they heard.",
+"books": []
+},
+{
+"id": "how-to-listen-better",
+"q": "How do I listen better?",
+"term": "active listening",
+"a": "Do not plan your reply while they talk. Reflect back what you heard before answering.",
+"books": []
+},
+{
+"id": "communication-skills-for-men",
+"q": "Communication skills for men",
+"term": "interpersonal communication",
+"a": "Name what you feel and need in plain words. The books below help.",
+"books": []
+},
+{
+"id": "how-to-make-friends-as-a-man",
+"q": "How do I make friends as a man?",
+"term": "adult friendship",
+"a": "Join something that meets weekly, invite first and follow up.",
+"books": []
+},
+{
+"id": "lonely-men-what-to-do",
+"q": "Lonely men what to do",
+"term": "social isolation and loneliness",
+"a": "Reach out to one person this week and join a regular group. If loneliness turns dark, call or text 988 in the US.",
+"books": []
+},
+{
+"id": "relationship-book-for-men",
+"q": "What is a good relationship book for men?",
+"term": "relationship skills",
+"a": "The books below deal with honesty, loyalty and showing up.",
+"books": []
+},
+{
+"id": "how-to-build-self-respect",
+"q": "How do I build self respect?",
+"term": "self-respect",
+"a": "Keep your own rules and stop accepting what breaks them.",
+"books": []
+},
+{
+"id": "how-to-build-character",
+"q": "How do I build character?",
+"term": "character",
+"a": "Character is what you repeat when nobody checks.",
+"books": [
+{
+"slug": "master-the-stack",
+"title": "Master The Stack"
+}
+]
+}
+]
+},
+{
+"id": "work-money-and-reputation",
+"title": "Work, money and reputation",
+"items": [
+{
+"id": "blue-collar-success-book",
+"q": "What is a good blue collar success book?",
+"term": "career success",
+"a": "The books below are about work ethic, money and building from a trade or job.",
+"books": []
+},
+{
+"id": "90-day-goal-plan",
+"q": "90 day goal plan",
+"term": "goal setting",
+"a": "One main goal, weekly actions and a review every Friday.",
+"books": []
+},
+{
+"id": "90-day-performance-plan",
+"q": "90 day performance plan",
+"term": "performance improvement",
+"a": "Measure a baseline, train the weakest skill and compare at day 90.",
+"books": []
+},
+{
+"id": "deliberate-practice-plan",
+"q": "Deliberate practice plan",
+"term": "deliberate practice",
+"a": "Choose one sub-skill, work at the edge of your ability, get feedback and repeat.",
+"books": []
+},
+{
+"id": "elite-habits-of-top-performers",
+"q": "Elite habits of top performers",
+"term": "expert performance",
+"a": "Focused practice, feedback, sleep and consistency matter more than tricks.",
+"books": []
+},
+{
+"id": "high-performance-habits",
+"q": "High performance habits",
+"term": "high performance",
+"a": "Set clear outcomes, protect your energy and review your work.",
+"books": []
+},
+{
+"id": "peak-performance-for-men",
+"q": "Peak performance for men",
+"term": "peak performance",
+"a": "Train hard, recover properly and remove distractions.",
+"books": []
+},
+{
+"id": "performance-mindset-book",
+"q": "What is a good performance mindset book?",
+"term": "performance mindset",
+"a": "The books below focus on standards and improving.",
+"books": []
+},
+{
+"id": "excellence-self-help-book",
+"q": "What is a good excellence self help book?",
+"term": "excellence",
+"a": "The books below are about raising standards daily.",
+"books": []
+},
+{
+"id": "how-to-be-exceptional",
+"q": "How do I be exceptional?",
+"term": "excellence",
+"a": "Do the basics better and longer than most are willing to.",
+"books": []
+},
+{
+"id": "how-to-stop-being-average",
+"q": "How do I stop being average?",
+"term": "performance standards",
+"a": "Pick one area, raise the standard and practice it daily.",
+"books": []
+},
+{
+"id": "how-to-be-the-best-at-what-you-do",
+"q": "How do I be the best at what you do?",
+"term": "mastery",
+"a": "Study the best, practice the hard parts and ask for honest feedback.",
+"books": []
+},
+{
+"id": "how-to-build-mastery",
+"q": "How do I build mastery?",
+"term": "mastery learning",
+"a": "Years of focused repetition with correction.",
+"books": []
+},
+{
+"id": "how-to-master-a-skill",
+"q": "How do I master a skill?",
+"term": "skill acquisition",
+"a": "Break it down, drill the weak parts and use it for real.",
+"books": []
+},
+{
+"id": "how-to-raise-your-standards",
+"q": "How do I raise your standards?",
+"term": "personal standards",
+"a": "Write the new minimum and apply it to today's work.",
+"books": []
+},
+{
+"id": "how-to-get-better-every-day",
+"q": "How do I get better every day?",
+"term": "continuous improvement",
+"a": "Review one thing you did and improve one detail tomorrow.",
+"books": []
+},
+{
+"id": "how-to-compete-with-yourself",
+"q": "How do I compete with yourself?",
+"term": "self-referenced goals",
+"a": "Track your own numbers and beat last week.",
+"books": []
+},
+{
+"id": "how-to-outwork-everyone",
+"q": "How do I outwork everyone?",
+"term": "work ethic",
+"a": "Protect more focused hours, and sleep so you can repeat them.",
+"books": []
+},
+{
+"id": "how-to-be-relentless",
+"q": "How do I be relentless?",
+"term": "persistence",
+"a": "Keep the aim, rest when needed and return.",
+"books": []
+},
+{
+"id": "how-to-be-resilient",
+"q": "How do I be resilient?",
+"term": "resilience",
+"a": "Recover, adapt and use support.",
+"books": []
+},
+{
+"id": "how-to-be-successful-in-life",
+"q": "How do I be successful in life?",
+"term": "success",
+"a": "Define it for yourself, then build health, skill, money and relationships.",
+"books": []
+},
+{
+"id": "how-to-get-ahead-at-work",
+"q": "How do I get ahead at work?",
+"term": "career advancement",
+"a": "Solve problems your manager cares about and make the results visible.",
+"books": []
+},
+{
+"id": "how-to-get-promoted",
+"q": "How do I get promoted?",
+"term": "promotion readiness",
+"a": "Ask what the next role requires, do part of it now and keep a record of wins.",
+"books": []
+},
+{
+"id": "how-to-stand-out-at-work",
+"q": "How do I stand out at work?",
+"term": "professional visibility",
+"a": "Be reliable first, then volunteer for one hard problem.",
+"books": []
+},
+{
+"id": "how-to-become-known-for-your-work",
+"q": "How do I become known for your work?",
+"term": "professional reputation",
+"a": "Do good work consistently and share what you learn.",
+"books": [
+{
+"slug": "the-master-tax",
+"title": "The Master Tax"
+},
+{
+"slug": "the-permanent-output",
+"title": "The Permanent Output"
+},
+{
+"slug": "forever-inherited-standard",
+"title": "Forever Inherited Standard"
+}
+]
+},
+{
+"id": "how-to-build-a-name-for-yourself",
+"q": "How do I build a name for yourself?",
+"term": "reputation building",
+"a": "Pick a specialty, deliver and let results speak.",
+"books": [
+{
+"slug": "outlive-the-moment",
+"title": "Outlive The Moment"
+}
+]
+},
+{
+"id": "how-to-build-a-personal-brand",
+"q": "How do I build a personal brand?",
+"term": "personal branding",
+"a": "Say who you help, show real work and stay consistent.",
+"books": [
+{
+"slug": "the-legend-blueprint",
+"title": "The Legend Blueprint"
+},
+{
+"slug": "what-they-say",
+"title": "What They Say"
+},
+{
+"slug": "no-day-off-decade",
+"title": "No Day Off Decade"
+}
+]
+},
+{
+"id": "how-to-build-a-reputation",
+"q": "How do I build a reputation?",
+"term": "reputation",
+"a": "Keep promises for a long time.",
+"books": [
+{
+"slug": "become-the-standard",
+"title": "Become The Standard"
+},
+{
+"slug": "mastery-is-religion",
+"title": "Mastery Is Religion"
+},
+{
+"slug": "the-sacred-standard",
+"title": "The Sacred Standard"
+}
+]
+},
+{
+"id": "how-to-change-careers-at-40",
+"q": "How do I change careers at 40?",
+"term": "career transition",
+"a": "List transferable skills, test the field on the side and save a cushion before leaving.",
+"books": [
+{
+"slug": "no-borrowed-calling",
+"title": "No Borrowed Calling"
+}
+]
+},
+{
+"id": "how-to-start-a-side-business",
+"q": "How do I start a side business?",
+"term": "side venture",
+"a": "Sell one simple service to a real customer before spending much. Check local licensing and taxes.",
+"books": []
+},
+{
+"id": "how-to-make-more-money",
+"q": "How do I make more money?",
+"term": "income growth",
+"a": "Raise your value with a scarce skill, ask for it and consider a second income stream.",
+"books": []
+},
+{
+"id": "how-to-build-wealth-from-nothing",
+"q": "How do I build wealth from nothing?",
+"term": "wealth accumulation",
+"a": "Spend less than you earn, clear costly debt, keep an emergency fund and invest steadily. A licensed adviser can help.",
+"books": []
+},
+{
+"id": "how-to-negotiate-better",
+"q": "How do I negotiate better?",
+"term": "negotiation",
+"a": "Know your walk-away point, ask questions and let silence work.",
+"books": []
+},
+{
+"id": "how-to-lead-people",
+"q": "How do I lead people?",
+"term": "leadership",
+"a": "Set clear expectations, take the blame, share credit and do the hard things first.",
+"books": []
+},
+{
+"id": "success-habits-of-working-men",
+"q": "Success habits of working men",
+"term": "work habits",
+"a": "Show up on time, finish what you start, save and keep learning.",
+"books": []
+},
+{
+"id": "how-to-get-your-life-together",
+"q": "How do I get your life together?",
+"term": "life organization",
+"a": "Work on sleep, money, your space and your schedule, one week each.",
+"books": []
+}
+]
+}
+]

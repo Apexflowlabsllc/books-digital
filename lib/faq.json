@@ -12,6 +12,14 @@
 {
 "slug": "no-one-cares",
 "title": "No One Cares"
+},
+{
+"slug": "mood-is-math",
+"title": "Mood Is Math"
+},
+{
+"slug": "no-days-off",
+"title": "No Days Off"
 }
 ]
 },
@@ -22,8 +30,16 @@
 "a": "Fix your wake time first. Add movement, one block of your most important work and a set time to shut down.",
 "books": [
 {
+"slug": "the-5am-tax",
+"title": "The 5AM Tax"
+},
+{
 "slug": "standards-beat-goals",
 "title": "Standards Beat Goals"
+},
+{
+"slug": "hard-things-first",
+"title": "Hard Things First"
 }
 ]
 },
@@ -33,6 +49,14 @@
 "term": "attentional control",
 "a": "Look for daily actions rather than speeches. The books below cover holding attention and working when you do not feel like it.",
 "books": [
+{
+"slug": "boring-is-winning",
+"title": "Boring Is Winning"
+},
+{
+"slug": "reps-build-identity",
+"title": "Reps Build Identity"
+},
 {
 "slug": "cut-the-friction",
 "title": "Cut The Friction"
@@ -44,7 +68,20 @@
 "q": "Habit building plan",
 "term": "habit formation",
 "a": "Tie a new habit to something you already do, make it tiny and track it. Add size only after it happens without a fight.",
-"books": []
+"books": [
+{
+"slug": "discipline-pays-cash",
+"title": "Discipline Pays Cash"
+},
+{
+"slug": "train-the-want",
+"title": "Train The Want"
+},
+{
+"slug": "the-calendar-doesnt-lie",
+"title": "The Calendar Doesnt Lie"
+}
+]
 },
 {
 "id": "how-to-be-a-man-of-your-word",
@@ -53,16 +90,16 @@
 "a": "Promise less, write down what you promised and give it a date. If you will miss it, say so before the date.",
 "books": [
 {
+"slug": "generational-discipline",
+"title": "Generational Discipline"
+},
+{
 "slug": "what-they-say",
 "title": "What They Say"
 },
 {
 "slug": "the-master-tax",
 "title": "The Master Tax"
-},
-{
-"slug": "hold-the-crown",
-"title": "Hold The Crown"
 }
 ]
 },
@@ -73,8 +110,16 @@
 "a": "Lower the daily minimum until you cannot talk yourself out of it. Consistency comes from repeating a small thing.",
 "books": [
 {
-"slug": "the-boring-quarter",
-"title": "The Boring Quarter"
+"slug": "crushing-soft-habits",
+"title": "Crushing Soft Habits"
+},
+{
+"slug": "discipline-pays-cash",
+"title": "Discipline Pays Cash"
+},
+{
+"slug": "the-quiet-grind",
+"title": "The Quiet Grind"
 }
 ]
 },
@@ -85,8 +130,16 @@
 "a": "Choose one habit, decide when and where it happens, remove what gets in the way and notice each time you show up.",
 "books": [
 {
+"slug": "the-discipline-blueprint",
+"title": "The Discipline Blueprint"
+},
+{
 "slug": "standards-beat-goals",
 "title": "Standards Beat Goals"
+},
+{
+"slug": "comfort-is-theft",
+"title": "Comfort Is Theft"
 }
 ]
 },
@@ -95,14 +148,40 @@
 "q": "How do I build self discipline?",
 "term": "self-regulation",
 "a": "Decide ahead of time so you are not debating in the moment. Start with one daily promise to yourself and keep it.",
-"books": []
+"books": [
+{
+"slug": "the-discipline-blueprint",
+"title": "The Discipline Blueprint"
+},
+{
+"slug": "drag-the-wand",
+"title": "Drag The Wand"
+},
+{
+"slug": "comfort-is-theft",
+"title": "Comfort Is Theft"
+}
+]
 },
 {
 "id": "how-to-finish-what-you-start",
 "q": "How do I finish what you start?",
 "term": "goal persistence",
 "a": "Limit how many things are open. Define what done looks like, then work the next small step until it is finished.",
-"books": []
+"books": [
+{
+"slug": "the-spending-audit",
+"title": "The Spending Audit"
+},
+{
+"slug": "wealth-as-schedule",
+"title": "Wealth As Schedule"
+},
+{
+"slug": "earn-before-spend",
+"title": "Earn Before Spend"
+}
+]
 },
 {
 "id": "how-to-follow-through",
@@ -115,8 +194,12 @@
 "title": "No One Cares"
 },
 {
-"slug": "the-audit-day",
-"title": "The Audit Day"
+"slug": "stop-performing-productivity",
+"title": "Stop Performing Productivity"
+},
+{
+"slug": "no-days-off",
+"title": "No Days Off"
 }
 ]
 },
@@ -125,7 +208,20 @@
 "q": "How do I stick to a routine?",
 "term": "routine adherence",
 "a": "Keep the order the same, prepare the night before and have a short version for bad days.",
-"books": []
+"books": [
+{
+"slug": "the-daily-repetition",
+"title": "The Daily Repetition"
+},
+{
+"slug": "mood-is-math",
+"title": "Mood Is Math"
+},
+{
+"slug": "hold-the-line",
+"title": "Hold The Line"
+}
+]
 },
 {
 "id": "how-to-stop-being-lazy",
@@ -138,8 +234,12 @@
 "title": "Show Up Anyway"
 },
 {
-"slug": "just-one-more",
-"title": "Just One More"
+"slug": "the-daily-repetition",
+"title": "The Daily Repetition"
+},
+{
+"slug": "the-promise-kept",
+"title": "The Promise Kept"
 }
 ]
 },
@@ -154,8 +254,12 @@
 "title": "Show Up Anyway"
 },
 {
-"slug": "just-one-more",
-"title": "Just One More"
+"slug": "train-the-want",
+"title": "Train The Want"
+},
+{
+"slug": "the-promise-kept",
+"title": "The Promise Kept"
 }
 ]
 },
@@ -164,21 +268,60 @@
 "q": "How do I stop procrastinating?",
 "term": "task avoidance",
 "a": "Procrastination is usually avoiding a feeling, not the work. Shrink the first step, set a ten minute timer and begin badly.",
-"books": []
+"books": [
+{
+"slug": "the-iron-routine",
+"title": "The Iron Routine"
+},
+{
+"slug": "the-receipt-drawer",
+"title": "The Receipt Drawer"
+},
+{
+"slug": "decide-once-daily",
+"title": "Decide Once Daily"
+}
+]
 },
 {
 "id": "how-to-stop-wasting-time",
 "q": "How do I stop wasting time?",
 "term": "time-use audit",
 "a": "Write down where the hours go for three days. Cut the biggest drain first and put your most important task in its place.",
-"books": []
+"books": [
+{
+"slug": "no-lifestyle-creep",
+"title": "No Lifestyle Creep"
+},
+{
+"slug": "burn-the-story",
+"title": "Burn The Story"
+},
+{
+"slug": "skill-then-sell",
+"title": "Skill Then Sell"
+}
+]
 },
 {
 "id": "how-to-stop-giving-up",
 "q": "How do I stop giving up?",
 "term": "frustration tolerance",
 "a": "Expect the dull middle. Decide in advance what you will do on the day you want to quit, such as the smallest version of the task.",
-"books": []
+"books": [
+{
+"slug": "the-unstoppable-blueprint",
+"title": "The Unstoppable Blueprint"
+},
+{
+"slug": "action-before-mood",
+"title": "Action Before Mood"
+},
+{
+"slug": "small-reps-loud",
+"title": "Small Reps Loud"
+}
+]
 },
 {
 "id": "how-to-stop-quitting",
@@ -186,6 +329,14 @@
 "term": "persistence",
 "a": "Stop deciding every day. Set a review date and keep going until then; change the method if needed.",
 "books": [
+{
+"slug": "stop-performing-productivity",
+"title": "Stop Performing Productivity"
+},
+{
+"slug": "reps-build-identity",
+"title": "Reps Build Identity"
+},
 {
 "slug": "the-audit-day",
 "title": "The Audit Day"
@@ -199,8 +350,16 @@
 "a": "Choose books that tell you what to do today. The books below focus on standards, routines and keeping your word to yourself.",
 "books": [
 {
-"slug": "death-of-excuses",
-"title": "Death Of Excuses"
+"slug": "discipline-over-motivation",
+"title": "Discipline Over Motivation"
+},
+{
+"slug": "the-iron-routine",
+"title": "The Iron Routine"
+},
+{
+"slug": "the-six-am",
+"title": "The Six AM"
 }
 ]
 },
@@ -211,12 +370,16 @@
 "a": "Willpower is weaker when you are tired or tempted. Rely on setup: remove the temptation and schedule the action.",
 "books": [
 {
-"slug": "cut-the-friction",
-"title": "Cut The Friction"
+"slug": "discipline-over-motivation",
+"title": "Discipline Over Motivation"
 },
 {
-"slug": "death-of-excuses",
-"title": "Death Of Excuses"
+"slug": "boring-is-winning",
+"title": "Boring Is Winning"
+},
+{
+"slug": "the-six-am",
+"title": "The Six AM"
 }
 ]
 },
@@ -231,12 +394,12 @@
 "title": "The Warrior Blueprint"
 },
 {
-"slug": "stop-hiding-pain",
-"title": "Stop Hiding Pain"
+"slug": "mental-armor",
+"title": "Mental Armor"
 },
 {
-"slug": "the-honest-pain",
-"title": "The Honest Pain"
+"slug": "stop-hiding-pain",
+"title": "Stop Hiding Pain"
 }
 ]
 },
@@ -245,63 +408,180 @@
 "q": "How do I finish hard things?",
 "term": "goal persistence",
 "a": "Set checkpoints, protect a regular work block and measure progress so the middle does not feel endless.",
-"books": []
+"books": [
+{
+"slug": "the-first-step-daily",
+"title": "The First Step Daily"
+},
+{
+"slug": "refuse-the-quit",
+"title": "Refuse The Quit"
+},
+{
+"slug": "run-through-walls",
+"title": "Run Through Walls"
+}
+]
 },
 {
 "id": "morning-routine-that-works",
 "q": "Morning routine that works",
 "term": "morning structure",
 "a": "Same wake time, daylight, water, a little movement and your top task before messages.",
-"books": []
+"books": [
+{
+"slug": "drag-the-wand",
+"title": "Drag The Wand"
+},
+{
+"slug": "quit-negotiating-with-yourself",
+"title": "Quit Negotiating With Yourself"
+},
+{
+"slug": "mid-month-recommit",
+"title": "Mid Month Recommit"
+}
+]
 },
 {
 "id": "time-management-book-for-men",
 "q": "What is a good time management book for men?",
 "term": "time management",
 "a": "Useful ones teach you to choose what not to do. The books below deal with priorities and protecting your hours.",
-"books": []
+"books": [
+{
+"slug": "discipline-with-money",
+"title": "Discipline With Money"
+},
+{
+"slug": "no-status-spend",
+"title": "No Status Spend"
+},
+{
+"slug": "stop-trading-hours",
+"title": "Stop Trading Hours"
+}
+]
 },
 {
 "id": "productivity-system-for-men",
 "q": "Productivity system for men",
 "term": "task management",
 "a": "One list, three priorities a day, one protected work block and a weekly review is enough for most people.",
-"books": []
+"books": [
+{
+"slug": "the-success-blueprint",
+"title": "The Success Blueprint"
+},
+{
+"slug": "forty-dollar-wand",
+"title": "Forty Dollar Wand"
+},
+{
+"slug": "time-costs-money",
+"title": "Time Costs Money"
+}
+]
 },
 {
 "id": "how-to-be-more-productive",
 "q": "How do I be more productive?",
 "term": "prioritization",
 "a": "Do the task that matters most first, turn off alerts during it and stop counting busyness as progress.",
-"books": []
+"books": [
+{
+"slug": "the-rich-mentality",
+"title": "The Rich Mentality"
+},
+{
+"slug": "time-is-currency",
+"title": "Time Is Currency"
+},
+{
+"slug": "the-boring-quarter-two",
+"title": "The Boring Quarter Two"
+}
+]
 },
 {
 "id": "how-to-manage-your-time",
 "q": "How do I manage your time?",
 "term": "time blocking",
 "a": "Put important work on the calendar like an appointment, batch small jobs and leave room for surprises.",
-"books": []
+"books": [
+{
+"slug": "the-wealth-voice",
+"title": "The Wealth Voice"
+},
+{
+"slug": "no-status-spend",
+"title": "No Status Spend"
+},
+{
+"slug": "own-the-hours",
+"title": "Own The Hours"
+}
+]
 },
 {
 "id": "how-to-prioritize",
 "q": "How do I prioritize?",
 "term": "priority setting",
 "a": "Ask which single task would make the rest easier or unnecessary. Do that one first.",
-"books": []
+"books": [
+{
+"slug": "pick-one-leverage",
+"title": "Pick One Leverage"
+},
+{
+"slug": "the-rich-mentality",
+"title": "The Rich Mentality"
+},
+{
+"slug": "capital-buys-time",
+"title": "Capital Buys Time"
+}
+]
 },
 {
 "id": "how-to-plan-your-week",
 "q": "How do I plan your week?",
 "term": "weekly review",
 "a": "Once a week, list your commitments, pick three outcomes and give each a day and time.",
-"books": []
+"books": [
+{
+"slug": "the-income-floor",
+"title": "The Income Floor"
+},
+{
+"slug": "the-spending-audit",
+"title": "The Spending Audit"
+},
+{
+"slug": "the-income-identity",
+"title": "The Income Identity"
+}
+]
 },
 {
 "id": "how-to-set-goals-and-reach-them",
 "q": "How do I set goals and reach them?",
 "term": "goal setting",
 "a": "Make the goal measurable, give it a date, write the weekly action that moves it and review it every week.",
-"books": []
+"books": [
+{
+"slug": "broke-is-decision",
+"title": "Broke Is Decision"
+},
+{
+"slug": "the-wealth-voice",
+"title": "The Wealth Voice"
+},
+{
+"slug": "build-the-offer",
+"title": "Build The Offer"
+}
+]
 }
 ]
 },
@@ -314,7 +594,20 @@
 "q": "90 day confidence plan",
 "term": "self-efficacy",
 "a": "Confidence follows evidence. Do one slightly uncomfortable thing daily for 90 days and write down that you did it.",
-"books": []
+"books": [
+{
+"slug": "become-unflinching",
+"title": "Become Unflinching"
+},
+{
+"slug": "quiet-power-decade",
+"title": "Quiet Power Decade"
+},
+{
+"slug": "stand-in-truth",
+"title": "Stand In Truth"
+}
+]
 },
 {
 "id": "90-day-courage-challenge",
@@ -343,8 +636,16 @@
 "a": "Pick one with exercises you act on. The books below are about speaking up, holding your ground and building proof.",
 "books": [
 {
+"slug": "the-power-blueprint",
+"title": "The Power Blueprint"
+},
+{
 "slug": "build-the-frame",
 "title": "Build The Frame"
+},
+{
+"slug": "build-the-standard",
+"title": "Build The Standard"
 }
 ]
 },
@@ -355,16 +656,16 @@
 "a": "Courage is acting while afraid. The books below give ways to take the next step anyway.",
 "books": [
 {
+"slug": "betrayal-math",
+"title": "Betrayal Math"
+},
+{
+"slug": "mental-armor",
+"title": "Mental Armor"
+},
+{
 "slug": "the-hard-recovery",
 "title": "The Hard Recovery"
-},
-{
-"slug": "build-back-iron",
-"title": "Build Back Iron"
-},
-{
-"slug": "no-quiet-quit",
-"title": "No Quiet Quit"
 }
 ]
 },
@@ -395,8 +696,16 @@
 "a": "Say what you want in one plain sentence, without apology or attack, then stop talking.",
 "books": [
 {
+"slug": "quiet-power-loud",
+"title": "Quiet Power Loud"
+},
+{
 "slug": "build-the-frame",
 "title": "Build The Frame"
+},
+{
+"slug": "speak-the-standard",
+"title": "Speak The Standard"
 }
 ]
 },
@@ -407,16 +716,16 @@
 "a": "Practice small brave acts often. Each one makes the next a little easier.",
 "books": [
 {
+"slug": "absorb-the-blow",
+"title": "Absorb The Blow"
+},
+{
 "slug": "grief-is-job",
 "title": "Grief Is Job"
 },
 {
 "slug": "the-rebuild-manual",
 "title": "The Rebuild Manual"
-},
-{
-"slug": "no-self-pity",
-"title": "No Self Pity"
 }
 ]
 },
@@ -425,7 +734,20 @@
 "q": "How do I be more confident?",
 "term": "self-efficacy",
 "a": "Keep small promises, prepare well and collect wins. Confidence grows from the memory of having done it.",
-"books": []
+"books": [
+{
+"slug": "the-power-blueprint",
+"title": "The Power Blueprint"
+},
+{
+"slug": "stop-apologizing-first",
+"title": "Stop Apologizing First"
+},
+{
+"slug": "build-the-standard",
+"title": "Build The Standard"
+}
+]
 },
 {
 "id": "how-to-be-respected",
@@ -452,7 +774,20 @@
 "q": "How do I command respect?",
 "term": "presence and authority",
 "a": "Speak less and mean it, stay calm when pushed and be the one who follows through.",
-"books": []
+"books": [
+{
+"slug": "become-unflinching",
+"title": "Become Unflinching"
+},
+{
+"slug": "the-earned-voice",
+"title": "The Earned Voice"
+},
+{
+"slug": "stand-in-truth",
+"title": "Stand In Truth"
+}
+]
 },
 {
 "id": "how-to-face-your-fears",
@@ -485,12 +820,12 @@
 "title": "The Warrior Blueprint"
 },
 {
-"slug": "stop-hiding-pain",
-"title": "Stop Hiding Pain"
+"slug": "forge-the-armor",
+"title": "Forge The Armor"
 },
 {
-"slug": "build-the-floor-two",
-"title": "Build The Floor Two"
+"slug": "stop-hiding-pain",
+"title": "Stop Hiding Pain"
 }
 ]
 },
@@ -499,42 +834,120 @@
 "q": "How do I say no?",
 "term": "boundary setting",
 "a": "Try: No, I am not able to take that on. Thanks for asking. A long explanation is not required.",
-"books": []
+"books": [
+{
+"slug": "no-negotiating-fear",
+"title": "No Negotiating Fear"
+},
+{
+"slug": "standard-sets-floor",
+"title": "Standard Sets Floor"
+},
+{
+"slug": "the-quiet-operator-two",
+"title": "The Quiet Operator Two"
+}
+]
 },
 {
 "id": "how-to-set-boundaries",
 "q": "How do I set boundaries?",
 "term": "interpersonal boundaries",
 "a": "Decide what you will and will not accept, say it plainly and decide what you will do if it is crossed.",
-"books": []
+"books": [
+{
+"slug": "the-presence-tax",
+"title": "The Presence Tax"
+},
+{
+"slug": "the-frame-holds",
+"title": "The Frame Holds"
+},
+{
+"slug": "hold-the-room",
+"title": "Hold The Room"
+}
+]
 },
 {
 "id": "how-to-speak-up",
 "q": "How do I speak up?",
 "term": "assertiveness",
 "a": "Prepare one sentence before the meeting and say it early, before your nerves build.",
-"books": []
+"books": [
+{
+"slug": "stop-apologizing-first",
+"title": "Stop Apologizing First"
+},
+{
+"slug": "own-your-yes",
+"title": "Own Your Yes"
+},
+{
+"slug": "stop-loud-posturing",
+"title": "Stop Loud Posturing"
+}
+]
 },
 {
 "id": "how-to-stand-up-for-yourself",
 "q": "How do I stand up for yourself?",
 "term": "self-advocacy",
 "a": "State what happened, how it affects you and what you need. If you feel unsafe, get help first.",
-"books": []
+"books": [
+{
+"slug": "command-the-room-two",
+"title": "Command The Room Two"
+},
+{
+"slug": "authority-without-apology",
+"title": "Authority Without Apology"
+},
+{
+"slug": "the-final-frame",
+"title": "The Final Frame"
+}
+]
 },
 {
 "id": "how-to-stop-being-a-pushover",
 "q": "How do I stop being a pushover?",
 "term": "passive communication",
 "a": "Pause before agreeing. Say you will check and get back to them, then answer with what you want.",
-"books": []
+"books": [
+{
+"slug": "authority-without-apology",
+"title": "Authority Without Apology"
+},
+{
+"slug": "no-loud-authority",
+"title": "No Loud Authority"
+},
+{
+"slug": "walk-in-quiet",
+"title": "Walk In Quiet"
+}
+]
 },
 {
 "id": "how-to-stop-being-afraid-of-conflict",
 "q": "How do I stop being afraid of conflict?",
 "term": "conflict avoidance",
 "a": "Treat disagreement as problem solving. Start with a low-stakes one and stick to the facts.",
-"books": []
+"books": [
+{
+"slug": "the-frame-holds",
+"title": "The Frame Holds"
+},
+{
+"slug": "standard-sets-floor",
+"title": "Standard Sets Floor"
+},
+{
+"slug": "hold-without-force",
+"title": "Hold Without Force"
+}
+]
 },
 {
 "id": "how-to-stop-being-intimidated",
@@ -542,6 +955,14 @@
 "term": "social anxiety",
 "a": "Focus on what the other person needs, not how they see you. Breathe out slowly and speak at your own pace.",
 "books": [
+{
+"slug": "the-unmoved-stand",
+"title": "The Unmoved Stand"
+},
+{
+"slug": "quiet-power-decade",
+"title": "Quiet Power Decade"
+},
 {
 "slug": "walk-through-heat",
 "title": "Walk Through Heat"
@@ -559,12 +980,12 @@
 "title": "Grief Is Job"
 },
 {
-"slug": "no-self-pity",
-"title": "No Self Pity"
+"slug": "the-iron-body",
+"title": "The Iron Body"
 },
 {
-"slug": "the-final-armor",
-"title": "The Final Armor"
+"slug": "no-self-pity",
+"title": "No Self Pity"
 }
 ]
 },
@@ -573,14 +994,40 @@
 "q": "How do I stop caring what people think?",
 "term": "need for approval",
 "a": "You will still notice opinions. Decide whose opinion counts and act on your own values.",
-"books": []
+"books": [
+{
+"slug": "burn-the-excuse",
+"title": "Burn The Excuse"
+},
+{
+"slug": "the-velocity-tax",
+"title": "The Velocity Tax"
+},
+{
+"slug": "the-endless-engine",
+"title": "The Endless Engine"
+}
+]
 },
 {
 "id": "how-to-stop-seeking-approval",
 "q": "How do I stop seeking approval?",
 "term": "external validation",
 "a": "Before asking what others think, write your own answer first.",
-"books": []
+"books": [
+{
+"slug": "the-earned-voice",
+"title": "The Earned Voice"
+},
+{
+"slug": "stop-performing-power",
+"title": "Stop Performing Power"
+},
+{
+"slug": "hold-the-floor",
+"title": "Hold The Floor"
+}
+]
 },
 {
 "id": "how-to-stop-people-pleasing",
@@ -589,8 +1036,16 @@
 "a": "Delay your yes, treat resentment as a warning sign and practice small honest noes.",
 "books": [
 {
-"slug": "walk-through-heat",
-"title": "Walk Through Heat"
+"slug": "no-negotiating-fear",
+"title": "No Negotiating Fear"
+},
+{
+"slug": "the-unmoved-stand",
+"title": "The Unmoved Stand"
+},
+{
+"slug": "the-quiet-operator-two",
+"title": "The Quiet Operator Two"
 }
 ]
 },
@@ -605,12 +1060,12 @@
 "title": "Pain Is Weapon"
 },
 {
-"slug": "the-iron-identity",
-"title": "The Iron Identity"
+"slug": "stop-avoiding-hit",
+"title": "Stop Avoiding Hit"
 },
 {
-"slug": "stand-in-hit",
-"title": "Stand In Hit"
+"slug": "the-iron-identity",
+"title": "The Iron Identity"
 }
 ]
 },
@@ -621,12 +1076,16 @@
 "a": "Name the worst realistic outcome, limit what you stake, then take the step.",
 "books": [
 {
-"slug": "the-steady-loss",
-"title": "The Steady Loss"
+"slug": "train-the-fear",
+"title": "Train The Fear"
 },
 {
-"slug": "stand-in-hit",
-"title": "Stand In Hit"
+"slug": "stop-avoiding-hit",
+"title": "Stop Avoiding Hit"
+},
+{
+"slug": "the-real-armor",
+"title": "The Real Armor"
 }
 ]
 },
@@ -635,21 +1094,60 @@
 "q": "How do I trust yourself?",
 "term": "self-trust",
 "a": "Make small promises to yourself and keep them. Trust is built the same way it is with anyone.",
-"books": []
+"books": [
+{
+"slug": "quit-is-verb",
+"title": "Quit Is Verb"
+},
+{
+"slug": "compound-the-motion",
+"title": "Compound The Motion"
+},
+{
+"slug": "doubt-becomes-static",
+"title": "Doubt Becomes Static"
+}
+]
 },
 {
 "id": "rebuilding-confidence-after-failure",
 "q": "Rebuilding confidence after failure",
 "term": "self-efficacy recovery",
 "a": "Write what you learned, pick a task you can win this week and build from there.",
-"books": []
+"books": [
+{
+"slug": "rebuild-in-silence",
+"title": "Rebuild In Silence"
+},
+{
+"slug": "no-loud-comebacks",
+"title": "No Loud Comebacks"
+},
+{
+"slug": "the-revenge-volume",
+"title": "The Revenge Volume"
+}
+]
 },
 {
 "id": "self-confidence-training-book",
 "q": "What is a good self confidence training book?",
 "term": "self-efficacy training",
 "a": "Choose one that asks you to practice. The books below are built around doing.",
-"books": []
+"books": [
+{
+"slug": "stop-asking-permission",
+"title": "Stop Asking Permission"
+},
+{
+"slug": "stop-performing-power",
+"title": "Stop Performing Power"
+},
+{
+"slug": "pay-the-presence",
+"title": "Pay The Presence"
+}
+]
 }
 ]
 },
@@ -662,49 +1160,140 @@
 "q": "90 day energy reset",
 "term": "sleep and recovery",
 "a": "Regular wake time, daylight, movement, steady meals and a wind-down hour. See a doctor if tiredness does not lift.",
-"books": []
+"books": [
+{
+"slug": "stop-renting-energy",
+"title": "Stop Renting Energy"
+},
+{
+"slug": "train-the-vagus",
+"title": "Train The Vagus"
+},
+{
+"slug": "build-the-battery",
+"title": "Build The Battery"
+}
+]
 },
 {
 "id": "burnout-book-for-men",
 "q": "What is a good burnout book for men?",
 "term": "occupational burnout",
 "a": "Burnout is exhaustion, distance from the work and feeling ineffective. The books below deal with load, limits and recovery.",
-"books": []
+"books": [
+{
+"slug": "the-energy-audit",
+"title": "The Energy Audit"
+},
+{
+"slug": "stop-chronic-cortisol",
+"title": "Stop Chronic Cortisol"
+},
+{
+"slug": "day-off-doctrine",
+"title": "Day Off Doctrine"
+}
+]
 },
 {
 "id": "burnout-recovery-plan",
 "q": "Burnout recovery plan",
 "term": "burnout recovery",
 "a": "Cut or hand off some load, protect sleep, take real breaks and tell someone. See a professional if you feel hopeless.",
-"books": []
+"books": [
+{
+"slug": "stop-renting-energy",
+"title": "Stop Renting Energy"
+},
+{
+"slug": "the-anxiety-reset",
+"title": "The Anxiety Reset"
+},
+{
+"slug": "build-the-battery",
+"title": "Build The Battery"
+}
+]
 },
 {
 "id": "how-to-calm-your-nervous-system",
 "q": "How do I calm your nervous system?",
 "term": "down-regulation of the stress response",
 "a": "Breathe out longer than you breathe in for a few minutes, unclench your jaw and shoulders and take a slow walk.",
-"books": []
+"books": [
+{
+"slug": "the-nervous-system-blueprint",
+"title": "The Nervous System Blueprint"
+},
+{
+"slug": "the-calm-operator",
+"title": "The Calm Operator"
+},
+{
+"slug": "the-recovery-protocol",
+"title": "The Recovery Protocol"
+}
+]
 },
 {
 "id": "how-to-clear-your-head",
 "q": "How do I clear your head?",
 "term": "cognitive offloading",
 "a": "Write everything down, pick the next action and get outside for ten minutes without your phone.",
-"books": []
+"books": [
+{
+"slug": "clear-the-static",
+"title": "Clear The Static"
+},
+{
+"slug": "dopamine-on-lease",
+"title": "Dopamine On Lease"
+},
+{
+"slug": "the-mental-static",
+"title": "The Mental Static"
+}
+]
 },
 {
 "id": "how-to-fix-your-sleep-schedule",
 "q": "How do I fix your sleep schedule?",
 "term": "circadian rhythm",
 "a": "Hold one wake time every day, get morning light, cut late caffeine and keep the bed for sleep.",
-"books": []
+"books": [
+{
+"slug": "no-wired-days",
+"title": "No Wired Days"
+},
+{
+"slug": "train-the-vagus",
+"title": "Train The Vagus"
+},
+{
+"slug": "rest-is-work",
+"title": "Rest Is Work"
+}
+]
 },
 {
 "id": "how-to-have-more-energy",
 "q": "How do I have more energy?",
 "term": "fatigue management",
 "a": "Check sleep, movement, food and water first. Lasting fatigue needs a medical check.",
-"books": []
+"books": [
+{
+"slug": "the-nervous-system-blueprint",
+"title": "The Nervous System Blueprint"
+},
+{
+"slug": "no-backup-nervous",
+"title": "No Backup Nervous"
+},
+{
+"slug": "the-recovery-protocol",
+"title": "The Recovery Protocol"
+}
+]
 },
 {
 "id": "how-to-handle-pressure",
@@ -713,16 +1302,16 @@
 "a": "Slow your breathing, shrink your attention to the next step and rehearse hard moments beforehand.",
 "books": [
 {
+"slug": "forge-the-armor",
+"title": "Forge The Armor"
+},
+{
+"slug": "hold-the-line-two",
+"title": "Hold The Line Two"
+},
+{
 "slug": "build-the-floor-two",
 "title": "Build The Floor Two"
-},
-{
-"slug": "walk-through-grief",
-"title": "Walk Through Grief"
-},
-{
-"slug": "the-warrior-decade",
-"title": "The Warrior Decade"
 }
 ]
 },
@@ -731,49 +1320,140 @@
 "q": "How do I handle stress at work?",
 "term": "occupational stress",
 "a": "List what you control, raise the workload early with facts and have a clear end to the day.",
-"books": []
+"books": [
+{
+"slug": "the-battery-identity",
+"title": "The Battery Identity"
+},
+{
+"slug": "calm-under-load",
+"title": "Calm Under Load"
+},
+{
+"slug": "no-adrenaline-loop",
+"title": "No Adrenaline Loop"
+}
+]
 },
 {
 "id": "how-to-lower-anxiety-naturally",
 "q": "How do I lower anxiety naturally?",
 "term": "anxiety self-management",
 "a": "Exercise, sleep, less caffeine and slow breathing help many people. Anxiety that disrupts life deserves professional care.",
-"books": []
+"books": [
+{
+"slug": "the-sleep-fix",
+"title": "The Sleep Fix"
+},
+{
+"slug": "capacity-over-output",
+"title": "Capacity Over Output"
+},
+{
+"slug": "stop-energy-theft",
+"title": "Stop Energy Theft"
+}
+]
 },
 {
 "id": "how-to-recover-from-burnout",
 "q": "How do I recover from burnout?",
 "term": "burnout recovery",
 "a": "Rest alone is often not enough; change what drained you. Reduce load, restore sleep and get support.",
-"books": []
+"books": [
+{
+"slug": "cold-plunge-lie",
+"title": "Cold Plunge Lie"
+},
+{
+"slug": "the-sleep-fix",
+"title": "The Sleep Fix"
+},
+{
+"slug": "pour-the-slab",
+"title": "Pour The Slab"
+}
+]
 },
 {
 "id": "how-to-reduce-stress-naturally",
 "q": "How do I reduce stress naturally?",
 "term": "stress management",
 "a": "Movement, time outdoors, talking to someone and finishing one open task all help lower the load.",
-"books": []
+"books": [
+{
+"slug": "sleep-or-die",
+"title": "Sleep Or Die"
+},
+{
+"slug": "burnout-is-math",
+"title": "Burnout Is Math"
+},
+{
+"slug": "sleep-is-sacred",
+"title": "Sleep Is Sacred"
+}
+]
 },
 {
 "id": "how-to-relax-your-body",
 "q": "How do I relax your body?",
 "term": "progressive muscle relaxation",
 "a": "Tense one muscle group for five seconds, release, and move from feet to face.",
-"books": []
+"books": [
+{
+"slug": "cold-plunge-lie",
+"title": "Cold Plunge Lie"
+},
+{
+"slug": "regulate-then-perform",
+"title": "Regulate Then Perform"
+},
+{
+"slug": "pour-the-slab",
+"title": "Pour The Slab"
+}
+]
 },
 {
 "id": "how-to-reset-your-nervous-system",
 "q": "How do I reset your nervous system?",
 "term": "autonomic regulation",
 "a": "There is no off switch, but long exhales, sleep, movement and safe company help the body settle.",
-"books": []
+"books": [
+{
+"slug": "sleep-or-die",
+"title": "Sleep Or Die"
+},
+{
+"slug": "the-energy-audit",
+"title": "The Energy Audit"
+},
+{
+"slug": "sleep-is-sacred",
+"title": "Sleep Is Sacred"
+}
+]
 },
 {
 "id": "how-to-sleep-better",
 "q": "How do I sleep better?",
 "term": "sleep hygiene",
 "a": "Cool dark room, fixed wake time, no screens in bed. If you lie awake, get up briefly. Ask a doctor about CBT-I for long insomnia.",
-"books": []
+"books": [
+{
+"slug": "the-battery-identity",
+"title": "The Battery Identity"
+},
+{
+"slug": "no-backup-nervous",
+"title": "No Backup Nervous"
+},
+{
+"slug": "no-adrenaline-loop",
+"title": "No Adrenaline Loop"
+}
+]
 },
 {
 "id": "how-to-stay-calm-under-pressure",
@@ -800,35 +1480,100 @@
 "q": "How do I stop being on edge?",
 "term": "hypervigilance",
 "a": "Reduce stimulants, give yourself quiet blocks and move daily. If it follows trauma, see a trauma-trained therapist.",
-"books": []
+"books": [
+{
+"slug": "recovery-is-required",
+"title": "Recovery Is Required"
+},
+{
+"slug": "capacity-over-output",
+"title": "Capacity Over Output"
+},
+{
+"slug": "anxiety-is-signal",
+"title": "Anxiety Is Signal"
+}
+]
 },
 {
 "id": "how-to-stop-feeling-exhausted",
 "q": "How do I stop feeling exhausted?",
 "term": "chronic fatigue",
 "a": "Track when it happens for a week and take that to a doctor, especially if rest does not help.",
-"books": []
+"books": [
+{
+"slug": "recovery-is-required",
+"title": "Recovery Is Required"
+},
+{
+"slug": "no-wired-days",
+"title": "No Wired Days"
+},
+{
+"slug": "anxiety-is-signal",
+"title": "Anxiety Is Signal"
+}
+]
 },
 {
 "id": "how-to-stop-feeling-wired-and-tired",
 "q": "How do I stop feeling wired and tired?",
 "term": "hyperarousal",
 "a": "Cut late caffeine and alcohol, dim lights at night and wind down slowly before bed.",
-"books": []
+"books": [
+{
+"slug": "the-anxiety-reset",
+"title": "The Anxiety Reset"
+},
+{
+"slug": "stop-chronic-cortisol",
+"title": "Stop Chronic Cortisol"
+},
+{
+"slug": "energy-as-identity",
+"title": "Energy As Identity"
+}
+]
 },
 {
 "id": "stress-relief-for-men",
 "q": "Stress relief for men",
 "term": "stress management",
 "a": "Exercise, a project with your hands and saying out loud what is going on to someone you trust.",
-"books": []
+"books": [
+{
+"slug": "the-calm-operator",
+"title": "The Calm Operator"
+},
+{
+"slug": "regulate-then-perform",
+"title": "Regulate Then Perform"
+},
+{
+"slug": "decode-the-body",
+"title": "Decode The Body"
+}
+]
 },
 {
 "id": "why-am-i-always-tired",
 "q": "Why am I always tired?",
 "term": "fatigue",
 "a": "Common causes include short sleep, stress, low mood, sleep apnea, anemia and thyroid trouble. A doctor can test for them.",
-"books": []
+"books": [
+{
+"slug": "burnout-is-math",
+"title": "Burnout Is Math"
+},
+{
+"slug": "calm-under-load",
+"title": "Calm Under Load"
+},
+{
+"slug": "the-untired-operator",
+"title": "The Untired Operator"
+}
+]
 }
 ]
 },
@@ -841,21 +1586,60 @@
 "q": "90 day mindset reset",
 "term": "cognitive restructuring",
 "a": "Each day catch one unhelpful thought, check the evidence and write a fairer one.",
-"books": []
+"books": [
+{
+"slug": "the-attention-tax",
+"title": "The Attention Tax"
+},
+{
+"slug": "the-inner-frame",
+"title": "The Inner Frame"
+},
+{
+"slug": "stop-renting-attention",
+"title": "Stop Renting Attention"
+}
+]
 },
 {
 "id": "90-day-mental-toughness-plan",
 "q": "90 day mental toughness plan",
 "term": "resilience training",
 "a": "Add one controlled challenge a day, such as a hard workout or a hard conversation, and recover properly.",
-"books": []
+"books": [
+{
+"slug": "become-the-force",
+"title": "Become The Force"
+},
+{
+"slug": "the-daily-restart",
+"title": "The Daily Restart"
+},
+{
+"slug": "no-bench-days",
+"title": "No Bench Days"
+}
+]
 },
 {
 "id": "how-to-be-mentally-strong",
 "q": "How do I be mentally strong?",
 "term": "psychological resilience",
 "a": "Accept what you cannot change, act on what you can and ask for help when you need it.",
-"books": []
+"books": [
+{
+"slug": "cut-the-noise",
+"title": "Cut The Noise"
+},
+{
+"slug": "the-47-tabs",
+"title": "The 47 Tabs"
+},
+{
+"slug": "reclaim-the-morning",
+"title": "Reclaim The Morning"
+}
+]
 },
 {
 "id": "how-to-be-mentally-tough",
@@ -868,12 +1652,12 @@
 "title": "Rejected Rebuild Manual"
 },
 {
-"slug": "take-the-loss",
-"title": "Take The Loss"
+"slug": "hold-the-line-two",
+"title": "Hold The Line Two"
 },
 {
-"slug": "walk-through-grief",
-"title": "Walk Through Grief"
+"slug": "take-the-loss",
+"title": "Take The Loss"
 }
 ]
 },
@@ -882,7 +1666,20 @@
 "q": "How do I build mental toughness?",
 "term": "resilience",
 "a": "Train in steps: do hard things, review them calmly and raise the challenge.",
-"books": []
+"books": [
+{
+"slug": "move-or-moved",
+"title": "Move Or Moved"
+},
+{
+"slug": "the-velocity-tax",
+"title": "The Velocity Tax"
+},
+{
+"slug": "quit-is-optional",
+"title": "Quit Is Optional"
+}
+]
 },
 {
 "id": "how-to-build-inner-strength",
@@ -909,126 +1706,360 @@
 "q": "How do I change your mindset?",
 "term": "cognitive reframing",
 "a": "Change what you do daily; beliefs follow evidence. Ask what the next step is instead of arguing with yourself.",
-"books": []
+"books": [
+{
+"slug": "the-mind-reset-blueprint",
+"title": "The Mind Reset Blueprint"
+},
+{
+"slug": "kill-the-loop",
+"title": "Kill The Loop"
+},
+{
+"slug": "drop-the-spiral",
+"title": "Drop The Spiral"
+}
+]
 },
 {
 "id": "how-to-control-your-thoughts",
 "q": "How do I control your thoughts?",
 "term": "metacognition",
 "a": "You do not choose which thoughts appear. You can choose which ones to act on and bring attention back.",
-"books": []
+"books": [
+{
+"slug": "rewire-the-story",
+"title": "Rewire The Story"
+},
+{
+"slug": "the-loudest-room",
+"title": "The Loudest Room"
+},
+{
+"slug": "quiet-cognitive-floor",
+"title": "Quiet Cognitive Floor"
+}
+]
 },
 {
 "id": "how-to-quiet-your-mind",
 "q": "How do I quiet your mind?",
 "term": "mindfulness",
 "a": "Put attention on your breathing or a physical task, and return each time it wanders.",
-"books": []
+"books": [
+{
+"slug": "stop-overthinking-now",
+"title": "Stop Overthinking Now"
+},
+{
+"slug": "the-voice-is-lying",
+"title": "The Voice Is Lying"
+},
+{
+"slug": "catch-the-lie",
+"title": "Catch The Lie"
+}
+]
 },
 {
 "id": "how-to-stop-catastrophizing",
 "q": "How do I stop catastrophizing?",
 "term": "catastrophizing, a cognitive distortion",
 "a": "Ask what is most likely, not what is worst, and what you would do either way.",
-"books": []
+"books": [
+{
+"slug": "the-two-am-spiral",
+"title": "The Two AM Spiral"
+},
+{
+"slug": "own-the-mood",
+"title": "Own The Mood"
+},
+{
+"slug": "anxiety-is-math",
+"title": "Anxiety Is Math"
+}
+]
 },
 {
 "id": "how-to-stop-negative-thoughts",
 "q": "How do I stop negative thoughts?",
 "term": "negative automatic thoughts",
 "a": "Write the thought, weigh the evidence for and against and state it more accurately. CBT teaches this.",
-"books": []
+"books": [
+{
+"slug": "the-voice-is-lying",
+"title": "The Voice Is Lying"
+},
+{
+"slug": "own-the-mood",
+"title": "Own The Mood"
+},
+{
+"slug": "replace-the-loop",
+"title": "Replace The Loop"
+}
+]
 },
 {
 "id": "how-to-stop-overthinking",
 "q": "How do I stop overthinking?",
 "term": "rumination",
 "a": "Set a time to think it through, write the options, choose a next step and then move your body.",
-"books": []
+"books": [
+{
+"slug": "the-mind-reset-blueprint",
+"title": "The Mind Reset Blueprint"
+},
+{
+"slug": "the-phone-hostage",
+"title": "The Phone Hostage"
+},
+{
+"slug": "drop-the-spiral",
+"title": "Drop The Spiral"
+}
+]
 },
 {
 "id": "how-to-stop-racing-thoughts-at-night",
 "q": "How do I stop racing thoughts at night?",
 "term": "pre-sleep cognitive arousal",
 "a": "Keep paper by the bed, write it all down and get up briefly if the loop will not quit.",
-"books": []
+"books": [
+{
+"slug": "the-two-am-spiral",
+"title": "The Two AM Spiral"
+},
+{
+"slug": "kill-the-loop",
+"title": "Kill The Loop"
+},
+{
+"slug": "anxiety-is-math",
+"title": "Anxiety Is Math"
+}
+]
 },
 {
 "id": "how-to-stop-ruminating",
 "q": "How do I stop ruminating?",
 "term": "rumination",
 "a": "Notice the loop, ask whether it is producing a decision, and if not switch to a task that needs your hands.",
-"books": []
+"books": [
+{
+"slug": "the-attention-tax",
+"title": "The Attention Tax"
+},
+{
+"slug": "cut-the-noise",
+"title": "Cut The Noise"
+},
+{
+"slug": "stop-renting-attention",
+"title": "Stop Renting Attention"
+}
+]
 },
 {
 "id": "how-to-stop-worrying",
 "q": "How do I stop worrying?",
 "term": "generalized worry",
 "a": "Separate worries you can act on from ones you do not control. Act on the first; give the rest a short worry time.",
-"books": []
+"books": [
+{
+"slug": "rewire-the-story",
+"title": "Rewire The Story"
+},
+{
+"slug": "fire-the-committee",
+"title": "Fire The Committee"
+},
+{
+"slug": "quiet-cognitive-floor",
+"title": "Quiet Cognitive Floor"
+}
+]
 },
 {
 "id": "how-to-stop-self-sabotage",
 "q": "How do I stop self sabotage?",
 "term": "self-handicapping",
 "a": "Spot when it happens, often near success, and plan your response before that point.",
-"books": []
+"books": [
+{
+"slug": "fire-the-committee",
+"title": "Fire The Committee"
+},
+{
+"slug": "the-inner-frame",
+"title": "The Inner Frame"
+},
+{
+"slug": "the-loop-detector",
+"title": "The Loop Detector"
+}
+]
 },
 {
 "id": "how-to-stop-feeling-like-a-failure",
 "q": "How do I stop feeling like a failure?",
 "term": "negative self-evaluation",
 "a": "A failed attempt is an event, not an identity. If the feeling is constant or you think of self-harm, call or text 988 in the US.",
-"books": []
+"books": [
+{
+"slug": "no-one-coming",
+"title": "No One Coming"
+},
+{
+"slug": "forgive-no-tab",
+"title": "Forgive No Tab"
+},
+{
+"slug": "the-lonely-build",
+"title": "The Lonely Build"
+}
+]
 },
 {
 "id": "mental-clarity-habits",
 "q": "Mental clarity habits",
 "term": "cognitive clarity",
 "a": "Sleep, one notebook, fewer inputs and a daily quiet block.",
-"books": []
+"books": [
+{
+"slug": "stop-the-replay",
+"title": "Stop The Replay"
+},
+{
+"slug": "the-loudest-room",
+"title": "The Loudest Room"
+},
+{
+"slug": "run-the-mind",
+"title": "Run The Mind"
+}
+]
 },
 {
 "id": "mental-reset-plan",
 "q": "Mental reset plan",
 "term": "psychological reset",
 "a": "Cut noise for a week, restore sleep, write what matters and restart with three priorities.",
-"books": []
+"books": [
+{
+"slug": "clear-the-static",
+"title": "Clear The Static"
+},
+{
+"slug": "stop-the-replay",
+"title": "Stop The Replay"
+},
+{
+"slug": "the-mental-static",
+"title": "The Mental Static"
+}
+]
 },
 {
 "id": "mental-toughness-for-men",
 "q": "Mental toughness for men",
 "term": "resilience",
 "a": "Toughness includes asking for help. Train discipline, recovery and honest talk.",
-"books": []
+"books": [
+{
+"slug": "pain-cap-lie",
+"title": "Pain Cap Lie"
+},
+{
+"slug": "move-or-moved",
+"title": "Move Or Moved"
+},
+{
+"slug": "lap-the-quitters",
+"title": "Lap The Quitters"
+}
+]
 },
 {
 "id": "mental-toughness-habits",
 "q": "Mental toughness habits",
 "term": "resilience habits",
 "a": "Daily training, honest review, a fixed bedtime and keeping promises.",
-"books": []
+"books": [
+{
+"slug": "the-5am-tax",
+"title": "The 5AM Tax"
+},
+{
+"slug": "the-receipt-drawer",
+"title": "The Receipt Drawer"
+},
+{
+"slug": "hard-things-first",
+"title": "Hard Things First"
+}
+]
 },
 {
 "id": "mind-management-book",
 "q": "What is a good mind management book?",
 "term": "metacognition",
 "a": "The books below deal with thought loops, inner criticism and directing attention.",
-"books": []
+"books": [
+{
+"slug": "train-the-thought",
+"title": "Train The Thought"
+},
+{
+"slug": "the-47-tabs",
+"title": "The 47 Tabs"
+},
+{
+"slug": "stop-auditing-yourself",
+"title": "Stop Auditing Yourself"
+}
+]
 },
 {
 "id": "overthinking-book-for-men",
 "q": "What is a good overthinking book for men?",
 "term": "rumination",
 "a": "Choose one with actions that break the loop. The books below are written for that.",
-"books": []
+"books": [
+{
+"slug": "stop-overthinking-now",
+"title": "Stop Overthinking Now"
+},
+{
+"slug": "train-the-thought",
+"title": "Train The Thought"
+},
+{
+"slug": "catch-the-lie",
+"title": "Catch The Lie"
+}
+]
 },
 {
 "id": "self-talk-for-men",
 "q": "Self talk for men",
 "term": "internal dialogue",
 "a": "Speak to yourself as you would to a teammate: direct, honest and on your side.",
-"books": []
+"books": [
+{
+"slug": "the-phone-hostage",
+"title": "The Phone Hostage"
+},
+{
+"slug": "dopamine-on-lease",
+"title": "Dopamine On Lease"
+},
+{
+"slug": "the-midnight-edit",
+"title": "The Midnight Edit"
+}
+]
 },
 {
 "id": "stoic-habits-for-men",
@@ -1037,16 +2068,16 @@
 "a": "Sort each problem into what you control and what you do not, and put effort into the first.",
 "books": [
 {
+"slug": "absorb-the-blow",
+"title": "Absorb The Blow"
+},
+{
 "slug": "the-warrior-standard",
 "title": "The Warrior Standard"
 },
 {
 "slug": "the-rebuild-manual",
 "title": "The Rebuild Manual"
-},
-{
-"slug": "hold-in-loss",
-"title": "Hold In Loss"
 }
 ]
 },
@@ -1075,21 +2106,60 @@
 "q": "What is a good grit and determination book?",
 "term": "grit, passion plus perseverance",
 "a": "The books below are about staying with a long goal.",
-"books": []
+"books": [
+{
+"slug": "compound-the-motion",
+"title": "Compound The Motion"
+},
+{
+"slug": "the-loud-results",
+"title": "The Loud Results"
+},
+{
+"slug": "move-when-hurt",
+"title": "Move When Hurt"
+}
+]
 },
 {
 "id": "how-to-build-grit",
 "q": "How do I build grit?",
 "term": "perseverance",
 "a": "Pick a goal you care about, practice where you are weak and keep showing up.",
-"books": []
+"books": [
+{
+"slug": "the-first-step-daily",
+"title": "The First Step Daily"
+},
+{
+"slug": "action-before-mood",
+"title": "Action Before Mood"
+},
+{
+"slug": "run-through-walls",
+"title": "Run Through Walls"
+}
+]
 },
 {
 "id": "resilience-training-book",
 "q": "What is a good resilience training book?",
 "term": "resilience",
 "a": "The books below give drills for setbacks and pressure.",
-"books": []
+"books": [
+{
+"slug": "smaller-line-story",
+"title": "Smaller Line Story"
+},
+{
+"slug": "the-loud-results",
+"title": "The Loud Results"
+},
+{
+"slug": "no-limit-recognized",
+"title": "No Limit Recognized"
+}
+]
 }
 ]
 },
@@ -1102,14 +2172,40 @@
 "q": "Comeback story self help",
 "term": "recovery narrative",
 "a": "The books below are for rebuilding after things went wrong.",
-"books": []
+"books": [
+{
+"slug": "the-empty-wallet",
+"title": "The Empty Wallet"
+},
+{
+"slug": "restart-without-sympathy",
+"title": "Restart Without Sympathy"
+},
+{
+"slug": "restart-the-money",
+"title": "Restart The Money"
+}
+]
 },
 {
 "id": "getting-back-on-your-feet",
 "q": "Getting back on your feet",
 "term": "recovery",
 "a": "Stabilize sleep, food, money and housing first, then set one goal for the month.",
-"books": []
+"books": [
+{
+"slug": "the-hard-reset",
+"title": "The Hard Reset"
+},
+{
+"slug": "restart-without-sympathy",
+"title": "Restart Without Sympathy"
+},
+{
+"slug": "no-apology-tour",
+"title": "No Apology Tour"
+}
+]
 },
 {
 "id": "how-to-bounce-back-after-losing-everything",
@@ -1118,8 +2214,16 @@
 "a": "Secure the basics, tell someone, list what you still have and take one step a day. US help lines: 211 and 988.",
 "books": [
 {
+"slug": "the-comeback-blueprint",
+"title": "The Comeback Blueprint"
+},
+{
 "slug": "burn-the-receipts",
 "title": "Burn The Receipts"
+},
+{
+"slug": "take-the-hit",
+"title": "Take The Hit"
 }
 ]
 },
@@ -1128,70 +2232,200 @@
 "q": "How do I handle setbacks?",
 "term": "adaptive coping",
 "a": "Pause, separate facts from story, find the lesson and choose the next action.",
-"books": []
+"books": [
+{
+"slug": "stack-the-wins",
+"title": "Stack The Wins"
+},
+{
+"slug": "ignore-the-limits",
+"title": "Ignore The Limits"
+},
+{
+"slug": "stop-is-choice",
+"title": "Stop Is Choice"
+}
+]
 },
 {
 "id": "how-to-keep-going-when-it-gets-hard",
 "q": "How do I keep going when it gets hard?",
 "term": "perseverance",
 "a": "Shrink the horizon to today and get support.",
-"books": []
+"books": [
+{
+"slug": "momentum-math",
+"title": "Momentum Math"
+},
+{
+"slug": "refuse-the-quit",
+"title": "Refuse The Quit"
+},
+{
+"slug": "the-motion-habit",
+"title": "The Motion Habit"
+}
+]
 },
 {
 "id": "how-to-move-on-from-the-past",
 "q": "How do I move on from the past?",
 "term": "acceptance",
 "a": "Acknowledge what happened, take what it taught and put your effort into today. A therapist helps with trauma and grief.",
-"books": []
+"books": [
+{
+"slug": "the-first-move",
+"title": "The First Move"
+},
+{
+"slug": "no-loud-comebacks",
+"title": "No Loud Comebacks"
+},
+{
+"slug": "pay-the-tax",
+"title": "Pay The Tax"
+}
+]
 },
 {
 "id": "how-to-never-give-up",
 "q": "How do I never give up?",
 "term": "persistence",
 "a": "Change tactics freely and keep the aim. Rest is not quitting.",
-"books": []
+"books": [
+{
+"slug": "the-unstoppable-blueprint",
+"title": "The Unstoppable Blueprint"
+},
+{
+"slug": "stack-the-wins",
+"title": "Stack The Wins"
+},
+{
+"slug": "small-reps-loud",
+"title": "Small Reps Loud"
+}
+]
 },
 {
 "id": "how-to-push-through-hard-times",
 "q": "How do I push through hard times?",
 "term": "coping",
 "a": "Keep a basic routine, accept help and count small wins.",
-"books": []
+"books": [
+{
+"slug": "burn-the-excuse",
+"title": "Burn The Excuse"
+},
+{
+"slug": "no-stop-days",
+"title": "No Stop Days"
+},
+{
+"slug": "the-endless-engine",
+"title": "The Endless Engine"
+}
+]
 },
 {
 "id": "how-to-rebuild-your-life",
 "q": "How do I rebuild your life?",
 "term": "life reconstruction",
 "a": "Start with health and money, then work, then relationships, one move at a time.",
-"books": []
+"books": [
+{
+"slug": "rock-bottom-floor",
+"title": "Rock Bottom Floor"
+},
+{
+"slug": "the-restart-protocol",
+"title": "The Restart Protocol"
+},
+{
+"slug": "no-heros-welcome",
+"title": "No Heroes Welcome"
+}
+]
 },
 {
 "id": "how-to-recover-from-failure",
 "q": "How do I recover from failure?",
 "term": "learning from failure",
 "a": "Feel it, review it without insults and try again with one change.",
-"books": []
+"books": [
+{
+"slug": "failure-math",
+"title": "Failure Math"
+},
+{
+"slug": "the-first-move",
+"title": "The First Move"
+},
+{
+"slug": "day-thirty-truth",
+"title": "Day Thirty Truth"
+}
+]
 },
 {
 "id": "how-to-recover-from-rock-bottom",
 "q": "How do I recover from rock bottom?",
 "term": "crisis recovery",
 "a": "Ask for help first. Then secure the next day, and the next. In a US crisis, call or text 988.",
-"books": []
+"books": [
+{
+"slug": "failure-math",
+"title": "Failure Math"
+},
+{
+"slug": "own-the-wreckage",
+"title": "Own The Wreckage"
+},
+{
+"slug": "day-thirty-truth",
+"title": "Day Thirty Truth"
+}
+]
 },
 {
 "id": "how-to-start-again-with-nothing",
 "q": "How do I start again with nothing?",
 "term": "rebuilding from zero",
 "a": "Find steady income, keep costs low and build one skill people pay for.",
-"books": []
+"books": [
+{
+"slug": "rock-bottom-floor",
+"title": "Rock Bottom Floor"
+},
+{
+"slug": "the-empty-wallet",
+"title": "The Empty Wallet"
+},
+{
+"slug": "no-heros-welcome",
+"title": "No Heroes Welcome"
+}
+]
 },
 {
 "id": "how-to-start-over-in-life",
 "q": "How do I start over in life?",
 "term": "life transition",
 "a": "Decide what you are leaving, what you keep and the first step this week.",
-"books": []
+"books": [
+{
+"slug": "the-comeback-blueprint",
+"title": "The Comeback Blueprint"
+},
+{
+"slug": "the-quiet-return",
+"title": "The Quiet Return"
+},
+{
+"slug": "take-the-hit",
+"title": "Take The Hit"
+}
+]
 },
 {
 "id": "how-to-stay-motivated",
@@ -1200,8 +2434,16 @@
 "a": "Motivation comes and goes. Track progress and rely on a schedule.",
 "books": [
 {
-"slug": "the-boring-quarter",
-"title": "The Boring Quarter"
+"slug": "crushing-soft-habits",
+"title": "Crushing Soft Habits"
+},
+{
+"slug": "quit-negotiating-with-yourself",
+"title": "Quit Negotiating With Yourself"
+},
+{
+"slug": "the-quiet-grind",
+"title": "The Quiet Grind"
 }
 ]
 },
@@ -1210,7 +2452,20 @@
 "q": "How do I stay strong in tough times?",
 "term": "resilience",
 "a": "Sleep, move, talk to people and focus on today.",
-"books": []
+"books": [
+{
+"slug": "become-the-force",
+"title": "Become The Force"
+},
+{
+"slug": "smaller-line-story",
+"title": "Smaller Line Story"
+},
+{
+"slug": "no-bench-days",
+"title": "No Bench Days"
+}
+]
 },
 {
 "id": "life-after-divorce-for-men",
@@ -1219,8 +2474,36 @@
 "a": "Look after your health, keep showing up for your children, get legal advice on money and do not isolate.",
 "books": [
 {
+"slug": "no-one-coming",
+"title": "No One Coming"
+},
+{
 "slug": "burn-the-receipts",
 "title": "Burn The Receipts"
+},
+{
+"slug": "the-lonely-build",
+"title": "The Lonely Build"
+}
+]
+},
+{
+"id": "perseverance-book-for-men",
+"q": "What is a good perseverance book for men?",
+"term": "perseverance",
+"a": "The books below are about staying with it when progress is slow.",
+"books": [
+{
+"slug": "pain-cap-lie",
+"title": "Pain Cap Lie"
+},
+{
+"slug": "ignore-the-limits",
+"title": "Ignore The Limits"
+},
+{
+"slug": "lap-the-quitters",
+"title": "Lap The Quitters"
 }
 ]
 },
@@ -1229,35 +2512,100 @@
 "q": "Rebuilding after job loss",
 "term": "job loss recovery",
 "a": "File for any benefits, set job search hours, tell your network and keep a daily routine.",
-"books": []
+"books": [
+{
+"slug": "rebuild-in-silence",
+"title": "Rebuild In Silence"
+},
+{
+"slug": "borrow-then-build",
+"title": "Borrow Then Build"
+},
+{
+"slug": "the-revenge-volume",
+"title": "The Revenge Volume"
+}
+]
 },
 {
 "id": "recovering-from-bankruptcy",
 "q": "Recovering from bankruptcy",
 "term": "financial recovery",
 "a": "Keep a written budget, pay on time, save a small emergency fund and check your credit reports. A nonprofit credit counselor can help.",
-"books": []
+"books": [
+{
+"slug": "borrow-then-build",
+"title": "Borrow Then Build"
+},
+{
+"slug": "the-phoenix-tax",
+"title": "The Phoenix Tax"
+},
+{
+"slug": "restart-the-room",
+"title": "Restart The Room"
+}
+]
 },
 {
 "id": "second-chance-in-life",
 "q": "Second chance in life",
 "term": "renewal",
 "a": "It starts with owning what happened and doing the next right thing repeatedly.",
-"books": []
+"books": [
+{
+"slug": "lose-loud-once",
+"title": "Lose Loud Once"
+},
+{
+"slug": "the-hard-reset",
+"title": "The Hard Reset"
+},
+{
+"slug": "rebuild-the-voice",
+"title": "Rebuild The Voice"
+}
+]
 },
 {
 "id": "starting-over-at-40",
 "q": "Starting over at 40",
 "term": "midlife transition",
 "a": "You bring experience. Pick one direction, learn the missing skill and protect your finances while you shift.",
-"books": []
+"books": [
+{
+"slug": "the-restart-protocol",
+"title": "The Restart Protocol"
+},
+{
+"slug": "forgive-no-tab",
+"title": "Forgive No Tab"
+},
+{
+"slug": "the-receipts-return",
+"title": "The Receipts Return"
+}
+]
 },
 {
 "id": "90-day-life-reset",
 "q": "90 day life reset",
 "term": "behavior change",
 "a": "Choose three areas, one daily action each, and review every two weeks.",
-"books": []
+"books": [
+{
+"slug": "lose-loud-once",
+"title": "Lose Loud Once"
+},
+{
+"slug": "the-phoenix-tax",
+"title": "The Phoenix Tax"
+},
+{
+"slug": "rebuild-the-voice",
+"title": "Rebuild The Voice"
+}
+]
 },
 {
 "id": "how-to-stop-running-from-problems",
@@ -1266,16 +2614,16 @@
 "a": "Name the problem in writing and take the first step today.",
 "books": [
 {
+"slug": "betrayal-math",
+"title": "Betrayal Math"
+},
+{
+"slug": "the-iron-body",
+"title": "The Iron Body"
+},
+{
 "slug": "the-hard-recovery",
 "title": "The Hard Recovery"
-},
-{
-"slug": "build-back-iron",
-"title": "Build Back Iron"
-},
-{
-"slug": "lifetime-iron-frame",
-"title": "Lifetime Iron Frame"
 }
 ]
 },
@@ -1286,16 +2634,16 @@
 "a": "Do the avoided thing for five minutes and notice how the feeling changes.",
 "books": [
 {
+"slug": "train-the-fear",
+"title": "Train The Fear"
+},
+{
 "slug": "calm-under-threat",
 "title": "Calm Under Threat"
 },
 {
-"slug": "build-the-calm-two",
-"title": "Build The Calm Two"
-},
-{
-"slug": "the-steady-loss",
-"title": "The Steady Loss"
+"slug": "the-real-armor",
+"title": "The Real Armor"
 }
 ]
 },
@@ -1304,7 +2652,20 @@
 "q": "How do I stop settling?",
 "term": "personal standards",
 "a": "Write what you will no longer accept and one thing you will pursue instead.",
-"books": []
+"books": [
+{
+"slug": "the-daily-rep",
+"title": "The Daily Rep"
+},
+{
+"slug": "the-uncopyable-edge",
+"title": "The Uncopyable Edge"
+},
+{
+"slug": "elite-mornings-daily",
+"title": "Elite Mornings Daily"
+}
+]
 }
 ]
 },
@@ -1327,8 +2688,8 @@
 "title": "Build The Cathedral"
 },
 {
-"slug": "the-permanent-mark",
-"title": "The Permanent Mark"
+"slug": "compound-the-reps",
+"title": "Compound The Reps"
 }
 ]
 },
@@ -1339,8 +2700,16 @@
 "a": "Write your values, try actions that match them and keep what gives energy.",
 "books": [
 {
-"slug": "earn-the-decade",
-"title": "Earn The Decade"
+"slug": "build-the-legacy",
+"title": "Build The Legacy"
+},
+{
+"slug": "faith-in-work",
+"title": "Faith In Work"
+},
+{
+"slug": "the-honest-mission",
+"title": "The Honest Mission"
 }
 ]
 },
@@ -1351,8 +2720,16 @@
 "a": "That is common at turning points. Test small things instead of waiting for certainty. If mood stays low, see a professional.",
 "books": [
 {
-"slug": "earn-the-why",
-"title": "Earn The Why"
+"slug": "drift-is-enemy",
+"title": "Drift Is Enemy"
+},
+{
+"slug": "live-deliberately-daily",
+"title": "Live Deliberately Daily"
+},
+{
+"slug": "quiet-legacy-build",
+"title": "Quiet Legacy Build"
 }
 ]
 },
@@ -1363,12 +2740,16 @@
 "a": "Contribution, relationships and growth matter. Put time into each.",
 "books": [
 {
-"slug": "the-real-identity",
-"title": "The Real Identity"
+"slug": "the-drift-audit",
+"title": "The Drift Audit"
 },
 {
-"slug": "build-past-self",
-"title": "Build Past Self"
+"slug": "default-is-trap",
+"title": "Default Is Trap"
+},
+{
+"slug": "no-performative-purpose",
+"title": "No Performative Purpose"
 }
 ]
 },
@@ -1379,12 +2760,16 @@
 "a": "Look at what you keep returning to and run a one month experiment.",
 "books": [
 {
-"slug": "walk-your-calling",
-"title": "Walk Your Calling"
+"slug": "the-purpose-blueprint",
+"title": "The Purpose Blueprint"
 },
 {
-"slug": "no-empty-quarters",
-"title": "No Empty Quarters"
+"slug": "what-you-leave",
+"title": "What You Leave"
+},
+{
+"slug": "build-the-why",
+"title": "Build The Why"
 }
 ]
 },
@@ -1395,12 +2780,16 @@
 "a": "Meaning often comes from people you serve and work you do well.",
 "books": [
 {
-"slug": "the-stewardship-year",
-"title": "The Stewardship Year"
+"slug": "midlife-is-audit",
+"title": "Midlife Is Audit"
 },
 {
-"slug": "lifetime-sworn-fight",
-"title": "Lifetime Sworn Fight"
+"slug": "the-permanent-fight",
+"title": "The Permanent Fight"
+},
+{
+"slug": "the-real-mission",
+"title": "The Real Mission"
 }
 ]
 },
@@ -1411,8 +2800,16 @@
 "a": "Notice what others ask you for help with and test it in real tasks.",
 "books": [
 {
-"slug": "the-steady-mission",
-"title": "The Steady Mission"
+"slug": "name-the-fight",
+"title": "Name The Fight"
+},
+{
+"slug": "install-the-identity",
+"title": "Install The Identity"
+},
+{
+"slug": "the-real-reason",
+"title": "The Real Reason"
 }
 ]
 },
@@ -1423,8 +2820,16 @@
 "a": "A calling is usually found by doing. Follow the problems you care about.",
 "books": [
 {
-"slug": "build-past-self",
-"title": "Build Past Self"
+"slug": "live-deliberately-daily",
+"title": "Live Deliberately Daily"
+},
+{
+"slug": "default-is-trap",
+"title": "Default Is Trap"
+},
+{
+"slug": "stop-the-drift-two",
+"title": "Stop The Drift Two"
 }
 ]
 },
@@ -1435,8 +2840,16 @@
 "a": "Ask who you want to help and how, then start small.",
 "books": [
 {
-"slug": "walk-your-calling",
-"title": "Walk Your Calling"
+"slug": "the-purpose-blueprint",
+"title": "The Purpose Blueprint"
+},
+{
+"slug": "name-the-fight",
+"title": "Name The Fight"
+},
+{
+"slug": "build-the-why",
+"title": "Build The Why"
 }
 ]
 },
@@ -1447,8 +2860,16 @@
 "a": "Write what you envy, what you regret and what you would defend.",
 "books": [
 {
-"slug": "forever-locked-in",
-"title": "Forever Locked In"
+"slug": "the-purpose-math",
+"title": "The Purpose Math"
+},
+{
+"slug": "faith-in-work",
+"title": "Faith In Work"
+},
+{
+"slug": "the-purpose-decade",
+"title": "The Purpose Decade"
 }
 ]
 },
@@ -1459,16 +2880,16 @@
 "a": "Choose who benefits from your effort and show up for them.",
 "books": [
 {
+"slug": "stack-public-proof",
+"title": "Stack Public Proof"
+},
+{
 "slug": "dominate-your-category",
 "title": "Dominate Your Category"
 },
 {
-"slug": "quiet-mastery-decade",
-"title": "Quiet Mastery Decade"
-},
-{
-"slug": "stand-as-standard",
-"title": "Stand As Standard"
+"slug": "earn-the-crown",
+"title": "Earn The Crown"
 }
 ]
 },
@@ -1479,12 +2900,16 @@
 "a": "Decide your priorities in the morning and check them at night.",
 "books": [
 {
-"slug": "earn-the-why",
-"title": "Earn The Why"
+"slug": "drift-is-enemy",
+"title": "Drift Is Enemy"
 },
 {
-"slug": "the-steady-mission",
-"title": "The Steady Mission"
+"slug": "install-the-identity",
+"title": "Install The Identity"
+},
+{
+"slug": "quiet-legacy-build",
+"title": "Quiet Legacy Build"
 }
 ]
 },
@@ -1494,6 +2919,14 @@
 "term": "eudaimonic well-being",
 "a": "Invest in people, craft and service over time.",
 "books": [
+{
+"slug": "sons-are-watching",
+"title": "Sons Are Watching"
+},
+{
+"slug": "no-empty-years",
+"title": "No Empty Years"
+},
 {
 "slug": "no-quiet-drift-two",
 "title": "No Quiet Drift Two"
@@ -1507,12 +2940,16 @@
 "a": "Set one goal with a date and a weekly action.",
 "books": [
 {
-"slug": "the-real-identity",
-"title": "The Real Identity"
+"slug": "the-drift-audit",
+"title": "The Drift Audit"
 },
 {
-"slug": "forever-locked-in",
-"title": "Forever Locked In"
+"slug": "the-purpose-math",
+"title": "The Purpose Math"
+},
+{
+"slug": "no-performative-purpose",
+"title": "No Performative Purpose"
 }
 ]
 },
@@ -1523,12 +2960,16 @@
 "a": "Change one input: your routine, your company or your next step.",
 "books": [
 {
-"slug": "build-to-outlast",
-"title": "Build To Outlast"
+"slug": "faith-without-apology",
+"title": "Faith Without Apology"
 },
 {
-"slug": "lifetime-sworn-fight",
-"title": "Lifetime Sworn Fight"
+"slug": "the-permanent-fight",
+"title": "The Permanent Fight"
+},
+{
+"slug": "the-audit-decade",
+"title": "The Audit Decade"
 }
 ]
 },
@@ -1537,7 +2978,20 @@
 "q": "What is a good life direction self help book?",
 "term": "goal clarity",
 "a": "The books below help you pick a direction and act on it.",
-"books": []
+"books": [
+{
+"slug": "stop-drifting-now",
+"title": "Stop Drifting Now"
+},
+{
+"slug": "no-empty-years",
+"title": "No Empty Years"
+},
+{
+"slug": "no-borrowed-dreams",
+"title": "No Borrowed Dreams"
+}
+]
 },
 {
 "id": "life-legacy-self-help-book",
@@ -1552,6 +3006,10 @@
 {
 "slug": "master-the-stack",
 "title": "Master The Stack"
+},
+{
+"slug": "walk-above-standard",
+"title": "Walk Above Standard"
 }
 ]
 },
@@ -1570,8 +3028,8 @@
 "title": "Dominate Your Category"
 },
 {
-"slug": "quiet-mastery-decade",
-"title": "Quiet Mastery Decade"
+"slug": "inherit-the-standard",
+"title": "Inherit The Standard"
 }
 ]
 },
@@ -1582,12 +3040,16 @@
 "a": "The books below deal with drift, mission and finding your fight.",
 "books": [
 {
-"slug": "no-quiet-drift-two",
-"title": "No Quiet Drift Two"
+"slug": "build-the-legacy",
+"title": "Build The Legacy"
 },
 {
-"slug": "earn-the-decade",
-"title": "Earn The Decade"
+"slug": "sons-are-watching",
+"title": "Sons Are Watching"
+},
+{
+"slug": "the-honest-mission",
+"title": "The Honest Mission"
 }
 ]
 },
@@ -1598,12 +3060,16 @@
 "a": "Slow down big decisions, check your health, talk honestly and test changes small.",
 "books": [
 {
-"slug": "build-to-outlast",
-"title": "Build To Outlast"
+"slug": "faith-without-apology",
+"title": "Faith Without Apology"
 },
 {
-"slug": "no-empty-quarters",
-"title": "No Empty Quarters"
+"slug": "what-you-leave",
+"title": "What You Leave"
+},
+{
+"slug": "the-audit-decade",
+"title": "The Audit Decade"
 }
 ]
 },
@@ -1614,12 +3080,16 @@
 "a": "You do not need the whole answer. Pick a direction worth testing for 90 days.",
 "books": [
 {
-"slug": "no-borrowed-calling",
-"title": "No Borrowed Calling"
+"slug": "find-your-fight",
+"title": "Find Your Fight"
 },
 {
-"slug": "the-stewardship-year",
-"title": "The Stewardship Year"
+"slug": "midlife-is-audit",
+"title": "Midlife Is Audit"
+},
+{
+"slug": "stop-borrowed-purpose",
+"title": "Stop Borrowed Purpose"
 }
 ]
 },
@@ -1632,6 +3102,10 @@
 {
 "slug": "the-legend-blueprint",
 "title": "The Legend Blueprint"
+},
+{
+"slug": "stack-public-proof",
+"title": "Stack Public Proof"
 },
 {
 "slug": "no-day-off-decade",
@@ -1654,8 +3128,8 @@
 "title": "Build The Cathedral"
 },
 {
-"slug": "the-permanent-mark",
-"title": "The Permanent Mark"
+"slug": "the-master-identity",
+"title": "The Master Identity"
 }
 ]
 },
@@ -1670,8 +3144,12 @@
 "title": "Mastery Is Religion"
 },
 {
-"slug": "forever-inherited-standard",
-"title": "Forever Inherited Standard"
+"slug": "stop-half-game",
+"title": "Stop Half Game"
+},
+{
+"slug": "build-the-permanent",
+"title": "Build The Permanent"
 }
 ]
 },
@@ -1688,6 +3166,10 @@
 {
 "slug": "outlive-the-moment",
 "title": "Outlive The Moment"
+},
+{
+"slug": "inherit-the-standard",
+"title": "Inherit The Standard"
 }
 ]
 },
@@ -1722,12 +3204,12 @@
 "title": "Raise The Standard Two"
 },
 {
-"slug": "no-loud-mastery",
-"title": "No Loud Mastery"
+"slug": "there-is-apex",
+"title": "There Is Apex"
 },
 {
-"slug": "build-for-ages",
-"title": "Build For Ages"
+"slug": "no-loud-mastery",
+"title": "No Loud Mastery"
 }
 ]
 },
@@ -1740,6 +3222,14 @@
 {
 "slug": "teach-what-owned",
 "title": "Teach What Owned"
+},
+{
+"slug": "the-quiet-master",
+"title": "The Quiet Master"
+},
+{
+"slug": "compound-the-reps",
+"title": "Compound The Reps"
 }
 ]
 }
@@ -1754,133 +3244,380 @@
 "q": "90 day marriage reset",
 "term": "relationship repair",
 "a": "A weekly check-in, daily appreciation and one honest talk at a time for 90 days. Couples therapy helps.",
-"books": []
+"books": [
+{
+"slug": "build-real-friendships",
+"title": "Build Real Friendships"
+},
+{
+"slug": "boundaries-as-sentences",
+"title": "Boundaries As Sentences"
+},
+{
+"slug": "repair-the-tear",
+"title": "Repair The Tear"
+}
+]
 },
 {
 "id": "how-to-apologize-the-right-way",
 "q": "How do I apologize the right way?",
 "term": "repair attempt",
 "a": "Name what you did, say how it hurt, leave out the word but and change the behavior.",
-"books": []
+"books": [
+{
+"slug": "the-honest-margin",
+"title": "The Honest Margin"
+},
+{
+"slug": "boundaries-as-sentences",
+"title": "Boundaries As Sentences"
+},
+{
+"slug": "no-performative-friendship",
+"title": "No Performative Friendship"
+}
+]
 },
 {
 "id": "how-to-be-a-better-father",
 "q": "How do I be a better father?",
 "term": "parenting",
 "a": "Give time without a screen, stay calm when correcting and repair after mistakes.",
-"books": []
+"books": [
+{
+"slug": "marriage-is-job",
+"title": "Marriage Is Job"
+},
+{
+"slug": "stop-lying-conflict",
+"title": "Stop Lying Conflict"
+},
+{
+"slug": "show-up-twice",
+"title": "Show Up Twice"
+}
+]
 },
 {
 "id": "how-to-be-a-better-husband",
 "q": "How do I be a better husband?",
 "term": "relationship maintenance",
 "a": "Listen, share the load and keep small promises.",
-"books": []
+"books": [
+{
+"slug": "the-connection-blueprint",
+"title": "The Connection Blueprint"
+},
+{
+"slug": "stop-avoiding-truth",
+"title": "Stop Avoiding Truth"
+},
+{
+"slug": "no-ghost-replies",
+"title": "No Ghost Replies"
+}
+]
 },
 {
 "id": "how-to-be-a-present-dad",
 "q": "How do I be a present dad?",
 "term": "engaged fathering",
 "a": "Set a daily time that belongs to your child and protect it.",
-"books": []
+"books": [
+{
+"slug": "stop-avoiding-truth",
+"title": "Stop Avoiding Truth"
+},
+{
+"slug": "own-the-conversation",
+"title": "Own The Conversation"
+},
+{
+"slug": "no-forever-friends",
+"title": "No Forever Friends"
+}
+]
 },
 {
 "id": "how-to-talk-to-your-kids",
 "q": "How do I talk to your kids?",
 "term": "parent-child communication",
 "a": "Ask open questions, listen longer than you speak and talk during ordinary moments.",
-"books": []
+"books": [
+{
+"slug": "marriage-is-job",
+"title": "Marriage Is Job"
+},
+{
+"slug": "no-group-pity-two",
+"title": "No Group Pity Two"
+},
+{
+"slug": "show-up-twice",
+"title": "Show Up Twice"
+}
+]
 },
 {
 "id": "how-to-fix-a-marriage",
 "q": "How do I fix a marriage?",
 "term": "marital repair",
 "a": "Stop the worst habit first, rebuild daily goodwill and see a couples therapist. If there is violence or fear, seek safety first.",
-"books": []
+"books": [
+{
+"slug": "stop-lying-conflict",
+"title": "Stop Lying Conflict"
+},
+{
+"slug": "stop-apology-tour",
+"title": "Stop Apology Tour"
+},
+{
+"slug": "the-real-network",
+"title": "The Real Network"
+}
+]
 },
 {
 "id": "how-to-reconnect-with-your-wife",
 "q": "How do I reconnect with your wife?",
 "term": "emotional intimacy",
 "a": "Ask about her day and remember it, plan time together and be affectionate without expecting more.",
-"books": []
+"books": [
+{
+"slug": "the-connection-blueprint",
+"title": "The Connection Blueprint"
+},
+{
+"slug": "guard-the-gate",
+"title": "Guard The Gate"
+},
+{
+"slug": "no-ghost-replies",
+"title": "No Ghost Replies"
+}
+]
 },
 {
 "id": "how-to-repair-a-relationship",
 "q": "How do I repair a relationship?",
 "term": "rupture and repair",
 "a": "Own your part, ask what would help and follow through.",
-"books": []
+"books": [
+{
+"slug": "direct-is-kinder",
+"title": "Direct Is Kinder"
+},
+{
+"slug": "presence-over-charisma",
+"title": "Presence Over Charisma"
+},
+{
+"slug": "choose-the-room",
+"title": "Choose The Room"
+}
+]
 },
 {
 "id": "how-to-rebuild-trust",
 "q": "How do I rebuild trust?",
 "term": "trust repair",
 "a": "Be transparent, be consistent and accept that it takes time.",
-"books": []
+"books": [
+{
+"slug": "the-hard-talk",
+"title": "The Hard Talk"
+},
+{
+"slug": "burn-the-mask",
+"title": "Burn The Mask"
+},
+{
+"slug": "walk-toward-conflict",
+"title": "Walk Toward Conflict"
+}
+]
 },
 {
 "id": "how-to-stop-arguing",
 "q": "How do I stop arguing?",
 "term": "conflict de-escalation",
 "a": "Take a break when voices rise, return at an agreed time and discuss one issue.",
-"books": []
+"books": [
+{
+"slug": "friendship-at-forty",
+"title": "Friendship At Forty"
+},
+{
+"slug": "own-the-conversation",
+"title": "Own The Conversation"
+},
+{
+"slug": "loyalty-without-standards",
+"title": "Loyalty Without Standards"
+}
+]
 },
 {
 "id": "how-to-have-hard-conversations",
 "q": "How do I have hard conversations?",
 "term": "difficult conversations",
 "a": "State your goal, stick to facts, ask their view and agree on one next step.",
-"books": []
+"books": [
+{
+"slug": "the-loneliness-problem",
+"title": "The Loneliness Problem"
+},
+{
+"slug": "guard-the-gate",
+"title": "Guard The Gate"
+},
+{
+"slug": "cut-the-drain",
+"title": "Cut The Drain"
+}
+]
 },
 {
 "id": "how-to-communicate-better",
 "q": "How do I communicate better?",
 "term": "communication skills",
 "a": "Say it plainly, then check what they heard.",
-"books": []
+"books": [
+{
+"slug": "friendship-at-forty",
+"title": "Friendship At Forty"
+},
+{
+"slug": "command-the-room",
+"title": "Command The Room"
+},
+{
+"slug": "loyalty-without-standards",
+"title": "Loyalty Without Standards"
+}
+]
 },
 {
 "id": "how-to-listen-better",
 "q": "How do I listen better?",
 "term": "active listening",
 "a": "Do not plan your reply while they talk. Reflect back what you heard before answering.",
-"books": []
+"books": [
+{
+"slug": "build-real-friendships",
+"title": "Build Real Friendships"
+},
+{
+"slug": "the-hard-talk",
+"title": "The Hard Talk"
+},
+{
+"slug": "repair-the-tear",
+"title": "Repair The Tear"
+}
+]
 },
 {
 "id": "communication-skills-for-men",
 "q": "Communication skills for men",
 "term": "interpersonal communication",
 "a": "Name what you feel and need in plain words. The books below help.",
-"books": []
+"books": [
+{
+"slug": "the-loneliness-problem",
+"title": "The Loneliness Problem"
+},
+{
+"slug": "stop-apology-tour",
+"title": "Stop Apology Tour"
+},
+{
+"slug": "cut-the-drain",
+"title": "Cut The Drain"
+}
+]
 },
 {
 "id": "how-to-make-friends-as-a-man",
 "q": "How do I make friends as a man?",
 "term": "adult friendship",
 "a": "Join something that meets weekly, invite first and follow up.",
-"books": []
+"books": [
+{
+"slug": "direct-is-kinder",
+"title": "Direct Is Kinder"
+},
+{
+"slug": "the-honest-margin",
+"title": "The Honest Margin"
+},
+{
+"slug": "choose-the-room",
+"title": "Choose The Room"
+}
+]
 },
 {
 "id": "lonely-men-what-to-do",
 "q": "Lonely men what to do",
 "term": "social isolation and loneliness",
 "a": "Reach out to one person this week and join a regular group. If loneliness turns dark, call or text 988 in the US.",
-"books": []
+"books": [
+{
+"slug": "command-the-room",
+"title": "Command The Room"
+},
+{
+"slug": "presence-over-charisma",
+"title": "Presence Over Charisma"
+},
+{
+"slug": "stop-avoiding-truth-two",
+"title": "Stop Avoiding Truth Two"
+}
+]
 },
 {
 "id": "relationship-book-for-men",
 "q": "What is a good relationship book for men?",
 "term": "relationship skills",
 "a": "The books below deal with honesty, loyalty and showing up.",
-"books": []
+"books": [
+{
+"slug": "no-group-pity-two",
+"title": "No Group Pity Two"
+},
+{
+"slug": "burn-the-mask",
+"title": "Burn The Mask"
+},
+{
+"slug": "the-quiet-father",
+"title": "The Quiet Father"
+}
+]
 },
 {
 "id": "how-to-build-self-respect",
 "q": "How do I build self respect?",
 "term": "self-respect",
 "a": "Keep your own rules and stop accepting what breaks them.",
-"books": []
+"books": [
+{
+"slug": "command-the-room-two",
+"title": "Command The Room Two"
+},
+{
+"slug": "stop-asking-permission",
+"title": "Stop Asking Permission"
+},
+{
+"slug": "the-final-frame",
+"title": "The Final Frame"
+}
+]
 },
 {
 "id": "how-to-build-character",
@@ -1889,8 +3626,16 @@
 "a": "Character is what you repeat when nobody checks.",
 "books": [
 {
+"slug": "the-quiet-master",
+"title": "The Quiet Master"
+},
+{
 "slug": "master-the-stack",
 "title": "Master The Stack"
+},
+{
+"slug": "the-master-floor",
+"title": "The Master Floor"
 }
 ]
 }
@@ -1905,168 +3650,480 @@
 "q": "What is a good blue collar success book?",
 "term": "career success",
 "a": "The books below are about work ethic, money and building from a trade or job.",
-"books": []
+"books": [
+{
+"slug": "boring-money-habits",
+"title": "Boring Money Habits"
+},
+{
+"slug": "time-is-currency",
+"title": "Time Is Currency"
+},
+{
+"slug": "the-wealth-calendar",
+"title": "The Wealth Calendar"
+}
+]
 },
 {
 "id": "90-day-goal-plan",
 "q": "90 day goal plan",
 "term": "goal setting",
 "a": "One main goal, weekly actions and a review every Friday.",
-"books": []
+"books": [
+{
+"slug": "pick-one-leverage",
+"title": "Pick One Leverage"
+},
+{
+"slug": "wealth-as-schedule",
+"title": "Wealth As Schedule"
+},
+{
+"slug": "capital-buys-time",
+"title": "Capital Buys Time"
+}
+]
 },
 {
 "id": "90-day-performance-plan",
 "q": "90 day performance plan",
 "term": "performance improvement",
 "a": "Measure a baseline, train the weakest skill and compare at day 90.",
-"books": []
+"books": [
+{
+"slug": "the-receipts-stack",
+"title": "The Receipts Stack"
+},
+{
+"slug": "operate-with-proof",
+"title": "Operate With Proof"
+},
+{
+"slug": "receipts-over-vibes",
+"title": "Receipts Over Vibes"
+}
+]
 },
 {
 "id": "deliberate-practice-plan",
 "q": "Deliberate practice plan",
 "term": "deliberate practice",
 "a": "Choose one sub-skill, work at the edge of your ability, get feedback and repeat.",
-"books": []
+"books": [
+{
+"slug": "the-daily-rep",
+"title": "The Daily Rep"
+},
+{
+"slug": "elite-inputs-only",
+"title": "Elite Inputs Only"
+},
+{
+"slug": "elite-mornings-daily",
+"title": "Elite Mornings Daily"
+}
+]
 },
 {
 "id": "elite-habits-of-top-performers",
 "q": "Elite habits of top performers",
 "term": "expert performance",
 "a": "Focused practice, feedback, sleep and consistency matter more than tricks.",
-"books": []
+"books": [
+{
+"slug": "average-is-disease",
+"title": "Average Is Disease"
+},
+{
+"slug": "standards-over-goals",
+"title": "Standards Over Goals"
+},
+{
+"slug": "the-top-operator",
+"title": "The Top Operator"
+}
+]
 },
 {
 "id": "high-performance-habits",
 "q": "High performance habits",
 "term": "high performance",
 "a": "Set clear outcomes, protect your energy and review your work.",
-"books": []
+"books": [
+{
+"slug": "average-is-disease",
+"title": "Average Is Disease"
+},
+{
+"slug": "the-top-tax",
+"title": "The Top Tax"
+},
+{
+"slug": "the-top-operator",
+"title": "The Top Operator"
+}
+]
 },
 {
 "id": "peak-performance-for-men",
 "q": "Peak performance for men",
 "term": "peak performance",
 "a": "Train hard, recover properly and remove distractions.",
-"books": []
+"books": [
+{
+"slug": "sharpen-or-shelve",
+"title": "Sharpen Or Shelve"
+},
+{
+"slug": "raise-the-floor",
+"title": "Raise The Floor"
+},
+{
+"slug": "the-daily-edge",
+"title": "The Daily Edge"
+}
+]
 },
 {
 "id": "performance-mindset-book",
 "q": "What is a good performance mindset book?",
 "term": "performance mindset",
 "a": "The books below focus on standards and improving.",
-"books": []
+"books": [
+{
+"slug": "the-receipts-stack",
+"title": "The Receipts Stack"
+},
+{
+"slug": "the-1-daily",
+"title": "The 1% Daily"
+},
+{
+"slug": "receipts-over-vibes",
+"title": "Receipts Over Vibes"
+}
+]
 },
 {
 "id": "excellence-self-help-book",
 "q": "What is a good excellence self help book?",
 "term": "excellence",
 "a": "The books below are about raising standards daily.",
-"books": []
+"books": [
+{
+"slug": "standards-over-goals",
+"title": "Standards Over Goals"
+},
+{
+"slug": "no-borrowed-habits",
+"title": "No Borrowed Habits"
+},
+{
+"slug": "quiet-daily-excellence",
+"title": "Quiet Daily Excellence"
+}
+]
 },
 {
 "id": "how-to-be-exceptional",
 "q": "How do I be exceptional?",
 "term": "excellence",
 "a": "Do the basics better and longer than most are willing to.",
-"books": []
+"books": [
+{
+"slug": "receipts-beat-opinions",
+"title": "Receipts Beat Opinions"
+},
+{
+"slug": "the-uncopyable-edge",
+"title": "The Uncopyable Edge"
+},
+{
+"slug": "the-anti-average",
+"title": "The Anti Average"
+}
+]
 },
 {
 "id": "how-to-stop-being-average",
 "q": "How do I stop being average?",
 "term": "performance standards",
 "a": "Pick one area, raise the standard and practice it daily.",
-"books": []
+"books": [
+{
+"slug": "habit-architecture",
+"title": "Habit Architecture"
+},
+{
+"slug": "receipts-beat-opinions",
+"title": "Receipts Beat Opinions"
+},
+{
+"slug": "train-the-stack",
+"title": "Train The Stack"
+}
+]
 },
 {
 "id": "how-to-be-the-best-at-what-you-do",
 "q": "How do I be the best at what you do?",
 "term": "mastery",
 "a": "Study the best, practice the hard parts and ask for honest feedback.",
-"books": []
+"books": [
+{
+"slug": "the-elite-blueprint",
+"title": "The Elite Blueprint"
+},
+{
+"slug": "visible-compounding",
+"title": "Visible Compounding"
+},
+{
+"slug": "choose-the-stack",
+"title": "Choose The Stack"
+}
+]
 },
 {
 "id": "how-to-build-mastery",
 "q": "How do I build mastery?",
 "term": "mastery learning",
 "a": "Years of focused repetition with correction.",
-"books": []
+"books": [
+{
+"slug": "sharpen-or-shelve",
+"title": "Sharpen Or Shelve"
+},
+{
+"slug": "no-wasted-reps",
+"title": "No Wasted Reps"
+},
+{
+"slug": "the-daily-edge",
+"title": "The Daily Edge"
+}
+]
 },
 {
 "id": "how-to-master-a-skill",
 "q": "How do I master a skill?",
 "term": "skill acquisition",
 "a": "Break it down, drill the weak parts and use it for real.",
-"books": []
+"books": [
+{
+"slug": "the-elite-blueprint",
+"title": "The Elite Blueprint"
+},
+{
+"slug": "raise-the-floor",
+"title": "Raise The Floor"
+},
+{
+"slug": "choose-the-stack",
+"title": "Choose The Stack"
+}
+]
 },
 {
 "id": "how-to-raise-your-standards",
 "q": "How do I raise your standards?",
 "term": "personal standards",
 "a": "Write the new minimum and apply it to today's work.",
-"books": []
+"books": [
+{
+"slug": "the-top-tax",
+"title": "The Top Tax"
+},
+{
+"slug": "no-wasted-reps",
+"title": "No Wasted Reps"
+},
+{
+"slug": "hard-standards-held",
+"title": "Hard Standards Held"
+}
+]
 },
 {
 "id": "how-to-get-better-every-day",
 "q": "How do I get better every day?",
 "term": "continuous improvement",
 "a": "Review one thing you did and improve one detail tomorrow.",
-"books": []
+"books": [
+{
+"slug": "habit-architecture",
+"title": "Habit Architecture"
+},
+{
+"slug": "cut-the-noise-hard",
+"title": "Cut The Noise Hard"
+},
+{
+"slug": "train-the-stack",
+"title": "Train The Stack"
+}
+]
 },
 {
 "id": "how-to-compete-with-yourself",
 "q": "How do I compete with yourself?",
 "term": "self-referenced goals",
 "a": "Track your own numbers and beat last week.",
-"books": []
+"books": [
+{
+"slug": "elite-inputs-only",
+"title": "Elite Inputs Only"
+},
+{
+"slug": "operate-with-proof",
+"title": "Operate With Proof"
+},
+{
+"slug": "the-sharpening-year",
+"title": "The Sharpening Year"
+}
+]
 },
 {
 "id": "how-to-outwork-everyone",
 "q": "How do I outwork everyone?",
 "term": "work ethic",
 "a": "Protect more focused hours, and sleep so you can repeat them.",
-"books": []
+"books": [
+{
+"slug": "visible-compounding",
+"title": "Visible Compounding"
+},
+{
+"slug": "cut-the-noise-hard",
+"title": "Cut The Noise Hard"
+},
+{
+"slug": "no-skipped-days",
+"title": "No Skipped Days"
+}
+]
 },
 {
 "id": "how-to-be-relentless",
 "q": "How do I be relentless?",
 "term": "persistence",
 "a": "Keep the aim, rest when needed and return.",
-"books": []
+"books": [
+{
+"slug": "no-stop-days",
+"title": "No Stop Days"
+},
+{
+"slug": "the-daily-restart",
+"title": "The Daily Restart"
+},
+{
+"slug": "the-unbroken-streak",
+"title": "The Unbroken Streak"
+}
+]
 },
 {
 "id": "how-to-be-resilient",
 "q": "How do I be resilient?",
 "term": "resilience",
 "a": "Recover, adapt and use support.",
-"books": []
+"books": [
+{
+"slug": "quit-is-verb",
+"title": "Quit Is Verb"
+},
+{
+"slug": "momentum-math",
+"title": "Momentum Math"
+},
+{
+"slug": "doubt-becomes-static",
+"title": "Doubt Becomes Static"
+}
+]
 },
 {
 "id": "how-to-be-successful-in-life",
 "q": "How do I be successful in life?",
 "term": "success",
 "a": "Define it for yourself, then build health, skill, money and relationships.",
-"books": []
+"books": [
+{
+"slug": "the-success-blueprint",
+"title": "The Success Blueprint"
+},
+{
+"slug": "no-lifestyle-creep",
+"title": "No Lifestyle Creep"
+},
+{
+"slug": "time-costs-money",
+"title": "Time Costs Money"
+}
+]
 },
 {
 "id": "how-to-get-ahead-at-work",
 "q": "How do I get ahead at work?",
 "term": "career advancement",
 "a": "Solve problems your manager cares about and make the results visible.",
-"books": []
+"books": [
+{
+"slug": "build-before-spend",
+"title": "Build Before Spend"
+},
+{
+"slug": "skill-capital-audience",
+"title": "Skill Capital Audience"
+},
+{
+"slug": "the-side-income",
+"title": "The Side Income"
+}
+]
 },
 {
 "id": "how-to-get-promoted",
 "q": "How do I get promoted?",
 "term": "promotion readiness",
 "a": "Ask what the next role requires, do part of it now and keep a record of wins.",
-"books": []
+"books": [
+{
+"slug": "broke-is-decision",
+"title": "Broke Is Decision"
+},
+{
+"slug": "boring-money-habits",
+"title": "Boring Money Habits"
+},
+{
+"slug": "build-the-offer",
+"title": "Build The Offer"
+}
+]
 },
 {
 "id": "how-to-stand-out-at-work",
 "q": "How do I stand out at work?",
 "term": "professional visibility",
 "a": "Be reliable first, then volunteer for one hard problem.",
-"books": []
+"books": [
+{
+"slug": "the-1-daily",
+"title": "The 1% Daily"
+},
+{
+"slug": "no-borrowed-habits",
+"title": "No Borrowed Habits"
+},
+{
+"slug": "build-the-reputation",
+"title": "Build The Reputation"
+}
+]
 },
 {
 "id": "how-to-become-known-for-your-work",
@@ -2075,16 +4132,16 @@
 "a": "Do good work consistently and share what you learn.",
 "books": [
 {
+"slug": "generational-discipline",
+"title": "Generational Discipline"
+},
+{
+"slug": "stop-half-game",
+"title": "Stop Half Game"
+},
+{
 "slug": "the-master-tax",
 "title": "The Master Tax"
-},
-{
-"slug": "the-permanent-output",
-"title": "The Permanent Output"
-},
-{
-"slug": "forever-inherited-standard",
-"title": "Forever Inherited Standard"
 }
 ]
 },
@@ -2097,6 +4154,14 @@
 {
 "slug": "outlive-the-moment",
 "title": "Outlive The Moment"
+},
+{
+"slug": "there-is-apex",
+"title": "There Is Apex"
+},
+{
+"slug": "the-real-master",
+"title": "The Real Master"
 }
 ]
 },
@@ -2147,8 +4212,16 @@
 "a": "List transferable skills, test the field on the side and save a cushion before leaving.",
 "books": [
 {
-"slug": "no-borrowed-calling",
-"title": "No Borrowed Calling"
+"slug": "find-your-fight",
+"title": "Find Your Fight"
+},
+{
+"slug": "stop-drifting-now",
+"title": "Stop Drifting Now"
+},
+{
+"slug": "stop-borrowed-purpose",
+"title": "Stop Borrowed Purpose"
 }
 ]
 },
@@ -2157,49 +4230,140 @@
 "q": "How do I start a side business?",
 "term": "side venture",
 "a": "Sell one simple service to a real customer before spending much. Check local licensing and taxes.",
-"books": []
+"books": [
+{
+"slug": "the-income-floor",
+"title": "The Income Floor"
+},
+{
+"slug": "stack-the-leverage",
+"title": "Stack The Leverage"
+},
+{
+"slug": "the-income-identity",
+"title": "The Income Identity"
+}
+]
 },
 {
 "id": "how-to-make-more-money",
 "q": "How do I make more money?",
 "term": "income growth",
 "a": "Raise your value with a scarce skill, ask for it and consider a second income stream.",
-"books": []
+"books": [
+{
+"slug": "build-before-spend",
+"title": "Build Before Spend"
+},
+{
+"slug": "burn-the-story",
+"title": "Burn The Story"
+},
+{
+"slug": "the-side-income",
+"title": "The Side Income"
+}
+]
 },
 {
 "id": "how-to-build-wealth-from-nothing",
 "q": "How do I build wealth from nothing?",
 "term": "wealth accumulation",
 "a": "Spend less than you earn, clear costly debt, keep an emergency fund and invest steadily. A licensed adviser can help.",
-"books": []
+"books": [
+{
+"slug": "discipline-with-money",
+"title": "Discipline With Money"
+},
+{
+"slug": "forty-dollar-wand",
+"title": "Forty Dollar Wand"
+},
+{
+"slug": "stop-trading-hours",
+"title": "Stop Trading Hours"
+}
+]
 },
 {
 "id": "how-to-negotiate-better",
 "q": "How do I negotiate better?",
 "term": "negotiation",
 "a": "Know your walk-away point, ask questions and let silence work.",
-"books": []
+"books": [
+{
+"slug": "the-presence-tax",
+"title": "The Presence Tax"
+},
+{
+"slug": "own-your-yes",
+"title": "Own Your Yes"
+},
+{
+"slug": "hold-the-room",
+"title": "Hold The Room"
+}
+]
 },
 {
 "id": "how-to-lead-people",
 "q": "How do I lead people?",
 "term": "leadership",
 "a": "Set clear expectations, take the blame, share credit and do the hard things first.",
-"books": []
+"books": [
+{
+"slug": "quiet-power-loud",
+"title": "Quiet Power Loud"
+},
+{
+"slug": "no-loud-authority",
+"title": "No Loud Authority"
+},
+{
+"slug": "speak-the-standard",
+"title": "Speak The Standard"
+}
+]
 },
 {
 "id": "success-habits-of-working-men",
 "q": "Success habits of working men",
 "term": "work habits",
 "a": "Show up on time, finish what you start, save and keep learning.",
-"books": []
+"books": [
+{
+"slug": "skill-capital-audience",
+"title": "Skill Capital Audience"
+},
+{
+"slug": "stack-the-leverage",
+"title": "Stack The Leverage"
+},
+{
+"slug": "no-linkedin-brag",
+"title": "No LinkedIn Brag"
+}
+]
 },
 {
 "id": "how-to-get-your-life-together",
 "q": "How do I get your life together?",
 "term": "life organization",
 "a": "Work on sleep, money, your space and your schedule, one week each.",
-"books": []
+"books": [
+{
+"slug": "the-quiet-return",
+"title": "The Quiet Return"
+},
+{
+"slug": "own-the-wreckage",
+"title": "Own The Wreckage"
+},
+{
+"slug": "half-way-quiet",
+"title": "Half Way Quiet"
+}
+]
 }
 ]
 }

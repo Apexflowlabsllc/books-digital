@@ -18,6 +18,8 @@ export async function GET() {
     body = fallbackLlmsTxt();
   }
 
+  body += `\n\n## Every book\n\n- [Every book page](${env.siteUrl.replace(/\/$/, '')}/llms-full.txt)\n`;
+
   return new Response(body, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',

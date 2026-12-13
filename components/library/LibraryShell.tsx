@@ -57,6 +57,9 @@ export function LibraryFooter() {
             <h2>Apex Flow Labs</h2>
             <a href={network.parent.url}>Apex Flow Labs home</a>
             <a href="/pulse">Apex Flow Pulse</a>
+            <a href="https://www.youtube.com/channel/UCdH5KNMf2a7YbTSUJTAuK7A" target="_blank" rel="noopener me">Publishing on YouTube</a>
+            <a href="https://www.facebook.com/1204899492712789" target="_blank" rel="noopener me">Publishing on Facebook</a>
+            <a href="https://www.pinterest.com/apexflowpublishing/" target="_blank" rel="noopener me">Publishing on Pinterest</a>
           </div>
           {network.groups.map((g) => (
             <div key={g.label}>

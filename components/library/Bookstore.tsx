@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import { jacket, shelves, subjects, titles, type LibraryBook } from '@/lib/library';
+import { findTitle, jacket, shelves, subjects, titles, type LibraryBook } from '@/lib/library';
 import { BookFilm } from './BookFilm';
 import { LampShelves } from './LampShelves';
 import { CHRISTMAS_OFFERS, christmasActive } from '@/lib/christmas';
@@ -35,11 +35,46 @@ function HeroBook({ book, position }: { book: LibraryBook; position: string }) {
   );
 }
 
+const startingPoints = [
+  ['show-up-anyway', 'I keep putting off the first step.'],
+  ['the-5am-tax', 'I wake up tired and spend the morning catching up.'],
+  ['quit-negotiating-with-yourself', 'I spend more time debating a task than doing it.'],
+] as const;
+
+function StartHere() {
+  return (
+    <section className="bs-start bs-bound" id="start-here" aria-labelledby="bs-start-title" tabIndex={-1}>
+      <p className="film-kicker">Start here · Brian Spiker</p>
+      <h2 id="bs-start-title">Which part of your day gets away from you?</h2>
+      <ul>
+        {startingPoints.map(([slug, prompt]) => {
+          const book = findTitle(slug);
+          if (!book) throw new Error('Missing featured title ' + slug);
+          return (
+            <li key={slug}>
+              <a href={'/books/' + slug} data-track="featured_book">
+                <img src={jacket(book, 240)} alt="" width={240} height={384} loading="lazy" decoding="async" />
+                <div>
+                  <p>{prompt}</p>
+                  <h3>{book.title}</h3>
+                  <span>See the book <ArrowRight size={16} aria-hidden="true" /></span>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <a className="bs-start-all" href="/books">Browse all {titles.length} books <ArrowRight size={17} aria-hidden="true" /></a>
+    </section>
+  );
+}
+
 export function Bookstore() {
   return (
     <div className="bs">
       <BookFilm total={titles.length} shelves={shelves.map((s, i) => ({ name: s.name, slug: s.slug, accent: s.accent, first: booksByShelf[i][0].id, books: booksByShelf[i].map((b) => ({ id: b.id, slug: b.slug, title: b.title })) }))} />
 
+      <StartHere />
       <section className="sys" aria-labelledby="sys-t">
         <p className="hiw-kicker">The system</p>
         <h2 id="sys-t">Every book is a <em>90-day course.</em></h2>

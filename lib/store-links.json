@@ -26,6 +26,10 @@
       {
         "name": "Payhip",
         "url": "https://payhip.com/b/dMC2m"
+      },
+      {
+        "name": "Kindle",
+        "url": "https://www.amazon.com/dp/B0GZ33B91P"
       }
     ],
     "s01_b02": [
@@ -40,6 +44,10 @@
       {
         "name": "Payhip",
         "url": "https://payhip.com/b/ohYzP"
+      },
+      {
+        "name": "Kindle",
+        "url": "https://www.amazon.com/dp/B0H2Z8SLBX"
       }
     ],
     "s01_b03": [
@@ -54,6 +62,10 @@
       {
         "name": "Payhip",
         "url": "https://payhip.com/b/zpvQc"
+      },
+      {
+        "name": "Kindle",
+        "url": "https://www.amazon.com/dp/B0H7Y7R3BY"
       }
     ],
     "s01_b04": [
@@ -68,6 +80,10 @@
       {
         "name": "Payhip",
         "url": "https://payhip.com/b/t89N7"
+      },
+      {
+        "name": "Kindle",
+        "url": "https://www.amazon.com/dp/B0H82PYQ8B"
       }
     ],
     "s01_b05": [
@@ -82,6 +98,10 @@
       {
         "name": "Payhip",
         "url": "https://payhip.com/b/Ctu7Q"
+      },
+      {
+        "name": "Kindle",
+        "url": "https://www.amazon.com/dp/B0GX3BB35J"
       }
     ],
     "s01_b06": [
@@ -96,6 +116,10 @@
       {
         "name": "Payhip",
         "url": "https://payhip.com/b/wD8yp"
+      },
+      {
+        "name": "Kindle",
+        "url": "https://www.amazon.com/dp/B0HFWHZB4X"
       }
     ],
     "s01_b07": [
@@ -110,6 +134,10 @@
       {
         "name": "Payhip",
         "url": "https://payhip.com/b/ecsNS"
+      },
+      {
+        "name": "Kindle",
+        "url": "https://www.amazon.com/dp/B0HFXLYPZH"
       }
     ],
     "s01_b08": [
@@ -124,6 +152,10 @@
       {
         "name": "Payhip",
         "url": "https://payhip.com/b/4jBXU"
+      },
+      {
+        "name": "Kindle",
+        "url": "https://www.amazon.com/dp/B0HG9GLSLM"
       }
     ],
     "s01_b09": [
@@ -138,6 +170,10 @@
       {
         "name": "Payhip",
         "url": "https://payhip.com/b/Nc8L3"
+      },
+      {
+        "name": "Kindle",
+        "url": "https://www.amazon.com/dp/B0HG9QMYZM"
       }
     ],
     "s05_b18": [
@@ -176,14 +212,26 @@
         "url": "https://play.google.com/store/books/details?id=AYg8EgAAQBAJ"
       },
       {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/no-one-cares"
+      },
+      {
         "name": "Payhip",
         "url": "https://payhip.com/b/l2qLA"
+      },
+      {
+        "name": "Kindle",
+        "url": "https://www.amazon.com/dp/B0HTSM1GKN"
       }
     ],
     "s01_b11": [
       {
         "name": "Google Play",
         "url": "https://play.google.com/store/books/details?id=BYg8EgAAQBAJ"
+      },
+      {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/discipline-pays-cash"
       },
       {
         "name": "Payhip",
@@ -196,6 +244,10 @@
         "url": "https://play.google.com/store/books/details?id=_4c8EgAAQBAJ"
       },
       {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/train-the-want"
+      },
+      {
         "name": "Payhip",
         "url": "https://payhip.com/b/XuGcy"
       }
@@ -204,6 +256,10 @@
       {
         "name": "Google Play",
         "url": "https://play.google.com/store/books/details?id=CYg8EgAAQBAJ"
+      },
+      {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/boring-is-winning"
       },
       {
         "name": "Payhip",
@@ -216,6 +272,10 @@
         "url": "https://play.google.com/store/books/details?id=GYg8EgAAQBAJ"
       },
       {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/the-daily-repetition"
+      },
+      {
         "name": "Payhip",
         "url": "https://payhip.com/b/v1Jq6"
       }
@@ -224,6 +284,10 @@
       {
         "name": "Google Play",
         "url": "https://play.google.com/store/books/details?id=F4g8EgAAQBAJ"
+      },
+      {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/mood-is-math"
       },
       {
         "name": "Payhip",
@@ -236,6 +300,10 @@
         "url": "https://play.google.com/store/books/details?id=G4g8EgAAQBAJ"
       },
       {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/the-receipt-drawer"
+      },
+      {
         "name": "Payhip",
         "url": "https://payhip.com/b/eIDrl"
       }
@@ -244,6 +312,10 @@
       {
         "name": "Google Play",
         "url": "https://play.google.com/store/books/details?id=HYg8EgAAQBAJ"
+      },
+      {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/stop-performing-productivity"
       },
       {
         "name": "Payhip",
@@ -256,6 +328,10 @@
         "url": "https://play.google.com/store/books/details?id=IYg8EgAAQBAJ"
       },
       {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/reps-build-identity"
+      },
+      {
         "name": "Payhip",
         "url": "https://payhip.com/b/TItM3"
       }
@@ -264,6 +340,10 @@
       {
         "name": "Google Play",
         "url": "https://play.google.com/store/books/details?id=H4g8EgAAQBAJ"
+      },
+      {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/comfort-is-theft"
       },
       {
         "name": "Payhip",
@@ -6415,7 +6495,104 @@
     "the-discipline-blueprint": "https://www.amazon.com/dp/B0H2WRXVKZ",
     "no-one-cares": "https://www.amazon.com/dp/B0HTSM1GKN"
   },
-  "print": {},
+  "print": {
+    "s01_b01": [
+      {
+        "name": "Amazon Paperback",
+        "url": "https://www.amazon.com/dp/B0H2WRXVKZ"
+      },
+      {
+        "name": "Amazon Hardcover",
+        "url": "https://www.amazon.com/dp/B0H2RYQZTW"
+      }
+    ],
+    "s01_b02": [
+      {
+        "name": "Amazon Paperback",
+        "url": "https://www.amazon.com/dp/B0H2ZK3PG8"
+      },
+      {
+        "name": "Amazon Hardcover",
+        "url": "https://www.amazon.com/dp/B0H32FZHPW"
+      }
+    ],
+    "s01_b03": [
+      {
+        "name": "Amazon Paperback",
+        "url": "https://www.amazon.com/dp/B0H2ZZ6QSV"
+      },
+      {
+        "name": "Amazon Hardcover",
+        "url": "https://www.amazon.com/dp/B0H7YNX7V9"
+      }
+    ],
+    "s01_b04": [
+      {
+        "name": "Amazon Paperback",
+        "url": "https://www.amazon.com/dp/B0H82R5WTP"
+      },
+      {
+        "name": "Amazon Hardcover",
+        "url": "https://www.amazon.com/dp/B0H82R97DV"
+      }
+    ],
+    "s01_b05": [
+      {
+        "name": "Amazon Paperback",
+        "url": "https://www.amazon.com/dp/B0H833T6SM"
+      },
+      {
+        "name": "Amazon Hardcover",
+        "url": "https://www.amazon.com/dp/B0H8323S5D"
+      }
+    ],
+    "s01_b06": [
+      {
+        "name": "Amazon Paperback",
+        "url": "https://www.amazon.com/dp/B0HVW98X2T"
+      },
+      {
+        "name": "Amazon Hardcover",
+        "url": "https://www.amazon.com/dp/B0HFWJNR53"
+      }
+    ],
+    "s01_b07": [
+      {
+        "name": "Amazon Paperback",
+        "url": "https://www.amazon.com/dp/B0HFZLV6YW"
+      },
+      {
+        "name": "Amazon Hardcover",
+        "url": "https://www.amazon.com/dp/B0HFY91GBB"
+      }
+    ],
+    "s01_b08": [
+      {
+        "name": "Amazon Paperback",
+        "url": "https://www.amazon.com/dp/B0HGDHK41G"
+      },
+      {
+        "name": "Amazon Hardcover",
+        "url": "https://www.amazon.com/dp/B0HG9R6V8V"
+      }
+    ],
+    "s01_b09": [
+      {
+        "name": "Amazon Hardcover",
+        "url": "https://www.amazon.com/dp/B0HG9NNYVW"
+      }
+    ],
+    "s01_b10": [
+      {
+        "name": "Amazon Paperback",
+        "url": "https://www.amazon.com/dp/B0HVWGDFTY"
+      },
+      {
+        "name": "Amazon Hardcover",
+        "url": "https://www.amazon.com/dp/B0HVW31DB4"
+      }
+    ]
+  },
   "printPrices": {
     "s01_b01": [
       20.09,

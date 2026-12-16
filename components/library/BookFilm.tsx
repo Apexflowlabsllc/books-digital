@@ -194,6 +194,7 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
     <section className="film-static">
       <p className="film-kicker">Apex Flow Publishing House</p>
       <h1>{total} books. Twelve series. One life to build.</h1>
+      <a className="film-cta" href="#start-here">Help me choose a book</a>
       <div className="film-final-list">{shelves.map((s, i) => <button key={s.slug} type="button" onClick={() => setOpen(i)}>{s.name}</button>)}</div>
       {panel}
     </section>
@@ -209,7 +210,8 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
           <div className="film-intro">
             <p className="film-kicker">Apex Flow Publishing House</p>
             <h1>{total} books.<br /><em>Twelve series.</em><br />One life to build.</h1>
-            <p className="film-sub">Scroll to walk the collection. Touch any book to open its series.</p>
+            <p className="film-sub">Explore Brian Spiker’s 90-day guides to habits, focus and resilience.</p>
+            <a className="film-cta" href="#start-here">Help me choose a book</a>
           </div>
           <div className="film-series" key={active}>
             <span className="film-num">Series {String(active + 1).padStart(2, '0')} / {n}</span>

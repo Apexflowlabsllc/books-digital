@@ -60,6 +60,12 @@ export default async function TermPage({ params }: Props) {
         <p className="enc-def">{e.definition}</p>
         {e.hook && <blockquote className="enc-hook">“{e.hook}” <cite>Brian Spiker</cite></blockquote>}
         <section className="enc-box"><h2>What to actually do</h2><p>{e.action}</p></section>
+        {slug === 'rumination' && (
+          <section>
+            <h2>When the same mistake keeps replaying</h2>
+            <p>If you keep going back over what you said or what you wish you had done, <a href="/books/stop-the-replay">Stop The Replay</a> by Brian Spiker takes that pattern one day at a time. Read the book overview and compare editions.</p>
+          </section>
+        )}
         <section><h2>How people actually say it</h2><ul className="enc-said">{e.saidAs.map((q) => <li key={q}>“{q}”</li>)}</ul></section>
         <section className="enc-books">
           <h2>The 90-day fix: the {series.name} series</h2>

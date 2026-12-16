@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import stores from '@/lib/store-links.json';
+import { ebookStores } from '@/lib/ebookStores';
 import listings from '@/lib/seo-listings.json';
 import { LANE_PAGES } from '@/lib/lanes';
 import { termSlug } from '@/lib/encyclopedia';
@@ -13,14 +14,14 @@ import { LibraryShell } from '@/components/library/LibraryShell';
 import { bookEditions } from '@/lib/bookEditions';
 import { CLUSTERS, getClusterBySlug } from '@/lib/clusters';
 import { env } from '@/lib/env';
-import { bookSummary, editionBook, findTitle, jacket, retailOffer, shelves, subjects, titles, usd } from '@/lib/library';
+import { bookSummary, editionBook, findTitle, jacket, shelves, subjects, titles } from '@/lib/library';
 import { bookAnswersFaq, buildMetadata, fallbackBookSchema, fallbackClusterSchema } from '@/lib/seo';
 
 interface Props { params: Promise<{ slug: string }> }
 
 export const revalidate = 3600;
 export function generateStaticParams() {
-  return ['the-discipline-blueprint', 'quiet-authority-build', 'guard-the-gate', ...CLUSTERS.map(({ slug }) => slug)]
+  return ['the-discipline-blueprint', 'quiet-authority-build', 'guard-the-gate', 'show-up-anyway', 'the-5am-tax', 'quit-negotiating-with-yourself', 'stop-the-replay', ...CLUSTERS.map(({ slug }) => slug)]
     .map((slug) => ({ slug }));
 }
 
@@ -67,8 +68,7 @@ export default async function DetailPage({ params }: Props) {
   const next = siblings[book.number];
   const editionData = editionBook(book);
   const editions = bookEditions(editionData);
-  const offer = retailOffer(book);
-  const amazonUrl = (stores.amazon as Record<string, string>)[book.slug];
+  const ebook = ebookStores(book);
   const printLinks = ((stores.print as Record<string, { name: string; url: string }[]>)[book.id]) ?? [];
   const [lead, ...paragraphs] = book.description.split(/\n\n+/);
   const answers = [
@@ -98,23 +98,23 @@ export default async function DetailPage({ params }: Props) {
             <p className="af-byline">By <a href="/about-brian">Brian Spiker</a></p>
             <p className="af-detail-lead">{lead}</p>
             <div className="af-buy af-stores">
-              <p className="af-stores-label">Ebook</p>
+              <p className="af-stores-label">Choose an ebook store{ebook.price && ' · US list price ' + ebook.price}</p>
               <div className="af-stores-row">
-                {offer?.url && <a className="af-primary" href={offer.url} data-track="apple_books_buy">Apple Books{offer.price != null ? ' · ' + usd.format(offer.price) : ''} <ArrowUpRight size={18} aria-hidden="true" /></a>}
-                {(stores.books[book.id as keyof typeof stores.books] ?? []).map((r) => (
-                  <a key={r.url} className="af-store" href={r.url} data-track={r.name.toLowerCase() + '_buy'}>{r.name} <ArrowUpRight size={16} aria-hidden="true" /></a>
+                {ebook.stores.map((r, index) => (
+                  <a key={r.url} className={index === 0 ? 'af-primary' : 'af-store'} href={r.url} data-track={r.name === 'Apple Books' ? 'apple_books_buy' : r.name.toLowerCase() + '_buy'}>
+                    {r.name} <ArrowUpRight size={index === 0 ? 18 : 16} aria-hidden="true" />
+                  </a>
                 ))}
-                {amazonUrl && <a className="af-store" href={amazonUrl} data-track="amazon_buy">Amazon <ArrowUpRight size={16} aria-hidden="true" /></a>}
               </div>
               <p className="af-stores-label">Paperback &amp; hardcover · printed and shipped to your door</p>
               <div className="af-stores-row">
                 <PrintBuy bookId={book.id} backend={env.backendUrl} prices={((stores.printPrices as unknown as Record<string, [number, number]>)[book.id] ?? [20.09, 34.99])} />
-                {printLinks.map((r) => <a key={r.url} className="af-store" href={r.url}>{r.name} <ArrowUpRight size={16} aria-hidden="true" /></a>)}
+                {printLinks.map((r) => <a key={r.url} className="af-store" href={r.url} data-track="amazon_print_buy">{r.name} <ArrowUpRight size={16} aria-hidden="true" /></a>)}
               </div>
-              <p className="af-stores-label">Whole series</p>
+              <p className="af-stores-label">More in this series</p>
               <div className="af-stores-row">
-                <a className="af-store is-hot" href={stores.seriesGumroad[shelf.slug as keyof typeof stores.seriesGumroad]}>All {siblings.length} {shelf.name} books on Gumroad <ArrowUpRight size={16} aria-hidden="true" /></a>
-                <a className="af-store" href="/christmas">Bundles &amp; sale</a>
+                <a className="af-store is-hot" href={stores.seriesGumroad[shelf.slug as keyof typeof stores.seriesGumroad]}>Choose a {shelf.name} ebook on Gumroad <ArrowUpRight size={16} aria-hidden="true" /></a>
+                <a className="af-store" href="/christmas">See bundles</a>
               </div>
             </div>
           </div>

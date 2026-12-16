@@ -1,16 +1,12 @@
-import { retailOffer, titles, usd } from '@/lib/library';
-import retailers from '@/lib/hall-retailers.json';
+import { titles } from '@/lib/library';
+import { ebookStores } from '@/lib/ebookStores';
 
 export const dynamic = 'force-static';
 
 export function GET() {
   const offers = Object.fromEntries(titles.flatMap(book => {
-    const apple = retailOffer(book);
-    const stores = [
-      ...(apple ? [{ name: apple.name, url: apple.url }] : []),
-      ...(retailers[book.id as keyof typeof retailers] ?? []),
-    ];
-    return stores.length ? [[book.slug, { stores, price: usd.format(apple?.price ?? 6.99) }]] : [];
+    const offer = ebookStores(book);
+    return offer.stores.length ? [[book.slug, offer]] : [];
   }));
   return Response.json(offers);
 }

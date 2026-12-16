@@ -7,9 +7,9 @@ import { jacket, titles } from '@/lib/library';
 import { env } from '@/lib/env';
 import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
 
-const description = 'Browse all 636 books by Brian Spiker across 12 series from Apex Flow Publishing House.';
+const description = 'Choose a practical 90-day guide to building habits, handling stress or finding focus. Explore 636 self-help books in 12 series by Brian Spiker.';
 export const metadata = buildMetadata({
-  title: 'The Spiker Library',
+  title: 'Self-Help Books by Brian Spiker',
   description,
   path: '/',
   image: { url: new URL('/og-library.jpg', env.siteUrl).href, width: 1200, height: 630 },

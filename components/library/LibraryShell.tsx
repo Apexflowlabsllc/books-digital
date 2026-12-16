@@ -47,6 +47,8 @@ export function LibraryFooter() {
           <a href="/problems">Find by problem</a>
           <a href="/about-brian">The author</a>
           <a href="/contact">Contact</a>
+          <a href="https://www.apexflowlabs.com/legal/privacy">Privacy Policy</a>
+          <a href="https://www.apexflowlabs.com/legal/terms">Terms</a>
           <a href="/pulse">Apex Pulse <ArrowUpRight size={15} aria-hidden="true" /></a>
         </nav>
       </div>

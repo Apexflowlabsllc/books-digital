@@ -1,3 +1,4 @@
+import NetworkFooter from "../components/ecosystem/NetworkFooter";
 import Script from "next/script";
 import type { Metadata, Viewport } from 'next';
 import { env } from '@/lib/env';
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BookMagic />
         <PainBanner />
         {children}
+        <NetworkFooter site="publishing" />
         <Suspense fallback={null}><ReferralCapture /></Suspense>
         <script src="/embed/apex-events.js" async fetchPriority="low" />
       <Script src="https://assist.159.223.109.53.nip.io/w.js" strategy="lazyOnload" /></body>

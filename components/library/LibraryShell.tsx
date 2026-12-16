@@ -61,14 +61,6 @@ export function LibraryFooter() {
             <a href="https://www.facebook.com/1204899492712789" target="_blank" rel="noopener me">Publishing on Facebook</a>
             <a href="https://www.pinterest.com/apexflowpublishing/" target="_blank" rel="noopener me">Publishing on Pinterest</a>
           </div>
-          {network.groups.map((g) => (
-            <div key={g.label}>
-              <h2>{g.label}</h2>
-              {g.sites.filter((x) => !x.url.includes('books.apexflowlabs.com')).map((x) => (
-                <a key={x.id} href={x.url} rel="nofollow noopener">{x.name}</a>
-              ))}
-            </div>
-          ))}
         </div>
         <p className="af-network-copy">© {new Date().getFullYear()} Apex Flow Labs LLC</p>
       </div>

@@ -1,5 +1,7 @@
 import type { BookDetail } from './types';
 import appleBooks from './apple-books-us.json';
+import links from './store-links.json';
+import { isbnsForBookId } from './isbn';
 import verifiedAudiobooks from './verified-audiobooks.json';
 import { env } from './env';
 
@@ -39,9 +41,24 @@ export function bookEditions(book: EditionBook) {
     .filter(({ isbn, format }) => isbn || (format === 'audiobook' && hasOwnAudio(book)));
 }
 
+// Use the same ISBN match for the catalog cards, reader, detail page and structured data.
+// Only individual ebook listings belong here. Prices are the verified US list prices.
+const byEbookIsbn = new Map<string, Retailer[]>();
+for (const [id, sellers] of Object.entries(links.books)) {
+  const isbn = isbnsForBookId(id).ebook?.replace(/-/g, '');
+  if (!isbn) continue;
+  byEbookIsbn.set(isbn, sellers.map(({ name, url }) => ({
+    name, url, format: 'ebook', currency: 'USD', price: 6.99, country: 'US',
+  })));
+}
+
 export function retailersForBook(book: Pick<BookDetail, 'ebook_isbn'>): Retailer[] {
   const isbn = book.ebook_isbn?.replace(/-/g, '');
-  const listing = isbn && apple[isbn];
-  return listing ? [{ ...listing, format: 'ebook', name: 'Apple Books', currency: 'USD', country: 'US' }] : [];
+  if (!isbn || !/^\d{13}$/.test(isbn)) return [];
+  const listing = apple[isbn];
+  const others = byEbookIsbn.get(isbn) ?? [];
+  return listing
+    ? [{ ...listing, format: 'ebook', name: 'Apple Books', currency: 'USD', country: 'US' }, ...others]
+    : [...others];
 }
 

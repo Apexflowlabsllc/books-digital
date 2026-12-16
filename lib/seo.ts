@@ -153,8 +153,9 @@ export function fallbackBookSchema(book: Parameters<typeof bookEditions>[0] & Pi
       : {}),
   }));
 
+  const retailers = retailersForBook(book);
   const workExample = bookEditions(book).map(({ format, isbn, schemaFormat }) => {
-    const offers = retailersForBook(book).filter((store) => store.format === format).map((store) => ({
+    const offers = retailers.filter((store) => store.format === format).map((store) => ({
       '@type': 'Offer',
       url: store.url,
       seller: { '@type': 'Organization', name: store.name },

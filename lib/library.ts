@@ -69,7 +69,7 @@ export function shelfDetails(index: number): SeriesDetail {
   const subject = subjects[index];
   return {
     slug: shelf.slug, name: shelf.name, color_hex: shelf.accent, wave: shelf.wave as BookSummary['wave'],
-    book_count: books.length, books_available: books.filter((book) => book.listed).length,
+    book_count: books.length, books_available: books.filter((book) => retailOffer(book)).length,
     intensity: 0, short_desc: subject.description, long_desc: subject.description, sample_title: books[0].title,
     books: books.map(bookSummary),
   };
@@ -79,6 +79,6 @@ export function hasFormat(book: LibraryBook, format: string) {
   return format === 'all' || bookEditions(editionBook(book)).some((edition) => edition.format === format);
 }
 
-const prices = titles.filter((book) => book.listed).map((book) => retailOffer(book)?.price).filter((price): price is number => typeof price === 'number');
+const prices = titles.map((book) => retailOffer(book)?.price).filter((price): price is number => typeof price === 'number');
 export const lowestVerifiedPrice = Math.min(...prices);
 export const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });

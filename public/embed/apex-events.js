@@ -58,6 +58,8 @@
     var t = e.target && e.target.closest ? e.target.closest('[data-track-checkout],[data-track],a[href]') : null;
     if (!t) return;
     if (t.hasAttribute('data-track-checkout')) { track('checkout_start', { entry: 'shopify' }); flush(); return; }
+    // A second click closes the preview. Only count opening it.
+    if (t.tagName === 'SUMMARY' && t.parentElement && t.parentElement.open) return;
     var id = t.getAttribute('data-track');
     if (id) return track('cta_click', { id: id.slice(0, 40) });
     try {

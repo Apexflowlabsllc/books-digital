@@ -15,6 +15,8 @@ export const metadata = buildMetadata({
   image: { url: new URL('/og-library.jpg', env.siteUrl).href, width: 1200, height: 630 },
 });
 
+export const revalidate = 300;
+
 export default function HomePage() {
   return <LibraryShell storefront>
     <JsonLdSchema bundle={null} fallback={fallbackPageSchema('/','Apex Flow Publishing House')} />

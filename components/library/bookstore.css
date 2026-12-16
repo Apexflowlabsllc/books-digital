@@ -823,3 +823,30 @@ a.is-shake, img.is-shake { display: inline-block; }
   .bs-start li > a { grid-template-columns: clamp(76px, 18vw, 100px) minmax(0, 1fr); gap: 20px; }
   .bs-start span { margin-top: 10px; }
 }
+
+/* One daily title, its opening, and a direct path to purchase. */
+.bs .bs-pick {
+  display:grid; grid-template-columns:minmax(124px,200px) minmax(0,1fr);
+  gap:clamp(26px,6vw,90px); align-items:center; max-width:1060px; background:var(--bs-night);
+  padding-block:clamp(42px,6vw,86px); color:var(--bs-ivory);
+}
+.bs .bs-pick-jacket { display:block; transform:rotate(-3deg); border-radius:4px 10px 10px 4px; overflow:hidden;
+  box-shadow:0 20px 38px #0008, 6px 2px 0 #9a794d; }
+.bs .bs-pick-jacket img { display:block; width:100%; height:auto; }
+.bs .bs-pick-body { min-width:0; }
+.bs .bs-pick-label { color:var(--bs-lime); font:700 .82rem/1.5 var(--bs-sans); letter-spacing:.09em; text-transform:uppercase; }
+.bs .bs-pick-label span { padding-inline:.27em; }
+.bs .bs-pick h2 { font:500 clamp(2rem,5vw,4.65rem)/1.04 var(--bs-serif); letter-spacing:-.035em; margin:.35em 0; text-wrap:balance; }
+.bs .bs-pick blockquote { max-width:60ch; color:#e4d4c0; font:italic clamp(1.11rem,1.5vw,1.33rem)/1.55 var(--bs-serif); margin:0 0 1.25em; }
+.bs .bs-pick-links { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem 1.4rem; }
+.bs .bs-pick-links a { display:inline-flex; align-items:center; gap:.5rem; min-height:46px; font:650 1rem/1.4 var(--bs-sans); text-decoration:underline; text-underline-offset:.25em; }
+.bs .bs-pick-links a:first-child { background:var(--bs-lime); color:var(--bs-ink); padding:.8rem 1.35rem; border-radius:2rem; text-decoration:none; }
+.bs .bs-pick a:focus-visible { outline:3px solid var(--bs-ivory); outline-offset:5px; }
+@media(max-width:680px){
+  .bs .bs-pick { grid-template-columns:84px minmax(0,1fr); gap:1.35rem 1.2rem; }
+  .bs .bs-pick-body { display:contents; }
+  .bs .bs-pick-jacket { grid-row:1/3; }
+  .bs .bs-pick-label { align-self:end; font-size:.7rem; }
+  .bs .bs-pick h2 { align-self:start; margin:0; font-size:clamp(1.55rem,6vw,2.25rem); overflow-wrap:anywhere; }
+  .bs .bs-pick blockquote,.bs .bs-pick-links { grid-column:1/-1; margin:0; }
+}

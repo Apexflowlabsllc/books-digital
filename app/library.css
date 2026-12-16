@@ -194,6 +194,45 @@ body:has(.af-site) { background: var(--af-paper); color-scheme: dark; }
 .af-detail .af-subtitle { font-size: clamp(21px, 2.4vw, 28px); font-weight: 650; line-height: 1.35; }
 .af-byline { margin: 9px 0; font-weight: 650; }
 .af-byline a { color: var(--af-violet); text-decoration: underline; text-underline-offset: 3px; }
+.af-book-media { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:2rem; margin-top:2rem; }
+.af-book-media > div, .af-book-media article { min-width:0; scroll-margin-top:6rem; }
+.af-book-media h2 { font: 500 2rem/1.2 var(--af-serif); }
+.af-book-media h3 { margin:.6rem 0; }
+.af-book-media video, .af-book-media audio { width:100%; max-height:72vh; border-radius:12px; }
+.af-book-media details { margin:1rem 0; }
+.af-book-media summary { cursor:pointer; }
+.af-book-media details p { white-space:pre-line; max-height:24rem; overflow:auto; }
+.af-sample {
+  margin: 1.1rem 0;
+  border-block: 1px solid var(--af-line);
+  color: var(--af-ink);
+  scroll-margin-top: 6rem;
+}
+.af-sample summary {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  cursor: pointer;
+  min-height: 52px;
+  font: 650 1rem/1.4 var(--af-sans);
+  color: var(--af-ink);
+  list-style: none;
+}
+.af-sample summary::-webkit-details-marker { display: none; }
+.af-sample summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.af-sample summary svg { color: var(--af-violet); }
+.af-sample-arrow { margin-left: auto; }
+.af-sample[open] .af-sample-arrow { transform: rotate(180deg); }
+.af-sample-page { scroll-margin-top: 8rem; padding: 1rem 0 1.3rem; overflow-wrap: anywhere; }
+.af-sample-page h2 { margin: .35rem 0 .8rem; font: 500 clamp(1.45rem, 3vw, 2.1rem)/1.15 var(--af-serif); }
+.af-sample-page blockquote {
+  margin: 0 0 1rem;
+  max-width: 55ch;
+  white-space: pre-line;
+  font: 400 clamp(1.12rem, 1.6vw, 1.3rem)/1.62 var(--af-serif);
+  color: var(--af-ink);
+}
+.af-detail #ebook-stores { scroll-margin-top: 6rem; }
 .af-detail-lead { font-size: clamp(18px, 1.62vw, 22px); max-width: 57ch; }
 .af-buy { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .af-buy p { font-weight: 650; }

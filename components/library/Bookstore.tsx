@@ -5,6 +5,35 @@ import { BookFilm } from './BookFilm';
 import { LampShelves } from './LampShelves';
 import { CHRISTMAS_OFFERS, christmasActive } from '@/lib/christmas';
 import './bookstore.css';
+import { dailyReading, filmsFor, releasedEpisodes } from '@/lib/dailyReading';
+import firstPages from '@/lib/first-pages.json';
+
+export function TodaysBook() {
+  const { book, slot } = dailyReading();
+  const base = '/books/' + book.slug;
+  const sample = firstPages[book.id as keyof typeof firstPages];
+  const here = filmsFor(book.id);
+  const latest = releasedEpisodes()[0];
+  const opening = sample[1].split(/\n+/)[0];
+  const text = opening.length > 230 ? opening.slice(0,225).replace(/\s+\S*$/, '') + '…' : opening;
+  return <section className="bs-pick bs-bound" id="daily-book" aria-labelledby="daily-heading">
+    <a href={base} className="bs-pick-jacket" aria-label={'See ' + book.title} data-track="daily_cover">
+      <img src={jacket(book, 480)} alt="" width={480} height={768} loading="lazy" decoding="async" />
+    </a>
+    <div className="bs-pick-body">
+      <p className="bs-pick-label">Today’s read <span>·</span> {String(slot).padStart(3,'0')} / 636 <span>·</span> {shelves[book.shelf].name}</p>
+      <h2 id="daily-heading"><a href={base} data-track="daily_title">{book.title}</a></h2>
+      <blockquote>“{text}”</blockquote>
+      <div className="bs-pick-links">
+        <a href={base+'#sample-reading'} data-track="daily_read">Read the opening <ArrowRight size={17} aria-hidden="true" /></a>
+        <a href={base+'#ebook-stores'} data-track="daily_stores">Find the ebook · US $6.99</a>
+        {here.some(v=>v.kind==='cartoon') && <a href={base+'#cartoon'} data-track="daily_cartoon">Watch the cartoon</a>}
+        {here.some(v=>v.kind==='explainer') && <a href={base+'#explainer'} data-track="daily_explainer">Watch the 45-second guide</a>}
+        {latest && <a href={'/books/'+latest.book.slug+'#podcast'} data-track="daily_podcast">Latest podcast · {latest.book.title}</a>}
+      </div>
+    </div>
+  </section>;
+}
 
 const booksByShelf = shelves.map((_, index) => titles
   .filter((book) => book.shelf === index)
@@ -74,6 +103,7 @@ export function Bookstore() {
     <div className="bs">
       <BookFilm total={titles.length} shelves={shelves.map((s, i) => ({ name: s.name, slug: s.slug, accent: s.accent, first: booksByShelf[i][0].id, books: booksByShelf[i].map((b) => ({ id: b.id, slug: b.slug, title: b.title })) }))} />
 
+      <TodaysBook />
       <StartHere />
       <section className="sys" aria-labelledby="sys-t">
         <p className="hiw-kicker">The system</p>

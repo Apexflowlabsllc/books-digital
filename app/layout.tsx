@@ -82,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Suspense fallback={null}>
           <ReferralCapture />
         </Suspense>
+        <script src="https://www.apexflowlabs.com/af-growth.js" defer />
         <Script src="/pulse-status.js" strategy="afterInteractive" />
         <Script src="https://www.apexflowlabs.com/embed/apex-arcade.js" data-side="left" data-bottom="92" strategy="lazyOnload" />
         <NetworkFooter site="publishing" />

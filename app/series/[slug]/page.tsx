@@ -4,10 +4,11 @@ import { PageShell } from '@/components/PageShell';
 import { ChristmasPromo } from '@/components/ChristmasPromo';
 import { BookCard } from '@/components/BookCard';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
-import { getSeries, getSeriesSeo } from '@/lib/api';
+import { getCatalog, getSeries, getSeriesSeo } from '@/lib/api';
 import { buildMetadata, fallbackSeriesSchema } from '@/lib/seo';
 import { intensityGlyphs, seriesCountLabel, waveLabel } from '@/lib/utils';
 import { empty } from '@/lib/voice';
+import { CrossSellPair } from '@/components/CrossSellPair';
 
 interface SeriesRouteProps {
   params: Promise<{ slug: string }>;
@@ -28,7 +29,7 @@ export const revalidate = 3600;
 
 export default async function SeriesDetailPage({ params }: SeriesRouteProps) {
   const { slug } = await params;
-  const [series, seo] = await Promise.all([getSeries(slug), getSeriesSeo(slug)]);
+  const [series, seo, catalog] = await Promise.all([getSeries(slug), getSeriesSeo(slug), getCatalog()]);
 
   if (!series) notFound();
 
@@ -111,6 +112,16 @@ export default async function SeriesDetailPage({ params }: SeriesRouteProps) {
           </div>
         )}
       </section>
+
+      <CrossSellPair
+        placement="category"
+        variant="category"
+        focusSeries={[series.slug]}
+        excludeSlugs={books.map((book) => book.slug)}
+        seriesSlug={series.slug}
+        seriesName={series.name}
+        catalogBooks={catalog?.books}
+      />
     </PageShell>
   );
 }

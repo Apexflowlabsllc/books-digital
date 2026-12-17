@@ -17,7 +17,7 @@ import { EmailGate } from '@/components/EmailGate';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { ClusterHub } from '@/components/ClusterHub';
 import { ComingSoonBook } from '@/components/ComingSoonBook';
-import { getBook, getCluster } from '@/lib/api';
+import { getBook, getCatalog, getCluster } from '@/lib/api';
 import { getAudioPreviewPool, getPodcastPreviewPool } from '@/lib/preview-pool';
 import {
   bookAnswersFaq,
@@ -29,6 +29,7 @@ import { SHOW_PODCAST_VIDEO_ON_BOOK } from '@/lib/flags';
 import { getClusterBySlug, isClusterSlug } from '@/lib/clusters';
 import { isComingSoonBook } from '@/lib/series-status';
 import { imageProxy, intensityGlyphs, waveLabel } from '@/lib/utils';
+import { CrossSellPair } from '@/components/CrossSellPair';
 
 interface BookRouteProps {
   params: Promise<{ slug: string }>;
@@ -84,19 +85,23 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
   // a backend call on URLs that are SEO landing pages, not books.
   if (isClusterSlug(slug)) {
     const cluster = getClusterBySlug(slug)!;
-    const { books } = await getCluster(cluster.slug, cluster.fallbackSeriesSlugs);
+    const [{ books }, catalog] = await Promise.all([
+      getCluster(cluster.slug, cluster.fallbackSeriesSlugs),
+      getCatalog(),
+    ]);
     return (
       <PageShell>
         <JsonLdSchema bundle={null} fallback={fallbackClusterSchema(cluster, books)} />
-        <ClusterHub cluster={cluster} books={books} />
+        <ClusterHub cluster={cluster} books={books} catalogBooks={catalog?.books} />
       </PageShell>
     );
   }
 
-  const [book, audioPool, podcastPool] = await Promise.all([
+  const [book, audioPool, podcastPool, catalog] = await Promise.all([
     getBook(slug),
     getAudioPreviewPool(),
     getPodcastPreviewPool(),
+    getCatalog(),
   ]);
 
   if (!book) notFound();
@@ -109,6 +114,7 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
       <PageShell seriesColor={book.series_color}>
         <JsonLdSchema bundle={null} fallback={fallbackBookSchema(book)} />
         <ComingSoonBook book={book} />
+        <CrossSellPair placement="conversion" variant="book" anchor={book} catalogBooks={catalog?.books} />
           <div className="container-x pb-8"><ChristmasPromo variant="badge" /></div>
       </PageShell>
     );
@@ -219,6 +225,8 @@ export default async function BookDetailPage({ params }: BookRouteProps) {
           ) : null}
         </div>
       </section>
+
+      <CrossSellPair placement="book" variant="book" anchor={book} catalogBooks={catalog?.books} />
 
       {/* Audiobook — Polly Neural narration. Authentic books play full
           length; non-authentic borrow a peer's MP3 capped at 30s. */}

@@ -5,6 +5,7 @@ import { buildMetadata } from '@/lib/seo';
 import { env } from '@/lib/env';
 import { ENCYCLOPEDIA, PHRASE_COUNT, TERM_COUNT, encyclopediaSchema } from '@/lib/encyclopedia';
 import { EncyclopediaList } from './EncyclopediaList';
+import { CrossSellPair } from '@/components/CrossSellPair';
 
 export const metadata = buildMetadata({
   title: 'The Self-Help Encyclopedia — Apex Flow Publishing House',
@@ -73,6 +74,8 @@ export default async function EncyclopediaPage() {
           )}
         </ul>
       </section>
+
+      <CrossSellPair placement="reader" variant="category" />
     </PageShell>
   );
 }

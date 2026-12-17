@@ -10,6 +10,8 @@ import { FORMAT_LABEL, FORMAT_NOTE, FORMAT_ORDER } from '@/lib/pricing';
 import { catalogFacts } from '@/lib/catalogFacts';
 import { seriesShelves } from '@/lib/seriesShelves';
 import { ChristmasPromo } from '@/components/ChristmasPromo';
+import { BundleOffers } from '@/components/BundleOffers';
+import { EcosystemCrossSell } from '@/components/EcosystemCrossSell';
 
 export async function generateMetadata() {
   const catalog = await getCatalog();
@@ -127,6 +129,9 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      <EcosystemCrossSell placement="home" />
+      <BundleOffers placement="home" />
 
       {/* ── WHAT MAKES THEM DIFFERENT ───────────────────────────────── */}
       <section className="relative z-10 px-6 py-16">

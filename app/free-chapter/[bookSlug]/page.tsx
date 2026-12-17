@@ -4,8 +4,9 @@ import { PageShell } from '@/components/PageShell';
 import { Cover } from '@/components/Cover';
 import { EmailGate } from '@/components/EmailGate';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
-import { getBook, getPageSeo } from '@/lib/api';
+import { getBook, getCatalog, getPageSeo } from '@/lib/api';
 import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
+import { CrossSellPair } from '@/components/CrossSellPair';
 
 interface FreeChapterProps {
   params: Promise<{ bookSlug: string }>;
@@ -29,9 +30,10 @@ export const revalidate = 3600;
 export default async function FreeChapterPage({ params, searchParams }: FreeChapterProps) {
   const { bookSlug } = await params;
   const sp = await searchParams;
-  const [book, seo] = await Promise.all([
+  const [book, seo, catalog] = await Promise.all([
     getBook(bookSlug),
     getPageSeo(`/free-chapter/${bookSlug}`),
+    getCatalog(),
   ]);
 
   if (!book) notFound();
@@ -94,6 +96,8 @@ export default async function FreeChapterPage({ params, searchParams }: FreeChap
           </div>
         </div>
       </section>
+
+      <CrossSellPair placement="conversion" variant="book" anchor={book} catalogBooks={catalog?.books} />
     </PageShell>
   );
 }

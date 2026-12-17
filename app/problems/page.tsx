@@ -4,6 +4,7 @@ import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { buildMetadata, collectionPageSchema } from '@/lib/seo';
 import { PROBLEM_PAGES } from '@/lib/problems';
 import { TERM_COUNT } from '@/lib/encyclopedia';
+import { CrossSellPair } from '@/components/CrossSellPair';
 
 export const metadata = buildMetadata({
   title: 'Start with the problem — Apex Flow Publishing House',
@@ -75,6 +76,8 @@ export default function ProblemsIndex() {
           . These are the ones with enough written about them to stand as their own page.
         </p>
       </section>
+
+      <CrossSellPair placement="reader" variant="category" />
     </PageShell>
   );
 }

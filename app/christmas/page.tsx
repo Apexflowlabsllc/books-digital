@@ -20,7 +20,12 @@ export async function generateMetadata() {
   });
 }
 
-export default function ChristmasPage() {
+export default async function ChristmasPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ series?: string }>;
+}) {
+  const series = (await searchParams).series ?? '';
   return (
     <PageShell>
       <JsonLdSchema bundle={null} fallback={fallbackPageSchema(CHRISTMAS_PATH, 'Christmas 2026 Book Bundles')} />
@@ -44,7 +49,7 @@ export default function ChristmasPage() {
         </section>
       )}
       {!christmasActive() && <h1 className="container-x pt-16 font-display text-5xl">Christmas 2026</h1>}
-      <ChristmasCollection path="/christmas" />
+      <ChristmasCollection path="/christmas" initialSeries={series} />
     </PageShell>
   );
 }

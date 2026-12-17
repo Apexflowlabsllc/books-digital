@@ -7,6 +7,7 @@ import { buildMetadata, fallbackPageSchema, collectionPageSchema } from '@/lib/s
 import { empty } from '@/lib/voice';
 import { catalogFacts } from '@/lib/catalogFacts';
 import { catalogSelection } from '@/lib/catalogSelection';
+import { CrossSellPair } from '@/components/CrossSellPair';
 
 export const metadata = buildMetadata({
   title: 'All books — Apex Flow Publishing House',
@@ -95,6 +96,8 @@ export default async function BooksPage({ searchParams }: {
           <CatalogFilters key={JSON.stringify(initial)} books={books} initial={initial} seriesAvailability={seriesAvailability} />
         )}
       </section>
+
+      <CrossSellPair placement="category" variant="category" catalogBooks={books} />
     </PageShell>
   );
 }

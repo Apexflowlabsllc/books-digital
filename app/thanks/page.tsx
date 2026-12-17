@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { PageShell } from '@/components/PageShell';
 import { Confetti } from '@/components/Confetti';
 import { buildMetadata } from '@/lib/seo';
-import { backendSafe } from '@/lib/api';
+import { backendSafe, getBook } from '@/lib/api';
+import { CrossSellPair } from '@/components/CrossSellPair';
 
 export const metadata = {
   ...buildMetadata({
@@ -56,6 +57,7 @@ export default async function ThanksPage({ searchParams }: ThanksProps) {
     ? await backendSafe<OrderResponse>(`/api/v1/orders/${sessionId}`, { revalidate: 0 })
     : null;
 
+  const orderedBook = order?.bookSlug ? await getBook(order.bookSlug) : null;
   const title = order?.bookTitle;
   const formats = formatList(order?.formats);
   const physical = isPhysical(order?.formats);
@@ -125,6 +127,15 @@ export default async function ThanksPage({ searchParams }: ThanksProps) {
           </Link>
         </div>
       </section>
+
+      <CrossSellPair
+        placement="conversion"
+        variant={orderedBook ? 'book' : 'category'}
+        anchor={orderedBook ?? undefined}
+        bookTitle={title}
+        seriesSlug={orderedBook?.series_slug}
+        seriesName={orderedBook?.series_name}
+      />
     </PageShell>
   );
 }

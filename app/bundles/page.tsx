@@ -6,6 +6,8 @@ import { ChristmasCollection } from '@/components/ChristmasCollection';
 import { christmasActive } from '@/lib/christmas';
 import { getPageSeo } from '@/lib/api';
 import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
+import { BundleOffers } from '@/components/BundleOffers';
+import { EcosystemCrossSell } from '@/components/EcosystemCrossSell';
 
 export async function generateMetadata() {
   return buildMetadata({
@@ -19,8 +21,13 @@ export async function generateMetadata() {
 
 export const dynamic = 'force-dynamic';
 
-export default async function BundlesPage() {
+export default async function BundlesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ series?: string }>;
+}) {
   const active = christmasActive();
+  const series = (await searchParams).series ?? '';
   const seo = await getPageSeo('/bundles');
 
   return (
@@ -33,14 +40,20 @@ export default async function BundlesPage() {
           ? 'Give three ebooks, a full series, or the released library across all 12 series.'
           : 'Find your next series or contact us about a collection.'}
       />
-      {active ? <ChristmasCollection path="/bundles" /> : (
-        <section className="container-x py-12">
-          <div className="flex flex-wrap gap-3">
-            <Link href="/series" className="cta-primary">Explore the series</Link>
-            <Link href="/contact" className="cta-secondary">Ask about collections</Link>
-          </div>
-        </section>
+      {active ? <ChristmasCollection path="/bundles" initialSeries={series} /> : (
+        <BundleOffers
+          placement="category"
+          context={series ? { seriesSlug: series, seriesName: series } : undefined}
+        />
       )}
+      {active ? (
+        <BundleOffers
+          mode="academy"
+          placement="category"
+          context={series ? { seriesSlug: series } : undefined}
+        />
+      ) : null}
+      <EcosystemCrossSell placement="category" />
       <section className="border-t border-line bg-bg-subtle">
         <div className="container-x py-16">
           <Link href="/founder-edition" className="flex flex-col gap-2 border border-accent/40 bg-bg p-8 transition-colors hover:border-accent">

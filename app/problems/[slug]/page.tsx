@@ -8,6 +8,7 @@ import { env } from '@/lib/env';
 import { getCatalog } from '@/lib/api';
 import { PROBLEM_PAGES, findProblem } from '@/lib/problems';
 import { matchProblem } from '@/lib/problemMatch';
+import { CrossSellPair } from '@/components/CrossSellPair';
 
 export const revalidate = 3600;
 
@@ -190,6 +191,16 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
           </p>
         </div>
       </section>
+
+      <CrossSellPair
+        placement="reader"
+        variant="category"
+        focusSeries={[...new Set(picks.map((book) => book.series_slug))]}
+        excludeSlugs={picks.map((book) => book.slug)}
+        seriesSlug={picks[0]?.series_slug}
+        seriesName={p.entry.term}
+        catalogBooks={books}
+      />
     </PageShell>
   );
 }

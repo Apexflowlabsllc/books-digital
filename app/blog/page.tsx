@@ -5,6 +5,7 @@ import { GuideSearch } from '@/components/GuideSearch';
 import { buildMetadata, collectionPageSchema } from '@/lib/seo';
 import { getCatalog } from '@/lib/api';
 import { BLOG_POSTS } from '@/lib/blog';
+import { CrossSellPair } from '@/components/CrossSellPair';
 
 export const metadata = buildMetadata({
   title: 'The Apex Flow Blog — Apex Flow Publishing House',
@@ -69,6 +70,8 @@ export default async function BlogIndex() {
           ))}
         </ul>
       </section>
+
+      <CrossSellPair placement="reader" variant="category" catalogBooks={books} />
     </PageShell>
   );
 }

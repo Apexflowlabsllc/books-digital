@@ -10,6 +10,7 @@ import { empty } from '@/lib/voice';
 import type { SeriesSummary, Wave } from '@/lib/types';
 import { seriesCountLabel, waveLabel } from '@/lib/utils';
 import { seriesShelves } from '@/lib/seriesShelves';
+import { CrossSellPair } from '@/components/CrossSellPair';
 
 export const metadata = buildMetadata({
   title: 'The 12 series — Apex Flow Publishing House',
@@ -98,6 +99,8 @@ export default async function SeriesPage() {
           </div>
         )}
       </section>
+
+      <CrossSellPair placement="category" variant="category" catalogBooks={catalog?.books} />
     </PageShell>
   );
 }

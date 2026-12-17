@@ -8,6 +8,7 @@ import { env } from '@/lib/env';
 import { getCatalog } from '@/lib/api';
 import { BLOG_POSTS, findPost, postSource } from '@/lib/blog';
 import { matchProblem } from '@/lib/problemMatch';
+import { CrossSellPair } from '@/components/CrossSellPair';
 
 export const revalidate = 3600;
 
@@ -123,6 +124,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         </section>
       )}
+
+      <CrossSellPair
+        placement="reader"
+        variant="category"
+        focusSeries={[...new Set(picks.map((book) => book.series_slug))]}
+        excludeSlugs={picks.map((book) => book.slug)}
+        seriesSlug={picks[0]?.series_slug}
+        seriesName={post.term}
+        bookTitle={post.title}
+        catalogBooks={books}
+      />
     </PageShell>
   );
 }

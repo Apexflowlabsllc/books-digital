@@ -17,9 +17,25 @@ export const metadata = buildMetadata({
 
 export const revalidate = 300;
 
+const ORG_KNOWS_ABOUT = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': 'https://books.apexflowlabs.com/#organization-topics',
+  name: 'Apex Flow Publishing House',
+  url: 'https://books.apexflowlabs.com/',
+  knowsAbout: [
+    'Self-Help Books',
+    '90-Day Habit & Focus Guides',
+    'Stress Management Guides',
+    'Digital Publishing',
+    'Personal Development Library',
+  ],
+};
+
 export default function HomePage() {
   return <LibraryShell storefront>
     <JsonLdSchema bundle={null} fallback={fallbackPageSchema('/','Apex Flow Publishing House')} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_KNOWS_ABOUT) }} />
     <Bookstore />
     <section className="af-pulse-home" aria-labelledby="pulse-home-title">
       <div className="af-wrap">

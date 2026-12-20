@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <NetworkFooter site="publishing" />
         <Suspense fallback={null}><ReferralCapture /></Suspense>
         <script src="/embed/apex-events.js" async fetchPriority="low" />
-      <Script src="https://www.apexflowlabs.com/af-growth.js" strategy="afterInteractive" /><Script src="https://assist.159.223.109.53.nip.io/w.js" strategy="lazyOnload" /></body>
+      <Script src="https://www.apexflowlabs.com/af-growth.js" strategy="afterInteractive" /><Script src="https://assist.159.223.109.53.nip.io/w.js" data-side="right" strategy="lazyOnload" /></body>
     </html>
   );
 }

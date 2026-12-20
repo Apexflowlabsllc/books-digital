@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { BookCard } from './BookCard';
-import { CrossSellPair } from './CrossSellPair';
 import { CLUSTERS, getSiblings, type Cluster } from '@/lib/clusters';
 import { empty } from '@/lib/voice';
 import type { BookSummary } from '@/lib/types';
@@ -8,7 +7,6 @@ import type { BookSummary } from '@/lib/types';
 interface ClusterHubProps {
   cluster: Cluster;
   books: BookSummary[];
-  catalogBooks?: BookSummary[];
 }
 
 /* SEO landing page for a topic cluster. Renders the cluster's H1
@@ -16,7 +14,7 @@ interface ClusterHubProps {
  * filter) returned, internal links back into the storefront, and a
  * sibling-clusters rail at the bottom for crawl coverage.
  */
-export function ClusterHub({ cluster, books, catalogBooks }: ClusterHubProps) {
+export function ClusterHub({ cluster, books }: ClusterHubProps) {
   const siblings = getSiblings(cluster.slug, 5);
 
   return (
@@ -107,16 +105,6 @@ export function ClusterHub({ cluster, books, catalogBooks }: ClusterHubProps) {
           </div>
         </div>
       </section>
-
-      <CrossSellPair
-        placement="category"
-        variant="category"
-        focusSeries={[...new Set([...cluster.fallbackSeriesSlugs, ...books.map((book) => book.series_slug)])]}
-        excludeSlugs={books.map((book) => book.slug)}
-        seriesSlug={cluster.fallbackSeriesSlugs[0]}
-        seriesName={cluster.name}
-        catalogBooks={catalogBooks}
-      />
     </>
   );
 }

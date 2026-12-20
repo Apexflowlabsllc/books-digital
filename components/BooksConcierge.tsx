@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { MessageSquare, X, Send, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { ModalCrossSell } from './ModalCrossSell';
 
 type Role = 'user' | 'assistant';
 type Msg = { id: string; role: Role; body: string };
@@ -146,8 +145,6 @@ export function BooksConcierge() {
                 <ChatBubble role="assistant" body="" typing />
               ) : null}
             </div>
-
-            {open ? <ModalCrossSell /> : null}
 
             {messages.length <= 2 ? (
               <div className="relative z-10 flex flex-wrap gap-2 border-t border-line bg-bg-subtle/30 px-5 py-3">

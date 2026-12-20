@@ -1,9 +1,9 @@
 import { redirect } from 'next/navigation';
-
-// /podcast/[slug] retired with the rest of the podcast surface —
-// individual episodes never shipped a backend endpoint, and podcast
-// playback now lives on each book detail page. Stale inbound links
-// land on the catalog.
-export default function PodcastEpisodePage(): never {
-  redirect('/books');
+import { findTitle } from '@/lib/library';
+import { filmsFor } from '@/lib/dailyReading';
+export default async function PodcastEpisodePage({params}:{params:Promise<{slug:string}>}):Promise<never> {
+  const {slug} = await params;
+  const book = findTitle(slug);
+  if (!book) redirect('/podcast');
+  redirect('/books/'+book.slug+(filmsFor(book.id).some(m=>m.kind==='podcast')?'#podcast':''));
 }

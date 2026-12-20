@@ -1,7 +1,5 @@
-import { Nav } from './Nav';
 import { NavUserMenu } from './auth/NavUserMenu';
-import { Footer } from './Footer';
-import { AuthorityFooter } from './AuthorityFooter';
+import { LibraryFooter, LibraryHeader } from './library/LibraryShell';
 import { cn } from '@/lib/utils';
 import { createClient } from '@/lib/supabase/server';
 import { supabaseConfigured } from '@/lib/env';
@@ -37,14 +35,13 @@ export async function PageShell({ children, className, seriesColor }: PageShellP
 
   return (
     <div
-      className={cn('flex min-h-screen flex-col', className)}
+      className={cn('af-legacy flex min-h-screen flex-col', className)}
       style={seriesColor ? ({ '--series-color': seriesColor } as React.CSSProperties) : undefined}
     >
-      <a href="#main-content" className="skip-link">Skip to content</a>
-      <Nav userEmail={userEmail} accountMenu={userEmail ? <NavUserMenu email={userEmail} /> : null} />
+      <a href="#main-content" className="af-skip">Skip to content</a>
+      <LibraryHeader account={userEmail ? <NavUserMenu email={userEmail} /> : undefined} />
       <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
-      <AuthorityFooter />
-      <Footer />
+      <LibraryFooter />
     </div>
   );
 }

@@ -39,6 +39,8 @@ const FOOTER_COLUMNS = [
     links: [
       { href: '/founder-edition', label: 'Founder Edition — $9,999' },
       { href: '/contact', label: 'Contact' },
+      { href: 'https://www.apexflowlabs.com/legal/privacy', label: 'Privacy Policy' },
+      { href: 'https://www.apexflowlabs.com/legal/terms', label: 'Terms' },
     ],
   },
 ];

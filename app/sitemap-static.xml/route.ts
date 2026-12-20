@@ -1,3 +1,6 @@
+import { LANE_PAGES } from '@/lib/lanes';
+import { ENCYCLOPEDIA, termSlug } from '@/lib/encyclopedia';
+import { legacyQuestions } from '@/lib/legacyQuestions';
 import { env } from '@/lib/env';
 import { urlsetXml } from '@/lib/xml';
 import { CLUSTERS } from '@/lib/clusters';
@@ -21,6 +24,7 @@ const STATIC_PATHS: Array<{ path: string; priority: number; changefreq: string }
   { path: '/pulse', priority: 0.5, changefreq: 'monthly' },
   { path: '/problems', priority: 0.85, changefreq: 'weekly' },
   { path: '/encyclopedia', priority: 0.8, changefreq: 'weekly' },
+  { path: '/how-it-works', priority: 0.95, changefreq: 'monthly' },
   { path: '/blog', priority: 0.8, changefreq: 'weekly' },
 ];
 
@@ -51,11 +55,12 @@ const BLOG_PATHS = BLOG_POSTS.map((p) => ({
 
 export function GET() {
   const siteUrl = env.siteUrl.replace(/\/$/, '');
-  const today = new Date().toISOString().slice(0, 10);
 
-  const entries = [...STATIC_PATHS, ...CLUSTER_PATHS, ...PROBLEM_PATHS, ...BLOG_PATHS].map((s) => ({
+  const questionPaths = ["/faq", "/questions", ...legacyQuestions.map(({ slug }) => "/questions/" + slug)].map(path => ({path,priority:.8,changefreq:"monthly"}));
+  const termPaths = ENCYCLOPEDIA.map((e) => ({ path: '/encyclopedia/' + termSlug(e.term), priority: .8, changefreq: 'monthly' }));
+  const helpPaths = [{ path: '/help', priority: .9, changefreq: 'weekly' }, ...LANE_PAGES.map((x) => ({ path: '/help/' + x.slug, priority: .8, changefreq: 'monthly' }))];
+  const entries = [...helpPaths, ...termPaths, ...questionPaths, ...STATIC_PATHS, ...CLUSTER_PATHS, ...PROBLEM_PATHS, ...BLOG_PATHS].map((s) => ({
     loc: `${siteUrl}${s.path}`,
-    lastmod: today,
     priority: s.priority,
     changefreq: s.changefreq,
   }));

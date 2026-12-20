@@ -3,7 +3,6 @@ import { Hero } from '@/components/Hero';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { getPageSeo } from '@/lib/api';
 import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
-import { inquiryMailto, ORDERS_INBOX } from '@/lib/bundleOffers';
 
 export const metadata = buildMetadata({
   title: 'Contact — Apex Flow Publishing House',
@@ -14,18 +13,8 @@ export const metadata = buildMetadata({
 
 export const revalidate = 3600;
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+export default async function ContactPage() {
   const seo = await getPageSeo('/contact');
-  const query = await searchParams;
-  const intent = typeof query.intent === 'string' ? query.intent : '';
-  const clip = (value: string) => value.replace(/[\r\n<>]/g, ' ').replace(/\s+/g, ' ').slice(0, 120).trim();
-  const series = typeof query.series === 'string' ? clip(query.series) : '';
-  const book = typeof query.book === 'string' ? clip(query.book) : '';
-  const bundleIntent = intent === 'series-bundle' || intent === 'academy-bundle' ? intent : null;
 
   return (
     <PageShell>
@@ -42,28 +31,6 @@ export default async function ContactPage({
         }
         body="Press, speaking, bulk orders, interview requests, partnership inbounds. Choose the right inbox below — picking the wrong one just slows the reply."
       />
-
-      {bundleIntent ? (
-        <section className="container-x pb-4">
-          <div className="border border-accent/40 bg-bg-subtle p-6">
-            <p className="eyebrow mb-2 text-accent">Collection quote</p>
-            <h2 className="font-display text-3xl text-ink">
-              {bundleIntent === 'academy-bundle'
-                ? 'Books + Apex Flow Academy learning bundle'
-                : 'Complete topic / series bundle'}
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm text-ink-dim">
-              {series ? <>Topic or series: {series}. </> : null}
-              {book ? <>Started from {book}. </> : null}
-              There is no combined checkout price on this page. Email {ORDERS_INBOX} and the quote comes back
-              from the same inbox as other collections.
-            </p>
-            <a href={inquiryMailto(bundleIntent, { seriesName: series, bookTitle: book })} className="cta-primary mt-6">
-              <span>Email {ORDERS_INBOX}</span>
-            </a>
-          </div>
-        </section>
-      ) : null}
 
       <section className="container-x py-16">
         <div className="grid gap-5 md:grid-cols-2">

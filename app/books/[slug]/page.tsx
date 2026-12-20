@@ -1,419 +1,189 @@
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Mic, Headphones, Film } from 'lucide-react';
-import { PageShell } from '@/components/PageShell';
-import { ChristmasPromo } from '@/components/ChristmasPromo';
-import { Cover } from '@/components/Cover';
-import { PriceSelector } from '@/components/PriceSelector';
-import { PreviewAudio } from '@/components/PreviewAudio';
-import { PreviewVideo } from '@/components/PreviewVideo';
-import { BookReviews } from '@/components/BookReviews';
-import { env } from '@/lib/env';
-import { coverImageProps } from '@/lib/coverImage';
-import { BookAnswers, bookAnswers } from '@/components/BookAnswers';
-import { BookBackCover } from '@/components/BookBackCover';
-import { BookEditions } from '@/components/BookEditions';
-import { EmailGate } from '@/components/EmailGate';
+import stores from '@/lib/store-links.json';
+import firstPages from '@/lib/first-pages.json';
+import { BookMedia } from '@/components/library/BookMedia';
+import { ebookStores } from '@/lib/ebookStores';
+import listings from '@/lib/seo-listings.json';
+import { LANE_PAGES } from '@/lib/lanes';
+import { termSlug } from '@/lib/encyclopedia';
+type Listing = { metaTitle: string; own: string; keywords: string[]; faq: { q: string; a: string }[] };
+const listingFor = (id: string) => (listings as Record<string, Listing>)[id];
+import { AlsoLike } from '@/components/library/AlsoLike';
+import { PrintBuy } from '@/components/library/PrintBuy';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronDown } from 'lucide-react';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
-import { ClusterHub } from '@/components/ClusterHub';
-import { ComingSoonBook } from '@/components/ComingSoonBook';
-import { getBook, getCatalog, getCluster } from '@/lib/api';
-import { getAudioPreviewPool, getPodcastPreviewPool } from '@/lib/preview-pool';
-import {
-  bookAnswersFaq,
-  buildMetadata,
-  fallbackBookSchema,
-  fallbackClusterSchema,
-} from '@/lib/seo';
-import { SHOW_PODCAST_VIDEO_ON_BOOK } from '@/lib/flags';
-import { getClusterBySlug, isClusterSlug } from '@/lib/clusters';
-import { isComingSoonBook } from '@/lib/series-status';
-import { imageProxy, intensityGlyphs, waveLabel } from '@/lib/utils';
-import { CrossSellPair } from '@/components/CrossSellPair';
+import { BookGrid, Jacket } from '@/components/library/LibraryCards';
+import { LibraryShell } from '@/components/library/LibraryShell';
+import { bookEditions } from '@/lib/bookEditions';
+import { CLUSTERS, getClusterBySlug } from '@/lib/clusters';
+import { env } from '@/lib/env';
+import { bookSummary, editionBook, findTitle, jacket, shelves, subjects, titles } from '@/lib/library';
+import { bookAnswersFaq, buildMetadata, fallbackBookSchema, fallbackClusterSchema } from '@/lib/seo';
 
-interface BookRouteProps {
-  params: Promise<{ slug: string }>;
+interface Props { params: Promise<{ slug: string }> }
+
+export const revalidate = 3600;
+export function generateStaticParams() {
+  return ['the-discipline-blueprint', 'quiet-authority-build', 'guard-the-gate', 'show-up-anyway', 'the-5am-tax', 'quit-negotiating-with-yourself', 'stop-the-replay', ...CLUSTERS.map(({ slug }) => slug)]
+    .map((slug) => ({ slug }));
 }
 
-// First paragraph (split on double-newline). Per Brian's doctrine the
-// description must match Amazon/IngramSpark verbatim — but for OG /
-// Twitter cards we trim to the lead paragraph + 200 chars.
-function shortDescription(full: string): string {
-  const lead = full.split(/\n\n+/)[0] ?? full;
-  return lead.length > 200 ? `${lead.slice(0, 197)}…` : lead;
-}
-
-export async function generateMetadata({ params }: BookRouteProps) {
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  // Cluster hubs share /books/<slug> with book detail pages; cluster
-  // slugs (discipline, comeback, mindset, ...) win first.
   const cluster = getClusterBySlug(slug);
-  if (cluster) {
-    return buildMetadata({
-      title: `${cluster.name} — Apex Flow Publishing House`,
-      description: cluster.description,
-      path: `/books/${cluster.slug}`,
-    });
-  }
-  const book = await getBook(slug);
-  if (!book) {
-    return buildMetadata({
-      title: 'Book',
-      path: `/books/${slug}`,
-    });
-  }
-  const imageUrl = imageProxy(book.cover_r2_key);
-  const image = coverImageProps(imageUrl, '100vw');
+  if (cluster) return buildMetadata({ title: cluster.name, description: cluster.description, path: '/books/' + slug });
+  const book = findTitle(slug);
+  if (!book) return buildMetadata({ title: 'Book', path: '/books/' + slug });
+  const lead = book.description.split('\n\n')[0];
   return buildMetadata({
-    title: `${book.title} — ${book.series_name}`,
-    description: shortDescription(book.description),
-    path: `/books/${book.slug}`,
-    image: imageUrl ? {
-      url: imageUrl,
-      ...(image.srcSet ? { width: image.width, height: image.height } : {}),
-    } : undefined,
+    title: (listingFor(book.id)?.metaTitle || book.title + ' | ' + shelves[book.shelf].name).replace(/ \| Brian Spiker$/, ''),
+    description: lead.length > 200 ? lead.slice(0, 197) + '…' : lead,
+    path: '/books/' + slug,
+    image: { url: new URL(jacket(book, 800), env.siteUrl).href, width: 800, height: 1280 },
     type: 'book',
   });
 }
 
-export const revalidate = 3600;
-
-export default async function BookDetailPage({ params }: BookRouteProps) {
+export default async function DetailPage({ params }: Props) {
   const { slug } = await params;
-
-  // Cluster hub branch — runs before the book fetch so we don't spend
-  // a backend call on URLs that are SEO landing pages, not books.
-  if (isClusterSlug(slug)) {
-    const cluster = getClusterBySlug(slug)!;
-    const [{ books }, catalog] = await Promise.all([
-      getCluster(cluster.slug, cluster.fallbackSeriesSlugs),
-      getCatalog(),
-    ]);
+  const cluster = getClusterBySlug(slug);
+  if (cluster) {
+    const books = titles.filter((book) => cluster.fallbackSeriesSlugs.includes(shelves[book.shelf].slug) && book.number <= 4);
     return (
-      <PageShell>
-        <JsonLdSchema bundle={null} fallback={fallbackClusterSchema(cluster, books)} />
-        <ClusterHub cluster={cluster} books={books} catalogBooks={catalog?.books} />
-      </PageShell>
+      <LibraryShell>
+        <JsonLdSchema bundle={null} fallback={fallbackClusterSchema(cluster, books.map(bookSummary))} />
+        <section className="af-wrap af-index-hero">
+          <a className="af-text-link" href="/books"><ArrowLeft size={19} aria-hidden="true" /> All books</a>
+          <h1>{cluster.name}</h1><p>{cluster.description}</p>
+        </section>
+        <section className="af-wrap af-results" aria-labelledby="cluster-books">
+          <h2 id="cluster-books">Books to explore</h2><BookGrid books={books} />
+        </section>
+      </LibraryShell>
     );
   }
 
-  const [book, audioPool, podcastPool, catalog] = await Promise.all([
-    getBook(slug),
-    getAudioPreviewPool(),
-    getPodcastPreviewPool(),
-    getCatalog(),
-  ]);
-
+  const book = findTitle(slug);
   if (!book) notFound();
-
-  // Coming-soon branch: S06–S12 don't have written manuscripts yet
-  // (per Brian's roadmap). Render the minimal cover + "Coming soon"
-  // panel + notify-me capture instead of the full purchase stack.
-  if (isComingSoonBook(book)) {
-    return (
-      <PageShell seriesColor={book.series_color}>
-        <JsonLdSchema bundle={null} fallback={fallbackBookSchema(book)} />
-        <ComingSoonBook book={book} />
-        <CrossSellPair placement="conversion" variant="book" anchor={book} catalogBooks={catalog?.books} />
-          <div className="container-x pb-8"><ChristmasPromo variant="badge" /></div>
-      </PageShell>
-    );
+  const shelf = shelves[book.shelf];
+  const siblings = titles.filter((entry) => entry.shelf === book.shelf);
+  const previous = siblings[book.number - 2];
+  const next = siblings[book.number];
+  const editionData = editionBook(book);
+  const editions = bookEditions(editionData);
+  const ebook = ebookStores(book);
+  const sample = firstPages[book.id as keyof typeof firstPages];
+  const printLinks = ((stores.print as Record<string, { name: string; url: string }[]>)[book.id]) ?? [];
+  const [lead, ...paragraphs] = book.description.split(/\n\n+/);
+  const answers = [
+    { q: 'What is ' + book.title + ' about?', a: lead },
+    { q: 'Who wrote ' + book.title + '?', a: 'Brian Spiker wrote ' + book.title + '. Apex Flow Publishing House is the publisher.' },
+    { q: 'Where does ' + book.title + ' fit in the series?', a: 'It is book ' + book.number + ' of ' + siblings.length + ' in the ' + shelf.name + ' series.' },
+  ];
+  const listing = listingFor(book.id);
+  for (const f of listing?.faq ?? []) {
+    if (f.q.startsWith('Who is ') || answers.some((x) => x.q === f.q)) continue;
+    answers.push(f);
   }
-
-  // Authenticity gates whether the player shows full audio or a 30s
-  // preview from a borrowed peer. Per backend handoff: when
-  // is_authentic === true, the file is real and lives in R2 for this
-  // book; when false, the backend's cycling fallback returns a peer's
-  // file — frontend caps that at 30s and prompts purchase.
-  const audioAuthentic = book.is_authentic === true;
-  const podcastAuthentic = book.is_authentic === true;
+  const helpLinks = (listing?.keywords ?? []).map((k) => LANE_PAGES.find((p) => p.slug === termSlug(k))).filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const ownHelp = LANE_PAGES.find((p) => p.slug === termSlug(listing?.own ?? ''));
+  if (ownHelp && !helpLinks.includes(ownHelp)) helpLinks.unshift(ownHelp);
 
   return (
-    <PageShell seriesColor={book.series_color}>
-      <JsonLdSchema
-        bundle={null}
-        fallback={[
-          ...fallbackBookSchema(book),
-          bookAnswersFaq([...bookAnswers(book), ...(book.faq ?? [])], `${env.siteUrl}/books/${book.slug}`),
-        ].filter(Boolean)}
-      />
-
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="container-x pt-8">
-        <ol className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-ink-mute">
-          <li>
-            <Link href="/books" className="hover:text-ink">
-              Books
-            </Link>
-          </li>
-          <li aria-hidden>/</li>
-          <li>
-            <Link href={`/series/${book.series_slug}`} className="hover:text-ink">
-              {book.series_name}
-            </Link>
-          </li>
-          <li aria-hidden>/</li>
-          <li className="text-ink">{book.title}</li>
-        </ol>
-      </nav>
-
-      {/* Hero */}
-      <section className="container-x grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] items-start gap-4 py-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-x-10 md:gap-y-6 md:py-16">
-        <div className="md:row-span-2 md:max-w-sm">
-          <Cover
-            r2Key={book.cover_r2_key}
-            alt={book.cover_alt ?? `${book.title} — cover`}
-            priority
-            className="border border-line"
-            sizes="(min-width: 768px) 24rem, 30vw"
-          />
-        </div>
-
-        <div>
-          <p className="eyebrow mb-4 text-series">
-            {book.series_name} · Book {book.book_number} · {waveLabel(book.wave)}
-          </p>
-          <h1 className="font-display text-3xl leading-[1.05] text-ink md:text-5xl lg:text-6xl">
-            {book.title}
-          </h1>
-          <ChristmasPromo variant="badge" />
-          {book.subtitle ? (
-            <p className="mt-3 font-display text-base text-ink-dim md:text-2xl">{book.subtitle}</p>
-          ) : null}
-
-          <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-dim">
-            <span>By Brian Spiker</span>
-            {book.voice_intensity ? (
-              <>
-                <span aria-hidden>·</span>
-                <span title="Voice intensity">{intensityGlyphs(book.voice_intensity)}</span>
-              </>
-            ) : null}
-            <span aria-hidden>·</span>
-            <span>90 chapters</span>
-          </div>
-
-        </div>
-
-        <div id="buy" className="col-span-full min-w-0 scroll-mt-24 md:col-span-1">
-          <h2 className="font-display text-2xl text-ink">Choose an edition</h2>
-          <nav className="my-3 flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="Book previews">
-            <a href="#book-sample" className="inline-flex min-h-11 items-center text-accent underline">Get the sample chapter</a>
-            <a href="#book-audio" className="inline-flex min-h-11 items-center text-accent underline">Hear the preview</a>
-          </nav>
-          <PriceSelector book={book} />
-
-          <p className="mt-8 max-w-prose whitespace-pre-line text-ink">{book.description}</p>
-
-          {/* Spiker case-study flag — Master §9 */}
-          {book.spiker_case_study_flag ? (
-            <div className="mt-6 border border-accent/40 bg-bg-subtle p-4 text-sm">
-              <p className="font-display text-base text-accent">Built from a Spiker case study.</p>
-              <p className="mt-1 text-ink-dim">
-                This book references real operations from{' '}
-                <a
-                  href="https://spikercarpetandtilecare.com"
-                  className="underline hover:text-ink"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Spiker Carpet and Tile Care
-                </a>
-                . Not a hypothetical.
-              </p>
-            </div>
-          ) : null}
-        </div>
-      </section>
-
-      <CrossSellPair placement="book" variant="book" anchor={book} catalogBooks={catalog?.books} />
-
-      {/* Audiobook — Polly Neural narration. Authentic books play full
-          length; non-authentic borrow a peer's MP3 capped at 30s. */}
-      {/* The four questions, answered before anyone scrolls. */}
-      <BookAnswers book={book} />
-      <BookBackCover book={book} />
-
-      <section id="book-audio" className="scroll-mt-24 border-y border-line bg-bg-subtle">
-        <div className="container-x grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 py-10 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
-          <div className="flex items-center gap-3 text-series">
-            <Headphones className="h-8 w-8" aria-hidden />
-            <div>
-              <p className="font-display text-2xl text-ink">
-                Hear a 30-sec preview
-              </p>
-              <p className="text-xs text-ink-mute">
-                Audiobook
-              </p>
+    <LibraryShell>
+      <JsonLdSchema bundle={null} fallback={[...fallbackBookSchema(editionData), bookAnswersFaq(answers, env.siteUrl + '/books/' + slug)].filter(Boolean)} />
+      <article className="af-wrap af-detail">
+        <nav className="af-crumbs" aria-label="Breadcrumb">
+          <a href="/books">Books</a><span aria-hidden="true">/</span><a href={'/series/' + shelf.slug}>{shelf.name}</a>
+          <span aria-hidden="true">/</span><span aria-current="page">Book {book.number}</span>
+        </nav>
+        <div className="af-detail-hero">
+          <div className="af-detail-intro">
+            <p className="af-kicker">{shelf.name} series · Book {book.number} of {siblings.length}</p>
+            <h1>{book.title}</h1>
+            {book.subtitle && <p className="af-subtitle">{book.subtitle}</p>}
+            <p className="af-byline">By <a href="/about-brian">Brian Spiker</a></p>
+            <p className="af-detail-lead">{lead}</p>
+            {sample && (
+              <details className="af-sample" id="sample">
+                <summary data-track="book_sample_open">
+                  <BookOpen size={20} aria-hidden="true" /> Read a sample
+                  <ChevronDown className="af-sample-arrow" size={18} aria-hidden="true" />
+                </summary>
+                <div className="af-sample-page" id="sample-reading">
+                  <p className="af-kicker">Chapter 1 · Excerpt</p>
+                  <h2>{sample[0]}</h2>
+                  <blockquote>{sample[1]}</blockquote>
+                  <a className="af-text-link" href="#ebook-stores" data-track="sample_to_stores">
+                    Choose a store for the full book <ArrowRight size={17} aria-hidden="true" />
+                  </a>
+                </div>
+              </details>
+            )}
+            <div className="af-buy af-stores" id="ebook-stores">
+              <p className="af-stores-label">Choose an ebook store{ebook.price && ' · US list price ' + ebook.price}</p>
+              <div className="af-stores-row">
+                {ebook.stores.map((r, index) => (
+                  <a key={r.url} className={index === 0 ? 'af-primary' : 'af-store'} href={r.url} data-track={r.name === 'Apple Books' ? 'apple_books_buy' : r.name.toLowerCase().replace(/\s+/g, '_') + '_buy'}>
+                    {r.name} <ArrowUpRight size={index === 0 ? 18 : 16} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+              <p className="af-stores-label">Paperback &amp; hardcover · printed and shipped to your door</p>
+              <div className="af-stores-row">
+                <PrintBuy bookId={book.id} backend={env.backendUrl} prices={((stores.printPrices as unknown as Record<string, [number, number]>)[book.id] ?? [20.09, 34.99])} />
+                {printLinks.map((r) => <a key={r.url} className="af-store" href={r.url} data-track="amazon_print_buy">{r.name} <ArrowUpRight size={16} aria-hidden="true" /></a>)}
+              </div>
+              <p className="af-stores-label">More in this series</p>
+              <div className="af-stores-row">
+                <a className="af-store is-hot" href={stores.seriesGumroad[shelf.slug as keyof typeof stores.seriesGumroad]}>Choose a {shelf.name} ebook on Gumroad <ArrowUpRight size={16} aria-hidden="true" /></a>
+                <a className="af-store" href="/christmas">See bundles</a>
+              </div>
             </div>
           </div>
-          <PreviewAudio
-            kind="audiobook"
-            ownSlug={book.slug}
-            isAuthentic={audioAuthentic}
-            ownAudioUrl={book.audiobook?.full_url}
-            pool={audioPool}
-            alwaysCap
-            buyHref="#buy"
-            buyLabel={`Buy the audiobook — $${book.audiobook_direct_price_usd.toFixed(2)}`}
-            title={`${book.title} — audiobook`}
-          />
-        </div>
-      </section>
-
-      {/* Podcast video — feature-flagged off per Brian's 2026-05-25
-          directive (video generation paused). Code stays wired so we can
-          flip it back on with one line in lib/flags.ts. */}
-      {SHOW_PODCAST_VIDEO_ON_BOOK ? (
-        <section className="border-b border-line">
-          <div className="container-x grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 py-10 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
-            <div className="flex items-center gap-3 text-accent">
-              <Film className="h-8 w-8" aria-hidden />
-              <p className="font-display text-2xl text-ink">Watch the podcast</p>
-            </div>
-            <PreviewVideo
-              ownSlug={book.slug}
-              isAuthentic={podcastAuthentic}
-              ownVideoUrl={book.podcast_video_url}
-              pool={podcastPool}
-              poster={imageProxy(book.cover_r2_key) || undefined}
-              title={`${book.title} — podcast video`}
-              buyHref="#buy"
-              buyLabel={`Buy the audiobook — $${book.audiobook_direct_price_usd.toFixed(2)}`}
-            />
+          <div className="af-detail-art" style={{ '--shelf-color': shelf.accent } as React.CSSProperties}>
+            <Jacket book={book} sizes="(max-width: 600px) 64vw, (max-width: 900px) 32vw, 330px" priority />
           </div>
-        </section>
-      ) : null}
-
-      {/* Podcast audio episode. */}
-      <section className="border-b border-line">
-        <div className="container-x grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 py-10 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
-          <div className="flex items-center gap-3 text-accent">
-            <Mic className="h-8 w-8" aria-hidden />
-            <p className="font-display text-2xl text-ink">Listen to the podcast</p>
-          </div>
-          <PreviewAudio
-            kind="podcast"
-            ownSlug={book.slug}
-            isAuthentic={podcastAuthentic}
-            ownAudioUrl={book.podcast_episode_url}
-            pool={podcastPool}
-            buyHref="#buy"
-            buyLabel={`Buy the audiobook — $${book.audiobook_direct_price_usd.toFixed(2)}`}
-            title={`${book.title} — podcast episode`}
-          />
         </div>
-      </section>
-
-      {/* Sample chapter excerpt */}
-      <section id="book-sample" className="container-x scroll-mt-24 py-16">
-        <div className="grid gap-10 md:grid-cols-[3fr_2fr] md:gap-16">
-          <article>
-            <p className="eyebrow mb-3">Sample</p>
-            <h2 className="font-display text-3xl text-ink md:text-4xl">
-              Get the sample chapter
-            </h2>
-            <Link
-              href={`/free-chapter/${book.slug}`}
-              className="cta-primary mt-8 inline-flex"
-            >
-              Send me the full chapter
-            </Link>
-          </article>
-
-          <aside className="space-y-6">
-            <EmailGate
-              bookId={book.book_id}
-              bookSlug={book.slug}
-              bookTitle={book.title}
-              utmSource="book-detail-aside"
-            />
-
-            <div className="border border-line bg-bg-subtle p-5 text-sm">
-              <p className="eyebrow mb-2">FYI</p>
-              <ul className="space-y-2 text-ink-dim">
-                <li>· 90 chapters. One per day of the 90-day program.</li>
-                {book.audiobook?.full_url && <li>· Audiobook narrated via supervised Polly Neural.</li>}
-                {book.audiobook?.full_url && <li>· Ebook and audiobook bundle available for instant download.</li>}
-              </ul>
-            </div>
-
-            <BookEditions book={book} />
+        <BookMedia id={book.id} title={book.title} />
+        <div className="af-detail-body">
+          <section aria-labelledby="inside-book">
+            <h2 id="inside-book">About this book</h2>
+            {paragraphs.map((paragraph, index) => {
+              const lines = paragraph.split(/\n/).map((l) => l.trim()).filter(Boolean);
+              const items = lines.filter((l) => /^[-•]\s*/.test(l));
+              if (items.length >= 2) {
+                const head = lines.filter((l) => !/^[-•]\s*/.test(l));
+                return <div key={index}>{head.map((h, i) => <p key={i} className="af-paragraph">{h}</p>)}<ul className="af-paragraph">{items.map((l, i) => <li key={i}>{l.replace(/^[-•]\s*/, '')}</li>)}</ul></div>;
+              }
+              return <p key={index} className="af-paragraph">{lines.join(' ')}</p>;
+            })}
+            <h2>Common questions</h2>
+            <dl className="af-faq">{answers.map(({ q, a }) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+            {helpLinks.length > 0 && <><h2>Related guides</h2><ul className="enc-rel">{helpLinks.slice(0, 8).map((p) => <li key={p.slug}><a href={'/help/' + p.slug}>{p.query}</a></li>)}</ul></>}
+            <p className="af-paragraph">Like every Brian Spiker book, this is a 90-day course: one honest read, then one small action a day from Day 1 to Day 90. <a href="/how-it-works">How the system works</a>.</p>
+          </section>
+          <aside aria-labelledby="book-editions" className="af-editions">
+            <h2 id="book-editions">Editions</h2>
+            <dl>{editions.map(({ format, label, isbn }) => (
+              <div key={format} id={'edition-' + format}>
+                <dt>{label}</dt>
+                {isbn && <dd>ISBN {isbn}</dd>}
+                {format === 'audiobook' && editionData.audiobook && (
+                  <dd><a className="af-text-link" href={editionData.audiobook.full_url}>Listen to the audiobook <ArrowUpRight size={18} aria-hidden="true" /></a></dd>
+                )}
+              </div>
+            ))}</dl>
+            <a className="af-text-link" href={'/books?problem=' + subjects[book.shelf].key}>{subjects[book.shelf].label} <ArrowRight size={19} aria-hidden="true" /></a>
           </aside>
         </div>
-      </section>
-
-      {/* Reviews — interactive: review tiles + leave-review form */}
-      <BookReviews
-        bookSlug={book.slug}
-        bookTitle={book.title}
-        initial={book.reviews ?? []}
-        summary={book.review_summary}
-      />
-
-      {/* FAQ */}
-      {book.faq && book.faq.length > 0 ? (
-        <section className="border-t border-line bg-bg-subtle">
-          <div className="container-x py-16">
-            <div className="mb-8 max-w-2xl">
-              <p className="eyebrow mb-2">FAQ</p>
-              <h2 className="font-display text-3xl text-ink md:text-4xl">
-                The questions everyone sends in the first 48 hours.
-              </h2>
-            </div>
-            <div className="divide-y divide-line border border-line bg-bg">
-              {book.faq.map((f, i) => (
-                <details key={i} className="group p-5 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4">
-                    <span className="font-display text-lg text-ink">{f.q}</span>
-                    <span className="text-accent transition-transform group-open:rotate-45" aria-hidden>
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-3 text-sm text-ink-dim">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {/* Series nav */}
-      <section className="container-x py-16">
-        <div className="grid gap-4 md:grid-cols-2">
-          {book.previous_book_slug ? (
-            <Link
-              href={`/books/${book.previous_book_slug}`}
-              className="flex items-center gap-3 border border-line bg-bg-subtle p-5 hover:border-series transition-colors"
-            >
-              <ArrowLeft className="h-5 w-5 text-ink-mute" aria-hidden />
-              <div>
-                <p className="eyebrow">Previous in series</p>
-                <p className="font-display text-lg text-ink">View book {book.book_number - 1}</p>
-              </div>
-            </Link>
-          ) : (
-            <div />
-          )}
-          {book.next_book_slug ? (
-            <Link
-              href={`/books/${book.next_book_slug}`}
-              className="flex items-center justify-between border border-line bg-bg-subtle p-5 hover:border-series transition-colors md:flex-row-reverse"
-            >
-              <ArrowRight className="h-5 w-5 text-ink-mute" aria-hidden />
-              <div className="md:text-right">
-                <p className="eyebrow">Next in series</p>
-                <p className="font-display text-lg text-ink">View book {book.book_number + 1}</p>
-              </div>
-            </Link>
-          ) : null}
-        </div>
-
-        {/* Related-podcast deep link removed — podcast audio + video
-            now play inline on this same page above, so there's nowhere
-            for "Listen to the podcast" to go that the user isn't
-            already looking at. */}
-      </section>
-    </PageShell>
+        <nav className="af-book-neighbors" aria-label="Books in this series">
+          {previous && <a className="af-text-link" href={'/books/' + previous.slug}><ArrowLeft size={19} aria-hidden="true" /> {previous.title}</a>}
+          {next && <a className="af-text-link" href={'/books/' + next.slug}>{next.title} <ArrowRight size={19} aria-hidden="true" /></a>}
+        </nav>
+      </article>
+      <AlsoLike book={book} />
+    </LibraryShell>
   );
 }
+

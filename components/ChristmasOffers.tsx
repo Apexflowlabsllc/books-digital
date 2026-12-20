@@ -8,7 +8,6 @@ type Props = {
   series: { slug: string; name: string }[];
   complete: boolean;
   configured: readonly string[];
-  initialSeries?: string;
 };
 
 export function ChristmasOffers(props: Props) {
@@ -19,9 +18,8 @@ export function ChristmasOffers(props: Props) {
   );
 }
 
-function OfferCard({ offer, books, series, complete, configured, initialSeries = '' }: Props & { offer: ChristmasOffer }) {
-  const seriesReady = offer.scope === 'series' && series.some((entry) => entry.slug === initialSeries);
-  const [selectedSeries, setSelectedSeries] = useState(seriesReady ? initialSeries : '');
+function OfferCard({ offer, books, series, complete, configured }: Props & { offer: ChristmasOffer }) {
+  const [selectedSeries, setSelectedSeries] = useState('');
   const [picks, setPicks] = useState<string[]>([]);
   const [search, setSearch] = useState('');
   const [pending, setPending] = useState(false);

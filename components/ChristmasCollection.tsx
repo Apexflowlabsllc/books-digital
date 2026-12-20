@@ -6,13 +6,7 @@ import { CHRISTMAS_FAQ, CHRISTMAS_OFFERS, christmasActive, selectChristmasBooks 
 import { getChristmasCatalog } from '@/lib/christmas-catalog';
 import { env } from '@/lib/env';
 
-export async function ChristmasCollection({
-  path,
-  initialSeries = '',
-}: {
-  path: '/christmas' | '/bundles';
-  initialSeries?: string;
-}) {
+export async function ChristmasCollection({ path }: { path: '/christmas' | '/bundles' }) {
   if (!christmasActive()) {
     return (
       <section className="container-x py-16">
@@ -68,7 +62,7 @@ export async function ChristmasCollection({
         <h2 className="font-display text-4xl sm:text-5xl">Choose their Christmas bundle</h2>
         <p className="mt-3 max-w-2xl text-ink-dim">Collections cover the ebooks released at checkout. Open a bundle’s book list to see which titles and audiobooks are included.</p>
         <div className="mt-7">
-          <ChristmasOffers {...catalog} initialSeries={initialSeries} />
+          <ChristmasOffers {...catalog} />
         </div>
       </section>
       <section className="xmas-bonus">

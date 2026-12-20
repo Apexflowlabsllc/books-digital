@@ -1,0 +1,35 @@
+
+import { ArrowRight } from 'lucide-react';
+import { JsonLdSchema } from '@/components/JsonLdSchema';
+import { LegacyLibrary } from '@/components/library/LegacyLibrary';
+import { LegacyGuide } from '@/components/library/LegacyGuide';
+import { LibraryShell } from '@/components/library/LibraryShell';
+import { legacyQuestions } from '@/lib/legacyQuestions';
+import { findTitle,shelves } from '@/lib/library';
+import { env } from '@/lib/env';
+import { buildMetadata,fallbackPageSchema } from '@/lib/seo';
+
+const description='Explore Brian Spiker’s grand library of 636 self-help books across 12 series. Walk the shelves and read the first page of each chapter.';
+export const metadata=buildMetadata({
+  title:'Apex Flow Publishing House | The Brian Spiker Library',
+  description,path:'/',image:{url:new URL('/hall/poster-landscape.webp',env.siteUrl).href,width:1440,height:900},
+});
+
+const selectedTitles=Object.fromEntries(legacyQuestions.flatMap(topic=>topic.books.flatMap(({slug})=>{
+  const book=findTitle(slug);return book?[[slug,book.title]]:[];
+})));
+export default function HomePage(){
+  return <LibraryShell>
+    <link rel="preload" href="/wall/catalog.json" as="fetch" crossOrigin="anonymous" />
+    <JsonLdSchema bundle={null} fallback={fallbackPageSchema('/','Apex Flow Publishing House')} />
+    <LegacyLibrary shelves={shelves.map(({name,slug})=>({name,slug}))} />
+    <section className="legacy-collections" id="hall-series" aria-labelledby="series-title">
+      <h2 id="series-title">Go to a series</h2>
+      <p>Twelve series. Fifty-three books on each shelf.</p>
+      <nav className="legacy-shelf-grid" aria-label="Library series">
+        {shelves.map(shelf=><a key={shelf.slug} href={'/series/'+shelf.slug}>{shelf.name}<ArrowRight size={17} aria-hidden="true"/></a>)}
+      </nav>
+    </section>
+    <LegacyGuide titles={selectedTitles}/>
+  </LibraryShell>;
+}

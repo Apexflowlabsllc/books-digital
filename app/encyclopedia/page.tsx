@@ -3,9 +3,8 @@ import { Hero } from '@/components/Hero';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { buildMetadata } from '@/lib/seo';
 import { env } from '@/lib/env';
-import { ENCYCLOPEDIA, PHRASE_COUNT, TERM_COUNT, encyclopediaSchema } from '@/lib/encyclopedia';
+import { ENCYCLOPEDIA, PHRASE_COUNT, TERM_COUNT, encyclopediaSchema, termSlug } from '@/lib/encyclopedia';
 import { EncyclopediaList } from './EncyclopediaList';
-import { CrossSellPair } from '@/components/CrossSellPair';
 
 export const metadata = buildMetadata({
   title: 'The Self-Help Encyclopedia — Apex Flow Publishing House',
@@ -66,16 +65,14 @@ export default async function EncyclopediaPage() {
               <li key={`${e.term}-${p}`} className="text-[14px] leading-relaxed text-fg-muted">
                 <span className="text-fg">&ldquo;{p}&rdquo;</span>
                 <span className="mx-2 text-accent/50">→</span>
-                <span className="font-mono text-[12px] uppercase tracking-wide text-accent">
+                <a href={'/encyclopedia/' + termSlug(e.term)} className="font-mono text-[12px] uppercase tracking-wide text-accent">
                   {e.term}
-                </span>
+                </a>
               </li>
             )),
           )}
         </ul>
       </section>
-
-      <CrossSellPair placement="reader" variant="category" />
     </PageShell>
   );
 }

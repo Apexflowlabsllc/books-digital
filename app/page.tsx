@@ -1,237 +1,68 @@
-import Link from 'next/link';
-import { PageShell } from '@/components/PageShell';
-import { JsonLdSchema } from '@/components/JsonLdSchema';
-import { SeriesLaunchWall } from '@/components/SeriesLaunchWall';
-import { RotatingBook } from '@/components/RotatingBook';
-import { getCatalog, getSeriesList, getPageSeo } from '@/lib/api';
-import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
-import { TERM_COUNT, PHRASE_COUNT } from '@/lib/encyclopedia';
-import { FORMAT_LABEL, FORMAT_NOTE, FORMAT_ORDER } from '@/lib/pricing';
-import { catalogFacts } from '@/lib/catalogFacts';
-import { seriesShelves } from '@/lib/seriesShelves';
-import { ChristmasPromo } from '@/components/ChristmasPromo';
-import { BundleOffers } from '@/components/BundleOffers';
-import { EcosystemCrossSell } from '@/components/EcosystemCrossSell';
+import Script from 'next/script';
 
-export async function generateMetadata() {
-  const catalog = await getCatalog();
-  const facts = catalogFacts(catalog?.books ?? []);
-  return buildMetadata({
-    title: 'Apex Flow Publishing House | 90-Day Action Books',
-    description: catalog?.books.length ? `${facts.titlesAvailable} books live now, more releasing book by book. Every one a real 90-day course. Pick your fight and the shelf opens.` : undefined,
-    path: '/',
-  });
-}
+import { JsonLdSchema } from '@/components/JsonLdSchema';
+import { Bookstore } from '@/components/library/Bookstore';
+import { LibraryShell } from '@/components/library/LibraryShell';
+import { jacket, titles } from '@/lib/library';
+import { env } from '@/lib/env';
+import { buildMetadata, fallbackPageSchema } from '@/lib/seo';
+
+const description = 'Choose a practical 90-day guide to building habits, handling stress or finding focus. Explore 636 self-help books in 12 series by Brian Spiker.';
+export const metadata = buildMetadata({
+  title: 'Self-Help Books by Brian Spiker',
+  description,
+  path: '/',
+  image: { url: new URL('/og-library.jpg', env.siteUrl).href, width: 1200, height: 630 },
+});
 
 export const revalidate = 300;
 
-/**
- * THE HOME PAGE.
- *
- * Rebuilt around the wall rather than around a marketing stack. The previous
- * version opened with a hero and then ran nine support sections — trust bar,
- * foundation, launch offer, featured carousel, marquee, reviews, founder note,
- * ecosystem — before a visitor reached anything they could act on.
- *
- * The catalog IS the pitch here: twelve series, a real number of books live
- * right now (not the full 636-title programme yet), every one a 90-day
- * course. So the page is the wall, the proof, and the way in. Nothing else
- * competes with it above the fold.
- *
- * Every number renders from a query — series count, book total, encyclopedia
- * size. None are typed, so none can go stale.
- */
-export default async function HomePage() {
-  const [catalog, seriesData, seo] = await Promise.all([
-    getCatalog(), // full catalog: the total AND the real prices
-    getSeriesList(),
-    getPageSeo('/'),
-  ]);
+const HOME_SCHEMA_EXTRA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://books.apexflowlabs.com/#organization-topics',
+      name: 'Apex Flow Publishing House',
+      url: 'https://books.apexflowlabs.com/',
+      knowsAbout: [
+        'Self-Help Books',
+        '90-Day Habit and Focus Guides',
+        'Stress Management Guides',
+        'Digital Publishing',
+        'Personal Development Library',
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        { '@type': 'Question', name: 'What is Apex Flow Publishing House?', acceptedAnswer: { '@type': 'Answer', text: 'Apex Flow Publishing House is the digital publishing catalog of Apex Flow Labs LLC, featuring 636 practical self-help books in 12 series by Brian Spiker.' } },
+        { '@type': 'Question', name: 'How many books are in the catalog?', acceptedAnswer: { '@type': 'Answer', text: 'The Spiker Library includes 636 self-help books organized across 12 practical series.' } },
+        { '@type': 'Question', name: 'What topics do the books cover?', acceptedAnswer: { '@type': 'Answer', text: 'Books focus on practical 90-day guides for building habits, handling stress, improving focus, and everyday personal development.' } },
+        { '@type': 'Question', name: 'Where can I buy or read the books?', acceptedAnswer: { '@type': 'Answer', text: 'Browse the full catalog at https://books.apexflowlabs.com/ with links to Apple Books, Google Play Books, and direct library pages.' } },
+        { '@type': 'Question', name: 'Are the books organized into series?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. All 636 titles are grouped into 12 themed series so readers can pick a specific area and follow a structured 90-day path.' } },
+        { '@type': 'Question', name: 'Who is the author of the Spiker Library?', acceptedAnswer: { '@type': 'Answer', text: 'The 636-book self-help catalog is written by Brian Spiker, founder of Apex Flow Labs LLC.' } },
+        { '@type': 'Question', name: 'Does Apex Flow Publishing House publish other imprints?', acceptedAnswer: { '@type': 'Answer', text: 'Apex Flow Publishing House is part of the Apex Flow Labs ecosystem alongside Apex Flow Kids and other Apex Flow media properties.' } },
+        { '@type': 'Question', name: 'How can I get help with a book or order?', acceptedAnswer: { '@type': 'Answer', text: 'Visit https://books.apexflowlabs.com/ or email support@apexflowlabs.com for catalog and reader support.' } },
+      ],
+    },
+  ],
+};
 
-  const series = seriesData?.series ?? [];
-  const shelves = seriesShelves(series, catalog?.books ?? []);
-  /* PLANNED vs AVAILABLE. The site said "636 books" everywhere while 252 of
-   * them cannot be bought. Both numbers are real and both get said; the big
-   * one is never allowed to stand in for the small one. */
-  const facts = catalogFacts(catalog?.books ?? []);
-
-  return (
-    <PageShell>
-      <JsonLdSchema bundle={seo} fallback={fallbackPageSchema('/', 'Apex Flow Publishing House')} />
-
-      {/* ── THE OPENING ─────────────────────────────────────────────── */}
-      <section className="relative z-10 px-6 pb-8 pt-8 sm:pt-24">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:gap-12 lg:grid-cols-[1.05fr_.95fr]">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.36em] text-accent">
-            {facts.seriesCount || series.length || 12} series
-            {facts.titlesPlanned > 0 && (
-              <> · {facts.titlesAvailable.toLocaleString()} available now · {facts.titlesPlanned.toLocaleString()}-title programme</>
-            )}
-          </p>
-
-          <h1 className="mt-6 font-display text-[clamp(44px,8vw,104px)] font-light leading-[0.94] tracking-[-0.04em] text-ink">
-            Books that do
-            <br />
-            the <span className="foil-text italic">hard part</span>
-            <br />
-            with you.
-          </h1>
-
-          <p className="mt-8 max-w-[52ch] text-[clamp(15px,1.5vw,19px)] leading-relaxed text-ink-dim">
-            Most self-help sells you a feeling.{' '}
-            <strong className="font-normal text-ink">These are working manuals</strong> — sequenced,
-            numbered, and built to be used on the days you least feel like it.
-          </p>
-
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              href="/books"
-              className="rounded-sm bg-accent px-7 py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-bg"
-            >
-              {facts.titlesAvailable > 0
-                ? 'See all ' + facts.titlesAvailable.toLocaleString() + ' books'
-                : 'Browse all books'}
-            </Link>
-            <a
-              href="#read-sample"
-              className="rounded-sm border border-line px-7 py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink"
-            >
-              Read Day 1 free
-            </a>
-          </div>
-
-          <p className="mt-5 font-mono text-[10.5px] text-ink-dim">
-            Ebook · audiobook · 6×9 paperback · hardcover — every format, one catalog
-          </p>
-        </div>
-
-        <RotatingBook />
-        </div>
-      </section>
-
-      <ChristmasPromo variant="home" />
-
-      {/* ── THE WALL ────────────────────────────────────────────────────
-        * The store itself. Tap a spine: it rattles loose, ignites, climbs off
-        * the top of the screen and detonates, and the blast opens that
-        * series' entire shelf. */}
-      {series.length > 0 && (
-        <section className="relative z-10 px-6 pb-6">
-          <div className="mx-auto w-full max-w-7xl">
-            <div className="flex flex-wrap items-baseline justify-between gap-4 border-t border-line pt-10">
-              <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">The wall</h2>
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-dim">
-                Choose a series to browse
-              </span>
-            </div>
-            <SeriesLaunchWall shelves={shelves} />
-          </div>
-        </section>
-      )}
-
-      <EcosystemCrossSell placement="home" />
-      <BundleOffers placement="home" />
-
-      {/* ── WHAT MAKES THEM DIFFERENT ───────────────────────────────── */}
-      <section className="relative z-10 px-6 py-16">
-        <div className="mx-auto w-full max-w-7xl border-t border-line pt-14">
-          <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
-            Every book is a 90-day course.
-          </h2>
-          <p className="mt-4 max-w-[60ch] leading-relaxed text-ink-dim">
-            Not a book with a plan bolted on. Ninety numbered days, each with a truth, one action,
-            a reflection and tomorrow&rsquo;s teaser. Later books assume the work in the earlier
-            ones, so the numbering is real rather than decorative.
-          </p>
-
-          <dl className="mt-10 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {FORMAT_ORDER.map((format) => (
-              <div key={format} className="fmt-tile bg-bg p-6">
-                <dt className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-accent">
-                  {FORMAT_LABEL[format]}
-                </dt>
-                <dd className="mt-3">
-                  <span className="mt-2 block text-[13px] leading-relaxed text-ink-dim">{FORMAT_NOTE[format]}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* ── READ IT BEFORE YOU PAY FOR IT ───────────────────────────
-        * No bookstore lets you read the opening before buying. This is the
-        * actual first page of Book 1, set on paper, with no email wall. */}
-      <section id="read-sample" className="relative z-10 scroll-mt-24 px-6 pb-16">
-        <div className="mx-auto w-full max-w-7xl border-t border-line pt-14">
-          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-            <h2 className="font-display text-3xl font-light text-ink sm:text-4xl">
-              Read it before you pay for it.
-            </h2>
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-dim">
-              Opening spread · no email required
-            </span>
-          </div>
-
-          <div className="spread">
-            <div className="leaf">
-              <p className="folio">The Mind Reset Blueprint · Day 1</p>
-              <h3 className="font-display font-light">The day you stop negotiating</h3>
-              <p>
-                There is a conversation you have been having with yourself for years, and you have
-                been losing it. It starts the moment the alarm goes, and it sounds reasonable every
-                single time. Not today. You&rsquo;re tired. You&rsquo;ll start Monday.
-              </p>
-              <p>
-                That conversation is the whole problem. Not your discipline, not your circumstances,
-                not the hour you wake up. The negotiation itself is the thing eating your life,
-                because every round of it teaches you that your word to yourself is a draft rather
-                than a decision.
-              </p>
-            </div>
-            <div className="leaf">
-              <p className="folio">Page two</p>
-              <p>
-                So this book does not begin with motivation. Motivation is what you feel after you
-                act, not before, and building a life on it is building on weather.
-              </p>
-              <p>
-                It begins with removing the negotiation. Ninety days, one decision made once, and a
-                structure that does not ask you how you feel about it each morning. The days you
-                execute while feeling nothing are the days that rebuild you.
-              </p>
-              <p>
-                You do not need to want it. You need to do it while not wanting it. That is the
-                entire mechanism, and everything after this page is how.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── THE ENCYCLOPEDIA ────────────────────────────────────────── */}
-      <section className="relative z-10 px-6 pb-24">
-        <div className="mx-auto w-full max-w-7xl border-t border-line pt-14">
-          <p className="font-mono text-[10px] uppercase tracking-[0.36em] text-accent">
-            {TERM_COUNT} terms · {PHRASE_COUNT} ways people say them
-          </p>
-          <h2 className="mt-4 font-display text-3xl font-light text-ink sm:text-4xl">
-            We explain the thing we sell.
-          </h2>
-          <p className="mt-4 max-w-[62ch] leading-relaxed text-ink-dim">
-            Nobody searches for &ldquo;rumination&rdquo;. They search for &ldquo;I can&rsquo;t stop
-            replaying that argument&rdquo;. Both are in the encyclopedia, and both find the same
-            answer — with what to actually do about it.
-          </p>
-          <a
-            href="/encyclopedia"
-            className="mt-8 inline-block rounded-sm border border-line px-7 py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink"
-          >
-            Read the encyclopedia
-          </a>
-        </div>
-      </section>
-    </PageShell>
-  );
+export default function HomePage() {
+  return <LibraryShell storefront>
+    <JsonLdSchema bundle={null} fallback={fallbackPageSchema('/','Apex Flow Publishing House')} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_SCHEMA_EXTRA) }} />
+    <Bookstore />
+    <section className="af-pulse-home" aria-labelledby="pulse-home-title">
+      <div className="af-wrap">
+        <p className="af-pulse-kicker">Live right now</p>
+        <h2 id="pulse-home-title">Apex Flow Pulse</h2>
+        <p className="af-pulse-lede">Our own live tracker: what AI answer engines say about the Spiker Library, measured in real time.</p>
+        <a className="af-pulse-cta" href="/pulse">Open the full Pulse</a>
+      </div>
+      <div data-apex-pulse-showcase="apex-flow-publishing" data-mode="page" />
+      <Script src="https://www.apexflowlabs.com/pulse-showcase.js" strategy="lazyOnload" />
+    </section>
+  </LibraryShell>;
 }

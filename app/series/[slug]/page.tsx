@@ -1,6 +1,7 @@
 import { notFound, permanentRedirect } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
+import { AlsoLike } from '@/components/library/AlsoLike';
 import { BookGrid } from '@/components/library/LibraryCards';
 import { LibraryShell } from '@/components/library/LibraryShell';
 import { shelfDetails, shelves, subjects, titles } from '@/lib/library';
@@ -39,6 +40,7 @@ export default async function SeriesDetailPage({ params }: Props) {
         <h2 id="reading-order">Books in reading order</h2>
         <BookGrid books={books} />
       </section>
+      <AlsoLike series={shelf.slug} />
     </LibraryShell>
   );
 }

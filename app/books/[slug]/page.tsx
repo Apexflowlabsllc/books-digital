@@ -8,6 +8,7 @@ import { LANE_PAGES } from '@/lib/lanes';
 import { termSlug } from '@/lib/encyclopedia';
 type Listing = { metaTitle: string; own: string; keywords: string[]; faq: { q: string; a: string }[] };
 const listingFor = (id: string) => (listings as Record<string, Listing>)[id];
+import { AlsoLike } from '@/components/library/AlsoLike';
 import { PrintBuy } from '@/components/library/PrintBuy';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronDown } from 'lucide-react';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
@@ -181,6 +182,7 @@ export default async function DetailPage({ params }: Props) {
           {next && <a className="af-text-link" href={'/books/' + next.slug}>{next.title} <ArrowRight size={19} aria-hidden="true" /></a>}
         </nav>
       </article>
+      <AlsoLike book={book} />
     </LibraryShell>
   );
 }

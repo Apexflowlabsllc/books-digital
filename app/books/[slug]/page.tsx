@@ -133,6 +133,7 @@ export default async function DetailPage({ params }: Props) {
                 {ebook.stores.map((r, index) => index === 0
                   ? <span key={r.url}>Sold on {r.name}.{ebook.stores.length > 1 && ' Also on '}</span>
                   : <span key={r.url}>{index > 1 && ', '}<a href={r.url} data-track={storeTrackId(r.name)}>{r.name}</a></span>)}
+                {ebook.stores.length > 1 && '.'}
               </p>
               <p className="af-stores-label">Paperback &amp; hardcover · printed and shipped to your door</p>
               <div className="af-stores-row">

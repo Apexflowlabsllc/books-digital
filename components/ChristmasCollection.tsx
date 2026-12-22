@@ -24,7 +24,7 @@ export async function ChristmasCollection({ path }: { path: '/christmas' | '/bun
     return (
       <>
         <section className="container-x pt-12">
-          <p className="max-w-2xl text-ink-dim">The Christmas bundles are not on sale right now. Every book is sold on its own. Three good places to start are below.</p>
+          <p className="max-w-2xl text-ink-dim">The Christmas bundles are not open for orders right now. Three good places to start are below.</p>
         </section>
         <StartHereBuy variant="page" />
       </>

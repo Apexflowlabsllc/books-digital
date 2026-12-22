@@ -11,7 +11,7 @@ export function StartHereBuy({ variant }: { variant: 'home' | 'page' }) {
     return (
       <section className="deals" aria-labelledby="deals-t">
         <div className="deals-head">
-          <p className="film-kicker">Start here</p>
+          <p className="film-kicker">Buy today</p>
           <h2 id="deals-t">Pick one book.<br /><em>Start today.</em></h2>
         </div>
         <ul className="deals-grid">

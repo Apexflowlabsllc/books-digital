@@ -3,6 +3,7 @@ import { Ticker } from './Ticker';
 import './bookstore.css';
 import { ArrowUpRight, Search } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { christmasCheckoutSet } from '@/lib/christmas-catalog';
 
 export function LibraryHeader({ account }: { account?: ReactNode }) {
   return (
@@ -19,7 +20,7 @@ export function LibraryHeader({ account }: { account?: ReactNode }) {
           <a href="/series">Series</a>
           <a href="/bundles">Bundles</a>
           <a className="af-nav-how" href="/how-it-works">How it works</a>
-          <a className="af-nav-sale" href="/christmas">Sale</a>
+          {christmasCheckoutSet() && <a className="af-nav-sale" href="/christmas">Sale</a>}
           <a className="af-nav-pulse" href="/pulse">Pulse</a>
           <a className="af-nav-about" href="/about-brian">Author</a>
           {account}

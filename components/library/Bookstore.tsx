@@ -3,10 +3,11 @@ import type { CSSProperties } from 'react';
 import { findTitle, jacket, shelves, subjects, titles, type LibraryBook } from '@/lib/library';
 import { BookFilm } from './BookFilm';
 import { LampShelves } from './LampShelves';
-import { CHRISTMAS_OFFERS, christmasActive } from '@/lib/christmas';
+import { HomeOffers } from './HomeOffers';
 import './bookstore.css';
 import { dailyReading, filmsFor, releasedEpisodes } from '@/lib/dailyReading';
 import firstPages from '@/lib/first-pages.json';
+import { startingPoints } from '@/lib/startHere';
 
 export function TodaysBook() {
   const { book, slot } = dailyReading();
@@ -64,12 +65,6 @@ function HeroBook({ book, position }: { book: LibraryBook; position: string }) {
   );
 }
 
-const startingPoints = [
-  ['show-up-anyway', 'I keep putting off the first step.'],
-  ['the-5am-tax', 'I wake up tired and spend the morning catching up.'],
-  ['quit-negotiating-with-yourself', 'I spend more time debating a task than doing it.'],
-] as const;
-
 function StartHere() {
   return (
     <section className="bs-start bs-bound" id="start-here" aria-labelledby="bs-start-title" tabIndex={-1}>
@@ -115,24 +110,7 @@ export function Bookstore() {
         </div>
         <a className="film-cta" href="/how-it-works">How the system works</a>
       </section>
-      <section className="deals" aria-labelledby="deals-t">
-        <div className="deals-head">
-          <p className="film-kicker">{christmasActive() ? 'Christmas sale · ends Dec 26' : 'Bundles'}</p>
-          <h2 id="deals-t">Get the whole shelf.<br /><em>Pay for less of it.</em></h2>
-        </div>
-        <ul className="deals-grid">
-          {CHRISTMAS_OFFERS.map((o, i) => (
-            <li key={o.id} className={o.id === 'the-twelve' ? 'is-hot' : ''} style={{ ['--i' as string]: i }}>
-              {o.id === 'the-twelve' && <span className="deals-badge">Most books per dollar</span>}
-              <span className="deals-ed">{o.edition}</span>
-              <h3>{o.name}</h3>
-              <p className="deals-price">${(o.cents / 100).toFixed(2)}</p>
-              <p>{o.description}</p>
-              <a className="film-cta" href="/christmas">Get it</a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <HomeOffers />
 
       <div className="bs-bound bs-library-head" id="series-shelves">
         <h2>The shelves</h2>

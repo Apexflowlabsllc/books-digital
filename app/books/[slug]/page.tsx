@@ -2,7 +2,8 @@ import { notFound } from 'next/navigation';
 import stores from '@/lib/store-links.json';
 import firstPages from '@/lib/first-pages.json';
 import { BookMedia } from '@/components/library/BookMedia';
-import { ebookStores } from '@/lib/ebookStores';
+import { ebookStores, storeTrackId } from '@/lib/ebookStores';
+import { christmasCheckoutSet } from '@/lib/christmas-catalog';
 import listings from '@/lib/seo-listings.json';
 import { LANE_PAGES } from '@/lib/lanes';
 import { termSlug } from '@/lib/encyclopedia';
@@ -72,6 +73,7 @@ export default async function DetailPage({ params }: Props) {
   const editionData = editionBook(book);
   const editions = bookEditions(editionData);
   const ebook = ebookStores(book);
+  const primaryStore: { name: string; url: string } | undefined = ebook.stores[0];
   const sample = firstPages[book.id as keyof typeof firstPages];
   const printLinks = ((stores.print as Record<string, { name: string; url: string }[]>)[book.id]) ?? [];
   const [lead, ...paragraphs] = book.description.split(/\n\n+/);
@@ -121,14 +123,18 @@ export default async function DetailPage({ params }: Props) {
               </details>
             )}
             <div className="af-buy af-stores" id="ebook-stores">
-              <p className="af-stores-label">Choose an ebook store{ebook.price && ' · US list price ' + ebook.price}</p>
-              <div className="af-stores-row">
-                {ebook.stores.map((r, index) => (
-                  <a key={r.url} className={index === 0 ? 'af-primary' : 'af-store'} href={r.url} data-track={r.name === 'Apple Books' ? 'apple_books_buy' : r.name.toLowerCase().replace(/\s+/g, '_') + '_buy'}>
-                    {r.name} <ArrowUpRight size={index === 0 ? 18 : 16} aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
+              <p className="af-stores-label">Ebook{ebook.price && ' · US list price ' + ebook.price}</p>
+              {primaryStore && (
+                <a className="af-primary" href={primaryStore.url} data-track={storeTrackId(primaryStore.name)}>
+                  Get the ebook{ebook.price && ' · ' + ebook.price} <ArrowUpRight size={18} aria-hidden="true" />
+                </a>
+              )}
+              <p className="af-stores-also">
+                {ebook.stores.map((r, index) => index === 0
+                  ? <span key={r.url}>Sold on {r.name}.{ebook.stores.length > 1 && ' Also on '}</span>
+                  : <span key={r.url}>{index > 1 && ', '}<a href={r.url} data-track={storeTrackId(r.name)}>{r.name}</a></span>)}
+                {ebook.stores.length > 1 && '.'}
+              </p>
               <p className="af-stores-label">Paperback &amp; hardcover · printed and shipped to your door</p>
               <div className="af-stores-row">
                 <PrintBuy bookId={book.id} backend={env.backendUrl} prices={((stores.printPrices as unknown as Record<string, [number, number]>)[book.id] ?? [20.09, 34.99])} />
@@ -137,7 +143,7 @@ export default async function DetailPage({ params }: Props) {
               <p className="af-stores-label">More in this series</p>
               <div className="af-stores-row">
                 <a className="af-store is-hot" href={stores.seriesGumroad[shelf.slug as keyof typeof stores.seriesGumroad]}>Choose a {shelf.name} ebook on Gumroad <ArrowUpRight size={16} aria-hidden="true" /></a>
-                <a className="af-store" href="/christmas">See bundles</a>
+                {christmasCheckoutSet() && <a className="af-store" href="/christmas">See bundles</a>}
               </div>
             </div>
           </div>

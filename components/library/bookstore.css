@@ -850,3 +850,10 @@ a.is-shake, img.is-shake { display: inline-block; }
   .bs .bs-pick h2 { align-self:start; margin:0; font-size:clamp(1.55rem,6vw,2.25rem); overflow-wrap:anywhere; }
   .bs .bs-pick blockquote,.bs .bs-pick-links { grid-column:1/-1; margin:0; }
 }
+/* One buy button per book, 2026-12-22: the other stores are small links under it */
+.af-stores p.af-stores-also { margin: 0 !important; font-size: 15px; font-weight: 500; line-height: 1.5; }
+.af-stores .af-stores-also span { white-space: normal; }
+.af-stores-also a { display: inline-block; padding: 10px 2px; color: #ffc077; text-decoration: underline; text-underline-offset: 3px; }
+.af-stores-also a:hover { color: #ffe1b5; }
+.deals-more { display: flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 12px; color: #ffc077; font-size: 14px; font-weight: 600; line-height: 1.4; text-decoration: underline; text-underline-offset: 4px; }
+.deals-more:hover { color: #ffe1b5; }

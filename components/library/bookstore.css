@@ -451,6 +451,8 @@ body:has(.af-storefront) > .legacy-banner { display: none; }
 /* ===== Cinematic film (teal, from the logo #cd7f32) ===== */
 /* ===== Bronze film ===== */
 .film { position: relative; height: 1000vh; background: radial-gradient(ellipse at 65% 45%, #2a170a 0%, #0a0705 62%); }
+/* Desktop: the film starts behind the ticker and header (44 + 85 px), so the first view shows the whole book and button */
+@media (min-width: 1000px) { .film { margin-top: -129px; } }
 .film-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .film-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .film-vignette { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #0a0705f2 0%, #0a0705cc 30%, transparent 55%), radial-gradient(ellipse at 60% 50%, transparent 45%, #0a0705d9 100%); }

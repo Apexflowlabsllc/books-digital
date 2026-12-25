@@ -132,11 +132,12 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
     resize(); addEventListener('resize', resize);
 
     // Scroll picks which series is in front. Damped, so motion is always smooth and slow.
-    let target = 0, cur = 0, last = -1, lastIntro = true, visible = true, raf = 0;
+    let target = 0, cur = 0, dolly = 0, dollyT = 0, last = -1, lastIntro = true, visible = true, raf = 0;
     const onScroll = () => {
       const r = el.getBoundingClientRect();
       const p = clamp(-r.top / Math.max(1, r.height - innerHeight));
       const t = clamp((p - .06) / .9) * (n - 1);
+      dollyT = smooth(clamp(p / .04)); // 0 under the header, 1 once the scroll begins
       const i = Math.floor(t), f = t - i;
       target = i + smooth(clamp((f - .3) / .4)); // rest on each book, then glide to the next
       const isIntro = p < .04; if (isIntro !== lastIntro) { lastIntro = isIntro; setIntro(isIntro); }
@@ -152,6 +153,7 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
       cur += (target - cur) * (1 - Math.exp(-dt * 4));
       const idx = Math.round(cur); if (idx !== last) { last = idx; setActive(idx); }
       par.lerp(parT, 1 - Math.exp(-dt * 3));
+      dolly += (dollyT - dolly) * (1 - Math.exp(-dt * 3));
 
       // Gallery line: the active book stands forward and center-right, the rest step back to each side
       const cx = phone ? 0 : 2.2, step = phone ? 2.9 : 2.5;
@@ -172,7 +174,7 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
       for (let i = 0; i < EM; i++) { pos[i * 3 + 1] += spd[i] * dt; if (pos[i * 3 + 1] > 9) pos[i * 3 + 1] = -5; }
       eg.attributes.position.needsUpdate = true;
 
-      cam.position.set(par.x * .6, .25 - par.y * .35, phone ? 10.5 : 8.2);
+      cam.position.set(par.x * .6, .25 - par.y * .35, phone ? 10.5 : 9.7 - dolly * 1.5);
       cam.lookAt(phone ? 0 : 1.2, phone ? .4 : 0, -1);
       renderer.render(scene, cam);
     };

@@ -1,6 +1,6 @@
 import { cache } from 'react';
 import { getCatalog, getSeriesList } from './api';
-import { CHRISTMAS_OFFERS, type ChristmasBook, type ChristmasOffer } from './christmas';
+import { CHRISTMAS_OFFERS, christmasActive, selectChristmasBooks, type ChristmasBook, type ChristmasOffer } from './christmas';
 import { christmasFiles } from './christmas-storage';
 import { seriesNumberFromBook } from './series-status';
 
@@ -46,3 +46,27 @@ export const getChristmasCatalog = cache(async () => {
     configured: CHRISTMAS_OFFERS.filter(checkoutConfigured).map((offer) => offer.id),
   };
 });
+
+// True while the sale is running and at least one bundle has its checkout settings.
+// Reads settings only, so the header and the book pages can use it without a network call.
+export function christmasCheckoutSet() {
+  return christmasActive() && CHRISTMAS_OFFERS.some(checkoutConfigured);
+}
+
+// The bundles a visitor can pay for right now. Empty when the checkout settings or
+// the book files are missing, so no page shows a buy button that cannot work.
+export async function openChristmasOffers(): Promise<ChristmasOffer[]> {
+  if (!christmasCheckoutSet()) return [];
+  try {
+    const catalog = await getChristmasCatalog();
+    return CHRISTMAS_OFFERS.filter((offer) => catalog.configured.includes(offer.id) && (
+      offer.scope === 'pick' ? catalog.books.filter((book) => book.ebookReady).length >= 3 :
+      catalog.complete && (offer.scope === 'series' ? catalog.series.some(({ slug }) => {
+        const books = selectChristmasBooks(offer, catalog.books, slug, []);
+        return books.length > 0 && books.every((book) => book.ebookReady);
+      }) : catalog.books.length > 0 && catalog.books.every((book) => book.ebookReady))
+    ));
+  } catch {
+    return [];
+  }
+}

@@ -8,12 +8,15 @@ type Props = {
   series: { slug: string; name: string }[];
   complete: boolean;
   configured: readonly string[];
+  // Ids of the bundles that can be paid for right now. Only these get a card.
+  open: readonly string[];
 };
 
 export function ChristmasOffers(props: Props) {
   return (
     <div className="xmas-offer-grid">
-      {CHRISTMAS_OFFERS.map((offer) => <OfferCard key={offer.id} offer={offer} {...props} />)}
+      {CHRISTMAS_OFFERS.filter((offer) => props.open.includes(offer.id))
+        .map((offer) => <OfferCard key={offer.id} offer={offer} {...props} />)}
     </div>
   );
 }

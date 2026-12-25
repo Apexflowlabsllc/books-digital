@@ -862,11 +862,27 @@ a.is-shake, img.is-shake { display: inline-block; }
 }
 
 /* Laptops and tablets: the whole menu stays on one line and inside the screen */
-.af-site.af-storefront .af-nav > a { white-space: nowrap; }
+header.af-header .af-nav > a { white-space: nowrap; }
 @media (min-width: 761px) and (max-width: 1500px) {
-  .af-site.af-storefront .af-brand-big { font-size: clamp(14px, 1.65vw, 24px); letter-spacing: .03em; }
-  .af-site.af-storefront .af-nav { gap: clamp(12px, 1.7vw, 26px); }
+  header.af-header .af-brand-big { font-size: clamp(14px, 1.65vw, 24px); letter-spacing: .03em; }
+  header.af-header .af-nav { gap: clamp(12px, 1.7vw, 26px); }
 }
 @media (min-width: 761px) and (max-width: 980px) {
-  .af-site.af-storefront .af-nav > :is(.af-nav-how, .af-nav-about) { display: none; }
+  header.af-header .af-nav > :is(.af-nav-how, .af-nav-about) { display: none; }
 }
+
+/* Buy today: five covers in place of the bundle cards while no bundle can be paid for */
+.deals-books .deals-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.deals-books .deals-grid li { display: flex; flex-direction: column; align-items: flex-start; }
+.deals-cover { display: block; width: min(100%, 230px); margin: 0 auto 22px; }
+.deals-cover img { display: block; width: 100%; height: auto; border-radius: 3px 8px 8px 3px; box-shadow: 0 18px 40px #000b, 0 0 34px #cd7f3226; }
+.deals-books .deals-grid .deals-price { font-size: 34px; }
+.deals-books .deals-grid p:not(.deals-price) { min-height: 0; flex: 1; }
+.deals-books .deals-grid .film-cta { white-space: nowrap; }
+.deals-more { display: flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 8px; color: #ffc077; font-size: 14px; font-weight: 600; line-height: 1.4; text-decoration: underline; text-underline-offset: 4px; }
+.deals-more:hover { color: #ffe1b5; }
+@media (max-width: 1250px) {
+  .deals-books .deals-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 0 18px; }
+  .deals-books .deals-grid li { flex: 0 0 min(270px, 76vw); scroll-snap-align: start; box-sizing: border-box; }
+}
+@media (max-width: 400px) { .lamp-head { gap: 16px; } .lamp-head h3 { font-size: 10vw; } }

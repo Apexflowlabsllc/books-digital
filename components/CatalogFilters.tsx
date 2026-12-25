@@ -203,7 +203,6 @@ export function CatalogFilters({ books, initial, seriesAvailability }: CatalogFi
             <option value="ebook">eBook</option>
             <option value="paperback">Paperback</option>
             <option value="hardcover">Hardcover</option>
-            <option value="audiobook">Audiobook</option>
           </Select>
 
           <Select name="voice" label="Intensity" value={voice} onChange={(value) => change('voice', value)}>

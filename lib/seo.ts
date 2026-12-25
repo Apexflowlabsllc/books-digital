@@ -163,7 +163,7 @@ export function fallbackBookSchema(book: Parameters<typeof bookEditions>[0] & Pi
       ...(store.country && { eligibleRegion: store.country }),
     }));
     return {
-      '@type': format === 'audiobook' ? ['Book', 'Audiobook'] : 'Book',
+      '@type': 'Book',
       '@id': `${url}#edition-${format}`,
       name: book.title,
       url: `${url}#edition-${format}`,
@@ -321,8 +321,8 @@ export function fallbackClusterSchema(
  * catalog saw a page of links with no statement of what the list IS, what is
  * in it, or where it sits in the site.
  *
- * Book detail pages were already strong (Book, Offer, BreadcrumbList, FAQPage,
- * Audiobook). This brings the collection pages up to the same standard.
+ * Book detail pages were already strong (Book, Offer, BreadcrumbList, FAQPage).
+ * This brings the collection pages up to the same standard.
  *
  * Deliberately NOT emitted: AggregateRating and Review. The catalog API
  * returns no rating or review data for any book, and inventing them is both

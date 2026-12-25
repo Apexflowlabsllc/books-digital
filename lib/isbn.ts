@@ -4,7 +4,6 @@ export interface EditionIsbns {
   paperback?: string;
   hardcover?: string;
   ebook?: string;
-  audiobook?: string;
 }
 
 const ledger: Readonly<Record<string, EditionIsbns>> = editionIsbns;

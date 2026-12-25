@@ -18,7 +18,7 @@ export function catalogSelection(values: URLSearchParams, series: readonly strin
     q: (values.get('q') ?? '').slice(0, 160),
     series: option('series', series),
     wave: option('wave', ['1', '2', '3', '4']),
-    format: option('format', ['ebook', 'paperback', 'hardcover', 'audiobook']),
+    format: option('format', ['ebook', 'paperback', 'hardcover']),
     voice: option('voice', ['low', 'medium', 'high']),
   };
 }

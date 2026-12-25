@@ -568,6 +568,7 @@ body:has(.af-storefront) > .legacy-banner { display: none; }
 .af-site.af-storefront { background: #0a0705; color: #fbf3e8; }
 /* The home film slides up behind the header, so the header must sit above it */
 .af-site.af-storefront > .af-header { position: relative; z-index: 40; }
+.af-site.af-storefront:has(.rv) > :is(.tk, .af-header) { z-index: 1; } /* an open book covers the whole screen */
 body:has(.af-storefront) { background: #0a0705; }
 .af-site .bs-library-head h2, .bs-library-head h2 { color: #fbf3e8 !important; }
 .bs-library-head a { color: #f0b067; }

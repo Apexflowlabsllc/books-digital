@@ -14,6 +14,8 @@ for (const host of ['play.google.com', 'payhip.com']) {
 }
 if (!page.includes('ebookStores(') || !page.includes('ebook.stores.map')) problems.push('the book page no longer shows the store links');
 if (page.includes('edition-audiobook') || page.includes('Listen to the audiobook')) problems.push('the book page still renders an audiobook edition');
+// The 3D film waits for `go`; without it in the effect's list the canvas stays black (live Dec 10 to 25, 2026).
+if (!read('../components/library/BookFilm.tsx').includes('}, [go, shelves, n]);')) problems.push('the home page 3D film never starts');
 const seenIsbn = new Set();
 for (const book of catalog) {
   const row = editions[book.id] ?? {};

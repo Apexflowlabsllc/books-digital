@@ -183,7 +183,7 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
       cancelAnimationFrame(raf); io.disconnect(); removeEventListener('resize', resize); removeEventListener('scroll', onScroll);
       renderer.dispose();
     };
-  }, [shelves, n]);
+  }, [go, shelves, n]);
 
   const panel = open !== null && (
     <RevealScene series={shelves[open].name} seriesNo={open + 1} start={0} from={null} onClose={() => setOpen(null)}

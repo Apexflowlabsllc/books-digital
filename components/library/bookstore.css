@@ -860,3 +860,13 @@ a.is-shake, img.is-shake { display: inline-block; }
   .bs .bs-pick h2 { align-self:start; margin:0; font-size:clamp(1.55rem,6vw,2.25rem); overflow-wrap:anywhere; }
   .bs .bs-pick blockquote,.bs .bs-pick-links { grid-column:1/-1; margin:0; }
 }
+
+/* Laptops and tablets: the whole menu stays on one line and inside the screen */
+.af-site.af-storefront .af-nav > a { white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 1500px) {
+  .af-site.af-storefront .af-brand-big { font-size: clamp(14px, 1.65vw, 24px); letter-spacing: .03em; }
+  .af-site.af-storefront .af-nav { gap: clamp(12px, 1.7vw, 26px); }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .af-site.af-storefront .af-nav > :is(.af-nav-how, .af-nav-about) { display: none; }
+}

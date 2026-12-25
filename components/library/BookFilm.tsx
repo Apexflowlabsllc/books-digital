@@ -59,7 +59,8 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
     try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
     catch { setOk(false); return; }
     // Full device resolution: sharp on 4K and retina screens
-    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 760 ? 2 : 2.5));
+    const full = Math.min(devicePixelRatio, innerWidth < 760 ? 2 : 2.5);
+    renderer.setPixelRatio(full);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
@@ -124,9 +125,9 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
     const onCancel = () => { dn = null; };
     canvas.addEventListener('pointermove', onMove); canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointerup', onUp); canvas.addEventListener('pointercancel', onCancel);
 
-    let phone = false;
+    let phone = false, narrow = false;
     const resize = () => {
-      const w = el.clientWidth, h = innerHeight; phone = w < 760;
+      const w = el.clientWidth, h = innerHeight; phone = w < 760; narrow = !phone && w / h < 2;
       renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
     };
     resize(); addEventListener('resize', resize);
@@ -145,10 +146,26 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
     onScroll(); addEventListener('scroll', onScroll, { passive: true });
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '100px' }); io.observe(el);
 
+    // Stay smooth on a busy or weak computer: drop the drawing size while frames run late,
+    // then go back to full sharpness once there is room again.
+    let ratio = full, prev = 0, sum = 0, count = 0, calm = 0, tries = 0;
+    const setRatio = (v: number) => { ratio = v; renderer.setPixelRatio(v); resize(); };
+    const pace = (now: number) => {
+      const gap = now - prev; prev = now;
+      if (gap > 1000 || now - born < 1500) { sum = count = 0; return; } // tab was hidden, or covers still loading
+      sum += gap;
+      if (++count < 12) return;
+      const avg = sum / count; const spent = sum; sum = count = 0;
+      if (avg > 30) { calm = 0; if (ratio > .75) setRatio(Math.max(.75, ratio * (avg > 60 ? .5 : .7))); }
+      else if (ratio < full && avg < 20 && tries < 3) { calm += spent; if (calm > 8000) { calm = 0; tries++; setRatio(Math.min(full, ratio * 1.5)); } }
+    };
+    const born = performance.now();
+
     const clock = new THREE.Clock();
-    const tick = () => {
+    const tick = (now = performance.now()) => {
       raf = requestAnimationFrame(tick);
-      if (!visible) return;
+      if (!visible) { prev = 0; return; }
+      pace(now);
       const dt = Math.min(clock.getDelta(), .05), time = clock.elapsedTime;
       cur += (target - cur) * (1 - Math.exp(-dt * 4));
       const idx = Math.round(cur); if (idx !== last) { last = idx; setActive(idx); }
@@ -162,7 +179,7 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
         const front = clamp(1 - ad);
         g.visible = d > -1.6 && d < 4.5;
         const past = clamp(-d); // books already seen slide away behind, never under the text
-        g.position.set(cx + d * step * (ad < 1 ? 1 : .75 + .25 / ad) + sg * (1 - front) * .6, Math.sin(time * .7 + i) * .05 + (phone ? 1.35 - (1 - dolly) * .3 : 0), -Math.min(ad, 3) * 1.6 - past * 4 - (phone ? 2.6 : 0));
+        g.position.set(cx + d * step * (ad < 1 ? 1 : .75 + .25 / ad) + sg * (1 - front) * .6, Math.sin(time * .7 + i) * .05 + (phone ? 1.35 - (1 - dolly) * .3 : 0), -Math.min(ad, 3) * 1.6 - past * (narrow ? 15 : 4) - (phone ? 2.6 : 0));
         g.rotation.set(0, -sg * Math.min(ad, 1) * .62 - par.x * .2 * front, 0);
         const hv = i === hover ? 1 : 0;
         const mt = i === magic.i ? Math.max(0, 1 - (performance.now() - magic.t) / 700) : 0; const pop = Math.sin(mt * Math.PI) * .22;

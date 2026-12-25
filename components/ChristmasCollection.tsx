@@ -2,8 +2,9 @@ import Link from 'next/link';
 import { BookOpen, Gift, Headphones } from 'lucide-react';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { ChristmasOffers } from '@/components/ChristmasOffers';
-import { CHRISTMAS_FAQ, CHRISTMAS_OFFERS, christmasActive, selectChristmasBooks } from '@/lib/christmas';
-import { getChristmasCatalog } from '@/lib/christmas-catalog';
+import { StartHereBuy } from '@/components/library/StartHereBuy';
+import { CHRISTMAS_FAQ, CHRISTMAS_OFFERS, christmasActive } from '@/lib/christmas';
+import { getChristmasCatalog, openChristmasOffers } from '@/lib/christmas-catalog';
 import { env } from '@/lib/env';
 
 export async function ChristmasCollection({ path }: { path: '/christmas' | '/bundles' }) {
@@ -17,16 +18,23 @@ export async function ChristmasCollection({ path }: { path: '/christmas' | '/bun
     );
   }
 
+  // No bundle can be paid for: say so, and show books that can be bought today.
+  const open = (await openChristmasOffers()).map((offer) => offer.id as string);
+  if (!open.length) {
+    return (
+      <>
+        <section className="container-x pt-12">
+          <p className="max-w-2xl text-ink-dim">The Christmas bundles are not open for orders right now. Three good places to start are below.</p>
+        </section>
+        <StartHereBuy variant="page" />
+      </>
+    );
+  }
+
   const catalog = await getChristmasCatalog();
   const url = env.siteUrl + path;
   const offers = CHRISTMAS_OFFERS.map((offer) => {
-    const purchasable = catalog.configured.includes(offer.id) && (
-      offer.scope === 'pick' ? catalog.books.filter((book) => book.ebookReady).length >= 3 :
-      catalog.complete && (offer.scope === 'series' ? catalog.series.some(({ slug }) => {
-        const books = selectChristmasBooks(offer, catalog.books, slug, []);
-        return books.length > 0 && books.every((book) => book.ebookReady);
-      }) : catalog.books.length > 0 && catalog.books.every((book) => book.ebookReady))
-    );
+    const purchasable = open.includes(offer.id);
     return {
       '@context': 'https://schema.org',
       '@type': 'Product',
@@ -62,7 +70,7 @@ export async function ChristmasCollection({ path }: { path: '/christmas' | '/bun
         <h2 className="font-display text-4xl sm:text-5xl">Choose their Christmas bundle</h2>
         <p className="mt-3 max-w-2xl text-ink-dim">Collections cover the ebooks released at checkout. Open a bundle’s book list to see which titles and audiobooks are included.</p>
         <div className="mt-7">
-          <ChristmasOffers {...catalog} />
+          <ChristmasOffers {...catalog} open={open} />
         </div>
       </section>
       <section className="xmas-bonus">

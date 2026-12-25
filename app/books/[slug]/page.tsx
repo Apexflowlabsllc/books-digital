@@ -3,6 +3,7 @@ import stores from '@/lib/store-links.json';
 import firstPages from '@/lib/first-pages.json';
 import { BookMedia } from '@/components/library/BookMedia';
 import { ebookStores } from '@/lib/ebookStores';
+import { christmasCheckoutSet } from '@/lib/christmas-catalog';
 import listings from '@/lib/seo-listings.json';
 import { LANE_PAGES } from '@/lib/lanes';
 import { termSlug } from '@/lib/encyclopedia';
@@ -137,7 +138,7 @@ export default async function DetailPage({ params }: Props) {
               <p className="af-stores-label">More in this series</p>
               <div className="af-stores-row">
                 <a className="af-store is-hot" href={stores.seriesGumroad[shelf.slug as keyof typeof stores.seriesGumroad]}>Choose a {shelf.name} ebook on Gumroad <ArrowUpRight size={16} aria-hidden="true" /></a>
-                <a className="af-store" href="/christmas">See bundles</a>
+                {christmasCheckoutSet() && <a className="af-store" href="/christmas">See bundles</a>}
               </div>
             </div>
           </div>

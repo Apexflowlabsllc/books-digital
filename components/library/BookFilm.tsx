@@ -162,7 +162,7 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
         const front = clamp(1 - ad);
         g.visible = d > -1.6 && d < 4.5;
         const past = clamp(-d); // books already seen slide away behind, never under the text
-        g.position.set(cx + d * step * (ad < 1 ? 1 : .75 + .25 / ad) + sg * (1 - front) * .6, Math.sin(time * .7 + i) * .05 + (phone ? 1.35 : 0), -Math.min(ad, 3) * 1.6 - past * 4 - (phone ? 2.6 : 0));
+        g.position.set(cx + d * step * (ad < 1 ? 1 : .75 + .25 / ad) + sg * (1 - front) * .6, Math.sin(time * .7 + i) * .05 + (phone ? 1.35 - (1 - dolly) * .3 : 0), -Math.min(ad, 3) * 1.6 - past * 4 - (phone ? 2.6 : 0));
         g.rotation.set(0, -sg * Math.min(ad, 1) * .62 - par.x * .2 * front, 0);
         const hv = i === hover ? 1 : 0;
         const mt = i === magic.i ? Math.max(0, 1 - (performance.now() - magic.t) / 700) : 0; const pop = Math.sin(mt * Math.PI) * .22;
@@ -174,7 +174,7 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
       for (let i = 0; i < EM; i++) { pos[i * 3 + 1] += spd[i] * dt; if (pos[i * 3 + 1] > 9) pos[i * 3 + 1] = -5; }
       eg.attributes.position.needsUpdate = true;
 
-      cam.position.set(par.x * .6, .25 - par.y * .35, phone ? 10.5 : 9.7 - dolly * 1.5);
+      cam.position.set(par.x * .6, .25 - par.y * .35, phone ? 12 - dolly * 1.5 : 9.7 - dolly * 1.5);
       cam.lookAt(phone ? 0 : 1.2, phone ? .4 : 0, -1);
       renderer.render(scene, cam);
     };

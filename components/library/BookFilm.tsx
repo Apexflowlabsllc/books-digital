@@ -59,7 +59,8 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
     try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
     catch { setOk(false); return; }
     // Full device resolution: sharp on 4K and retina screens
-    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 760 ? 2 : 2.5));
+    const full = Math.min(devicePixelRatio, innerWidth < 760 ? 2 : 2.5);
+    renderer.setPixelRatio(full);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
@@ -145,10 +146,26 @@ export function BookFilm({ shelves, total }: { shelves: FilmShelf[]; total: numb
     onScroll(); addEventListener('scroll', onScroll, { passive: true });
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '100px' }); io.observe(el);
 
+    // Stay smooth on a busy or weak computer: drop the drawing size while frames run late,
+    // then go back to full sharpness once there is room again.
+    let ratio = full, prev = 0, sum = 0, count = 0, calm = 0, tries = 0;
+    const setRatio = (v: number) => { ratio = v; renderer.setPixelRatio(v); resize(); };
+    const pace = (now: number) => {
+      const gap = now - prev; prev = now;
+      if (gap > 1000 || now - born < 1500) { sum = count = 0; return; } // tab was hidden, or covers still loading
+      sum += gap;
+      if (++count < 12) return;
+      const avg = sum / count; const spent = sum; sum = count = 0;
+      if (avg > 30) { calm = 0; if (ratio > .75) setRatio(Math.max(.75, ratio * (avg > 60 ? .5 : .7))); }
+      else if (ratio < full && avg < 20 && tries < 3) { calm += spent; if (calm > 8000) { calm = 0; tries++; setRatio(Math.min(full, ratio * 1.5)); } }
+    };
+    const born = performance.now();
+
     const clock = new THREE.Clock();
-    const tick = () => {
+    const tick = (now = performance.now()) => {
       raf = requestAnimationFrame(tick);
-      if (!visible) return;
+      if (!visible) { prev = 0; return; }
+      pace(now);
       const dt = Math.min(clock.getDelta(), .05), time = clock.elapsedTime;
       cur += (target - cur) * (1 - Math.exp(-dt * 4));
       const idx = Math.round(cur); if (idx !== last) { last = idx; setActive(idx); }

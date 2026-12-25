@@ -54,7 +54,7 @@ export function StartHereBuy({ variant }: { variant: 'home' | 'page' }) {
             <div className="mt-auto pt-6">
               {store ? (
                 <>
-                  <a className="cta-primary" href={store.url} data-track={storeTrackId(store.name)}>
+                  <a className="film-cta" href={store.url} data-track={storeTrackId(store.name)}>
                     Get the ebook{price && ' · ' + price}
                   </a>
                   <p className="mt-3 text-sm text-ink-dim">
@@ -62,7 +62,7 @@ export function StartHereBuy({ variant }: { variant: 'home' | 'page' }) {
                   </p>
                 </>
               ) : (
-                <a className="cta-primary" href={'/books/' + book.slug} data-track="featured_book">See the book</a>
+                <a className="film-cta" href={'/books/' + book.slug} data-track="featured_book">See the book</a>
               )}
             </div>
           </li>

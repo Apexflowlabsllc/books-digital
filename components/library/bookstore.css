@@ -566,6 +566,8 @@ body:has(.af-storefront) > .legacy-banner { display: none; }
 .af-site .af-wrap { width: min(100% - var(--bs-gutter) * 2, 2400px); }
 /* Two classes on purpose: with one, library.css (.af-site, cream) wins by load order and shows white gaps */
 .af-site.af-storefront { background: #0a0705; color: #fbf3e8; }
+/* The home film slides up behind the header, so the header must sit above it */
+.af-site.af-storefront > .af-header { position: relative; z-index: 40; }
 body:has(.af-storefront) { background: #0a0705; }
 .af-site .bs-library-head h2, .bs-library-head h2 { color: #fbf3e8 !important; }
 .bs-library-head a { color: #f0b067; }

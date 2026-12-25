@@ -173,11 +173,16 @@ interface RawBookDetail {
 // series and book number and retain the older books' public URLs.
 const correctedBooks: Readonly<Record<string, RawBookDetail>> = bookSlugOverrides;
 
+function storefrontFormats(formats: BookSummary['formats'] | undefined): BookSummary['formats'] {
+  return (formats ?? []).filter((entry) => entry.format !== 'audiobook');
+}
+
 function canonicalCatalogBook(book: BookSummary): BookSummary {
   const corrected = Object.values(correctedBooks).find(
     (entry) => entry.series.slug === book.series_slug && entry.bookNumber === book.book_number,
   );
-  return corrected ? { ...book, slug: corrected.slug } : book;
+  const canonical = corrected ? { ...book, slug: corrected.slug } : book;
+  return { ...canonical, formats: storefrontFormats(canonical.formats) };
 }
 
 // Convert dollars (e.g. 6.99) to cents (699). Defaults to Master §1.5 prices
@@ -225,7 +230,6 @@ function adaptBookDetail(rawIn: RawBookDetail): BookDetail {
     { format: 'ebook',     price_cents: usdToCents(raw.ebook?.priceUsd, 699),       available: !!raw.ebook?.priceUsd || !!raw.ebook?.epubUrl },
     { format: 'paperback', price_cents: usdToCents(raw.paperback?.priceUsd, 1499),  available: !!raw.paperback?.isbn },
     { format: 'hardcover', price_cents: usdToCents(raw.hardcover?.priceUsd, 2499),  available: !!raw.hardcover?.isbn },
-    { format: 'audiobook', price_cents: 1995,                                       available: hasAudio },
   ];
 
   // FAQ stand-in: lift the back-cover bullets as Q/A pairs.
@@ -302,7 +306,6 @@ function adaptBookDetail(rawIn: RawBookDetail): BookDetail {
     paperback_isbn: isbns.paperback,
     hardcover_isbn: isbns.hardcover,
     ebook_isbn: isbns.ebook,
-    audiobook_isbn: isbns.audiobook,
     back_cover: raw.backCover
       ? {
           headline: raw.backCover.headline,

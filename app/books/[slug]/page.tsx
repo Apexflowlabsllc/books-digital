@@ -169,9 +169,6 @@ export default async function DetailPage({ params }: Props) {
               <div key={format} id={'edition-' + format}>
                 <dt>{label}</dt>
                 {isbn && <dd>ISBN {isbn}</dd>}
-                {format === 'audiobook' && editionData.audiobook && (
-                  <dd><a className="af-text-link" href={editionData.audiobook.full_url}>Listen to the audiobook <ArrowUpRight size={18} aria-hidden="true" /></a></dd>
-                )}
               </div>
             ))}</dl>
             <a className="af-text-link" href={'/books?problem=' + subjects[book.shelf].key}>{subjects[book.shelf].label} <ArrowRight size={19} aria-hidden="true" /></a>

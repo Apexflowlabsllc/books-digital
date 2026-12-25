@@ -55,11 +55,10 @@ export function bookSummary(book: LibraryBook): BookSummary {
 
 export function editionBook(book: LibraryBook) {
   const isbn = isbnsForBookId(book.id);
-  const audio = audioIds.has(book.id) ? { full_url: new URL('/api/v1/books/audio/' + book.id + '/audiobook.mp3', env.backendUrl).href } : undefined;
   return {
     ...bookSummary(book), book_id: book.id, description: book.description,
     is_authentic: true, ebook_isbn: isbn.ebook, paperback_isbn: isbn.paperback,
-    hardcover_isbn: isbn.hardcover, audiobook_isbn: isbn.audiobook, audiobook: audio,
+    hardcover_isbn: isbn.hardcover,
   };
 }
 

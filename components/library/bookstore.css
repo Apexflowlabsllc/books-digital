@@ -452,7 +452,7 @@ body:has(.af-storefront) > .legacy-banner { display: none; }
 /* ===== Bronze film ===== */
 .film { position: relative; height: 1000vh; background: radial-gradient(ellipse at 65% 45%, #2a170a 0%, #0a0705 62%); }
 /* Desktop: the film starts behind the ticker and header (44 + 85 px), so the first view shows the whole book and button */
-@media (min-width: 1000px) { .film { margin-top: -129px; } .film-copy { top: calc(50% + 44px); } }
+@media (min-width: 1000px) { .film { margin-top: -129px; } .film .film-copy { top: calc(50% + 44px); } }
 @media (max-width: 760px) { .film { margin-top: -130px; } }
 .film-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .film-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

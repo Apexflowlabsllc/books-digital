@@ -885,3 +885,4 @@ header.af-header .af-nav > a { white-space: nowrap; }
   .deals-books .deals-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 0 18px; }
   .deals-books .deals-grid li { flex: 0 0 min(270px, 76vw); scroll-snap-align: start; box-sizing: border-box; }
 }
+@media (max-width: 400px) { .lamp-head { gap: 16px; } .lamp-head h3 { font-size: 10vw; } }

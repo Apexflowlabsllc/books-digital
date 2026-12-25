@@ -452,7 +452,7 @@ body:has(.af-storefront) > .legacy-banner { display: none; }
 /* ===== Bronze film ===== */
 .film { position: relative; height: 1000vh; background: radial-gradient(ellipse at 65% 45%, #2a170a 0%, #0a0705 62%); }
 /* Desktop: the film starts behind the ticker and header (44 + 85 px), so the first view shows the whole book and button */
-@media (min-width: 1000px) { .film { margin-top: -129px; } }
+@media (min-width: 1000px) { .film { margin-top: -129px; } .film-copy { top: calc(50% + 44px); } }
 @media (max-width: 760px) { .film { margin-top: -130px; } }
 .film-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .film-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -604,7 +604,7 @@ body:has(.af-storefront) { background: #0a0705; }
 @media (min-width: 2000px) { .lamp-book { width: 200px; } .lamp-row { gap: 20px; } }
 @media (max-width: 760px) { .af-brand-big { font-size: 15px; letter-spacing: .04em; white-space: normal; } .af-nav-about { display: none; } }
 /* Series names never clip: fit width, room for the italic overhang */
-.film-copy { width: min(680px, 46vw); }
+.film-copy { width: min(860px, 46vw); }
 .film-series h2 { font-size: clamp(40px, 5vw, 104px); display: inline-block; padding: 0 .18em .1em 0; margin-right: -.18em; overflow-wrap: anywhere; }
 .film h1 em, .deals-head em { display: inline-block; padding-right: .15em; }
 .deals-head em { padding-bottom: .16em; margin-bottom: -.16em; }

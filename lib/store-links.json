@@ -496,6 +496,10 @@
         "url": "https://play.google.com/store/books/details?id=N4g8EgAAQBAJ"
       },
       {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/standards-in-public"
+      },
+      {
         "name": "Payhip",
         "url": "https://payhip.com/b/4sMRa"
       }
@@ -504,6 +508,10 @@
       {
         "name": "Google Play",
         "url": "https://play.google.com/store/books/details?id=PYg8EgAAQBAJ"
+      },
+      {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/cut-the-friction"
       },
       {
         "name": "Payhip",
@@ -516,6 +524,10 @@
         "url": "https://play.google.com/store/books/details?id=S4g8EgAAQBAJ"
       },
       {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/hold-the-line"
+      },
+      {
         "name": "Payhip",
         "url": "https://payhip.com/b/cE1f4"
       }
@@ -524,6 +536,10 @@
       {
         "name": "Google Play",
         "url": "https://play.google.com/store/books/details?id=SYg8EgAAQBAJ"
+      },
+      {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/move-before-mood"
       },
       {
         "name": "Payhip",
@@ -536,6 +552,10 @@
         "url": "https://play.google.com/store/books/details?id=QYg8EgAAQBAJ"
       },
       {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/skip-the-negotiation"
+      },
+      {
         "name": "Payhip",
         "url": "https://payhip.com/b/JZ6fl"
       }
@@ -544,6 +564,10 @@
       {
         "name": "Google Play",
         "url": "https://play.google.com/store/books/details?id=Q4g8EgAAQBAJ"
+      },
+      {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/the-audit-day"
       },
       {
         "name": "Payhip",
@@ -556,6 +580,10 @@
         "url": "https://play.google.com/store/books/details?id=R4g8EgAAQBAJ"
       },
       {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/honor-the-inputs"
+      },
+      {
         "name": "Payhip",
         "url": "https://payhip.com/b/Zp1IR"
       }
@@ -564,6 +592,10 @@
       {
         "name": "Google Play",
         "url": "https://play.google.com/store/books/details?id=RYg8EgAAQBAJ"
+      },
+      {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/discipline-versus-motivation"
       },
       {
         "name": "Payhip",
@@ -576,6 +608,10 @@
         "url": "https://play.google.com/store/books/details?id=V4g8EgAAQBAJ"
       },
       {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/death-of-excuses"
+      },
+      {
         "name": "Payhip",
         "url": "https://payhip.com/b/0GdsF"
       }
@@ -584,6 +620,10 @@
       {
         "name": "Google Play",
         "url": "https://play.google.com/store/books/details?id=VYg8EgAAQBAJ"
+      },
+      {
+        "name": "Gumroad",
+        "url": "https://apexflow7.gumroad.com/l/iron-bedtime"
       },
       {
         "name": "Payhip",
@@ -6617,6 +6657,10 @@
       }
     ],
     "s01_b09": [
+      {
+        "name": "Amazon Paperback",
+        "url": "https://www.amazon.com/dp/B0HWFNLZH4"
+      },
       {
         "name": "Amazon Hardcover",
         "url": "https://www.amazon.com/dp/B0HG9NNYVW"

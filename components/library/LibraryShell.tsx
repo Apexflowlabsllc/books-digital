@@ -17,6 +17,7 @@ export function LibraryHeader({ account }: { account?: ReactNode }) {
         </a>
         <nav aria-label="Main navigation" className="af-nav">
           <a href="/books"><Search className="af-search-icon" size={17} aria-hidden="true" /> Books</a>
+          <a href="/guides">Guides</a>
           <a href="/series">Series</a>
           <a href="/bundles">Bundles</a>
           <a className="af-nav-how" href="/how-it-works">How it works</a>
@@ -44,6 +45,8 @@ export function LibraryFooter() {
         </div>
         <nav aria-label="Footer navigation">
           <a href="/books">All books</a>
+          <a href="/guides">2027 topic hubs</a>
+          <a href="/books/luke-and-theros">Luke and Theros</a>
           <a href="/series">All series</a>
           <a href="/problems">Find by problem</a>
           <a href="/about-brian">The author</a>

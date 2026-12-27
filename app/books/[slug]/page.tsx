@@ -13,26 +13,27 @@ import { AlsoLike } from '@/components/library/AlsoLike';
 import { PrintBuy } from '@/components/library/PrintBuy';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronDown } from 'lucide-react';
 import { JsonLdSchema } from '@/components/JsonLdSchema';
-import { BookGrid, Jacket } from '@/components/library/LibraryCards';
+import { Jacket } from '@/components/library/LibraryCards';
 import { LibraryShell } from '@/components/library/LibraryShell';
 import { bookEditions } from '@/lib/bookEditions';
-import { CLUSTERS, getClusterBySlug } from '@/lib/clusters';
+import { TopicHub } from '@/components/TopicHub';
 import { env } from '@/lib/env';
-import { bookSummary, editionBook, findTitle, jacket, shelves, subjects, titles } from '@/lib/library';
-import { bookAnswersFaq, buildMetadata, fallbackBookSchema, fallbackClusterSchema } from '@/lib/seo';
+import { editionBook, findTitle, jacket, shelves, subjects, titles } from '@/lib/library';
+import { bookAnswersFaq, buildMetadata, fallbackBookSchema, topicHubSchema } from '@/lib/seo';
+import { TOPIC_HUBS, getTopicHub } from '@/lib/topicHubs';
 
 interface Props { params: Promise<{ slug: string }> }
 
 export const revalidate = 3600;
 export function generateStaticParams() {
-  return ['the-discipline-blueprint', 'quiet-authority-build', 'guard-the-gate', 'show-up-anyway', 'the-5am-tax', 'quit-negotiating-with-yourself', 'stop-the-replay', ...CLUSTERS.map(({ slug }) => slug)]
+  return ['the-discipline-blueprint', 'quiet-authority-build', 'guard-the-gate', 'show-up-anyway', 'the-5am-tax', 'quit-negotiating-with-yourself', 'stop-the-replay', ...TOPIC_HUBS.map(({ slug }) => slug)]
     .map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const cluster = getClusterBySlug(slug);
-  if (cluster) return buildMetadata({ title: cluster.name, description: cluster.description, path: '/books/' + slug });
+  const hub = getTopicHub(slug);
+  if (hub) return buildMetadata({ title: hub.name + ' · 2027 hub', description: hub.answer, path: '/books/' + slug });
   const book = findTitle(slug);
   if (!book) return buildMetadata({ title: 'Book', path: '/books/' + slug });
   const lead = book.description.split('\n\n')[0];
@@ -47,19 +48,12 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function DetailPage({ params }: Props) {
   const { slug } = await params;
-  const cluster = getClusterBySlug(slug);
-  if (cluster) {
-    const books = titles.filter((book) => cluster.fallbackSeriesSlugs.includes(shelves[book.shelf].slug) && book.number <= 4);
+  const hub = getTopicHub(slug);
+  if (hub) {
     return (
       <LibraryShell>
-        <JsonLdSchema bundle={null} fallback={fallbackClusterSchema(cluster, books.map(bookSummary))} />
-        <section className="af-wrap af-index-hero">
-          <a className="af-text-link" href="/books"><ArrowLeft size={19} aria-hidden="true" /> All books</a>
-          <h1>{cluster.name}</h1><p>{cluster.description}</p>
-        </section>
-        <section className="af-wrap af-results" aria-labelledby="cluster-books">
-          <h2 id="cluster-books">Books to explore</h2><BookGrid books={books} />
-        </section>
+        <JsonLdSchema bundle={null} fallback={topicHubSchema(hub)} />
+        <TopicHub hub={hub} />
       </LibraryShell>
     );
   }

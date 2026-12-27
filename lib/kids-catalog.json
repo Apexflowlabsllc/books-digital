@@ -1,0 +1,775 @@
+{
+  "source": "https://kids.apexflowlabs.com/llms.txt",
+  "retrieved": "2026-12-27",
+  "imprint": "Apex Flow Kids",
+  "publisher": "Apex Flow Kids Publishing",
+  "parentOrganization": "Apex Flow Labs LLC",
+  "site": "https://kids.apexflowlabs.com",
+  "author": "Brian Spiker",
+  "series": "Theros the Mood Dragon",
+  "seriesLine": "Even a dragon has days like mine.",
+  "characters": [
+    "Luke",
+    "Dad",
+    "Theros"
+  ],
+  "availabilityNote": "Ages 3 and 4 are open now, with 63 storybooks to read today as ebooks on Google Play. Hardbacks and the matching Learning Coloring Books are not open for orders yet. Ages 5 through 13 are not out yet.",
+  "books": [
+    {
+      "title": "The Day Theros Hatched",
+      "url": "https://kids.apexflowlabs.com/stories/the-day-theros-hatched",
+      "slug": "the-day-theros-hatched",
+      "age": 3,
+      "description": "Luke and Dad find a speckled egg in the garden, and waiting for it to hatch is the hardest part. A gentle story about waiting, using kind hands and meeting a brand-new friend, a knee-high green dragon named Theros.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "The Night Theros Fell in the Soup",
+      "url": "https://kids.apexflowlabs.com/stories/the-night-theros-fell-in-the-soup",
+      "slug": "the-night-theros-fell-in-the-soup",
+      "age": 3,
+      "description": "Theros tumbles into the carrot soup and makes the biggest mess the kitchen has ever seen. Dad stays calm, and Luke and Theros learn that a mistake is something you clean up together.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros and the Scratchy Sweater Day",
+      "url": "https://kids.apexflowlabs.com/stories/theros-and-the-scratchy-sweater-day",
+      "slug": "theros-and-the-scratchy-sweater-day",
+      "age": 3,
+      "description": "The new yellow sweater is prickly, and its tag pokes Luke’s neck. Theros is itchy too. A story for children who feel clothes strongly: stop, breathe, and find what feels soft.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros Hears the Big Boom",
+      "url": "https://kids.apexflowlabs.com/stories/theros-hears-the-big-boom",
+      "slug": "theros-hears-the-big-boom",
+      "age": 3,
+      "description": "The blender roars, then thunder booms, and Theros hides with only his tail showing. Luke and Dad show him soft ear helpers, a slow breath and a count of three until the big noise passes.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "First Shoes, Then the Door",
+      "url": "https://kids.apexflowlabs.com/stories/first-shoes-then-the-door",
+      "slug": "first-shoes-then-the-door",
+      "age": 3,
+      "description": "Playtime is fun, and leaving the house is hard. Dad uses a small sand timer and a First-Then card so Luke and Theros can put on shoes and walk out the door one tiny step at a time.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "When the Big Storm Came Inside",
+      "url": "https://kids.apexflowlabs.com/stories/when-the-big-storm-came-inside",
+      "slug": "when-the-big-storm-came-inside",
+      "age": 3,
+      "description": "The block castle falls, and a big storm of feelings comes inside. Dad sits close and stays steady until the storm passes, showing a child that big feelings end and love stays.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros Points to the Picture Card",
+      "url": "https://kids.apexflowlabs.com/stories/theros-points-to-the-picture-card",
+      "slug": "theros-points-to-the-picture-card",
+      "age": 3,
+      "description": "Theros is hungry, and his words feel stuck. With picture cards he can point and tap to say what he wants, and his family listens to every tap.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Zoom-Zoom Theros Learns to Stop",
+      "url": "https://kids.apexflowlabs.com/stories/zoom-zoom-theros-learns-to-stop",
+      "slug": "zoom-zoom-theros-learns-to-stop",
+      "age": 3,
+      "description": "Theros wakes up with bouncy popcorn feet and wants to zoom all day. A red light, green light game teaches a fast body how to stop, wait and go again.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "The Plate with One Safe Food",
+      "url": "https://kids.apexflowlabs.com/stories/the-plate-with-one-safe-food",
+      "slug": "the-plate-with-one-safe-food",
+      "age": 3,
+      "description": "Dinner has one food Theros trusts and one he has never tried. Nobody pushes. He may look, sniff, poke or kiss the new food, and the safe food stays on the plate.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros Finds His Words Slowly",
+      "url": "https://kids.apexflowlabs.com/stories/theros-finds-his-words-slowly",
+      "slug": "theros-finds-his-words-slowly",
+      "age": 3,
+      "description": "Theros has bright ideas, and his words come out slowly. Luke learns to wait with a warm smile, and Theros learns that there is time for every word.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros Flaps When He Is Happy",
+      "url": "https://kids.apexflowlabs.com/stories/theros-flaps-when-he-is-happy",
+      "slug": "theros-flaps-when-he-is-happy",
+      "age": 3,
+      "description": "When Theros is happy, his wings flap and his whole body wiggles. Dad shows that birds, puppies and trees move with joy too, and that a happy body is welcome.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "The Hug That Stays Until Pickup",
+      "url": "https://kids.apexflowlabs.com/stories/the-hug-that-stays-until-pickup",
+      "slug": "the-hug-that-stays-until-pickup",
+      "age": 3,
+      "description": "At the preschool door, Luke does not want to let go of Dad's hand. One hug, one kiss, a heart to press, and a promise that is always kept: Dad comes back.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Warm Water, Soft Towel",
+      "url": "https://kids.apexflowlabs.com/stories/warm-water-soft-towel",
+      "slug": "warm-water-soft-towel",
+      "age": 3,
+      "description": "Bath time means water on the face, and Luke does not like it. Warm water poured slowly, chin up, a soft dry towel ready, and a dragon with a bubble beard make hair-wash time easier.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "The Quiet Beep Game",
+      "url": "https://kids.apexflowlabs.com/stories/the-quiet-beep-game",
+      "slug": "the-quiet-beep-game",
+      "age": 3,
+      "description": "Luke visits the ear doctor for his first listening game. No pokes and no shots: he listens for a beep and drops a block, with Dad right beside him.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "The Blue Bag Goes to Dad's House",
+      "url": "https://kids.apexflowlabs.com/stories/the-blue-bag-goes-to-dads-house",
+      "slug": "the-blue-bag-goes-to-dads-house",
+      "age": 3,
+      "description": "It is Switch Day, and Luke packs his sky-blue bag for Dad's house. A warm story for children with two homes: the bag travels, and the love goes with it.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Not Yet, Said Theros",
+      "url": "https://kids.apexflowlabs.com/stories/not-yet-said-theros",
+      "slug": "not-yet-said-theros",
+      "age": 3,
+      "description": "Every time someone asks, Theros says not yet. Dad turns each ask into a game with choices, so Theros can join in when he is ready.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Snip-Snip, Soft and Slow",
+      "url": "https://kids.apexflowlabs.com/stories/snip-snip-soft-and-slow",
+      "slug": "snip-snip-soft-and-slow",
+      "age": 3,
+      "description": "Haircut day brings buzzing sounds and tickly hair. A picture card, slow breathing and small steps help Luke get through a soft, slow haircut.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Moon, Blanket, Goodnight Kiss",
+      "url": "https://kids.apexflowlabs.com/stories/moon-blanket-goodnight-kiss",
+      "slug": "moon-blanket-goodnight-kiss",
+      "age": 3,
+      "description": "The sun goes down and it is time to get ready for bed. The same calm steps every night: pajamas, moon, blanket, a goodnight kiss.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Potty Time, I Can Do It",
+      "url": "https://kids.apexflowlabs.com/stories/potty-time-i-can-do-it",
+      "slug": "potty-time-i-can-do-it",
+      "age": 3,
+      "description": "Luke feels the wiggle and it is time to try the potty. Every try is cheered, a flush is waved goodbye, and nobody is rushed.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "My Turn, Your Turn, Our Turn",
+      "url": "https://kids.apexflowlabs.com/stories/my-turn-your-turn-our-turn",
+      "slug": "my-turn-your-turn-our-turn",
+      "age": 3,
+      "description": "Luke has one red fire truck, and Theros wants a turn. My turn, your turn, our turn: a sandbox story about waiting and playing together.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Happy Face, Sad Face, I Can Say It",
+      "url": "https://kids.apexflowlabs.com/stories/happy-face-sad-face-i-can-say-it",
+      "slug": "happy-face-sad-face-i-can-say-it",
+      "age": 3,
+      "description": "Theros's ears droop, and Luke does not know why. Dad uses four color cards to name happy, sad, mad and calm, so a child can point to a feeling and say it.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "A Quiet Christmas Eve with Theros",
+      "url": "https://kids.apexflowlabs.com/stories/a-quiet-christmas-eve-with-theros",
+      "slug": "a-quiet-christmas-eve-with-theros",
+      "age": 3,
+      "description": "Christmas Eve is quiet at Dad's house. Soft lights, a smooth felt ornament and slow, gentle steps make a holiday that fits a child who likes calm.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros and the Soft Little Pumpkin",
+      "url": "https://kids.apexflowlabs.com/stories/theros-and-the-soft-little-pumpkin",
+      "slug": "theros-and-the-soft-little-pumpkin",
+      "age": 3,
+      "description": "Luke and Theros meet a small, smiling pumpkin on the porch. A friendly Halloween with a soft hat that can come off any time and nothing scary at all.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "The Birthday Candle and the Quiet Song",
+      "url": "https://kids.apexflowlabs.com/stories/the-birthday-candle-and-the-quiet-song",
+      "slug": "the-birthday-candle-and-the-quiet-song",
+      "age": 3,
+      "description": "It is Theros's Hatch-Day, and loud parties are too much. Earmuffs by the plate, a quiet birthday song and one small candle make the day just right.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Luke Finds the Golden Easter Egg",
+      "url": "https://kids.apexflowlabs.com/stories/luke-finds-the-golden-easter-egg",
+      "slug": "luke-finds-the-golden-easter-egg",
+      "age": 3,
+      "description": "Dad hands Luke a yellow basket on a sunny spring morning. Look high, look low: an egg hunt that practices looking, counting and taking turns.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Flowers for Mommy from Luke and Theros",
+      "url": "https://kids.apexflowlabs.com/stories/flowers-for-mommy-from-luke-and-theros",
+      "slug": "flowers-for-mommy-from-luke-and-theros",
+      "age": 3,
+      "description": "It is Mother's Day, and Luke wakes up at Dad's house with a plan. He and Theros pick flowers and make a card for Mommy, a gentle story for children whose parents live in two homes.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "God Made Me and Theros Too",
+      "url": "https://kids.apexflowlabs.com/stories/god-made-me-and-theros-too",
+      "slug": "god-made-me-and-theros-too",
+      "age": 3,
+      "description": "At bedtime, Luke looks at the stars from his window seat. A simple thank-you prayer for hands, feet, eyes and a small green friend.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Thank You, God, for Daddy's Hands",
+      "url": "https://kids.apexflowlabs.com/stories/thank-you-god-for-daddys-hands",
+      "slug": "thank-you-god-for-daddys-hands",
+      "age": 3,
+      "description": "Daddy's hands flip pancakes, catch Luke on the slide and tuck him in. A story of thankfulness for the hands that take care of a child every day.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Ears On, Eyes On, Ready",
+      "url": "https://kids.apexflowlabs.com/stories/ears-on-eyes-on-ready",
+      "slug": "ears-on-eyes-on-ready",
+      "age": 4,
+      "description": "Dad has a treasure map. Luke has very bouncy legs. Can three listening steps help him find the prize? Join Luke, Dad and baby dragon Theros on a backyard hunt with frog hops, warm muffins and one silly chicken dance. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros and the Morning Picture Chart",
+      "url": "https://kids.apexflowlabs.com/stories/theros-and-the-morning-picture-chart",
+      "slug": "theros-and-the-morning-picture-chart",
+      "age": 4,
+      "description": "Shoes on your head? Teeth before breakfast? Mornings are all mixed up! Then Dad hangs up a picture chart with five square tiles. Flip, click, gold! Join Luke, Dad and baby dragon Theros for a calm morning, one surprise rain cloud and a great big hug. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Thunder Booms, Theros Breathes",
+      "url": "https://kids.apexflowlabs.com/stories/thunder-booms-theros-breathes",
+      "slug": "thunder-booms-theros-breathes",
+      "age": 4,
+      "description": "KABOOM! The sky is loud, and Theros wants to hide. Then Dad brings out soft blue ear shields, a warm mug of soup and one slow Dragon Breath. Join Luke, Dad and baby dragon Theros for a stormy day, a blanket fort and a night of fireworks. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "The Worry Bug in Luke's Tummy",
+      "url": "https://kids.apexflowlabs.com/stories/the-worry-bug-in-lukes-tummy",
+      "slug": "the-worry-bug-in-lukes-tummy",
+      "age": 4,
+      "description": "Luke's tummy feels wiggly, like a buzzing little bug. Dad has a plan: draw the worry, drop it in the box and shut the lid tight. Join Luke, Dad and baby dragon Theros for a brave morning, a tiny green frog and one very tall slide. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros Says It Slowly",
+      "url": "https://kids.apexflowlabs.com/stories/theros-says-it-slowly",
+      "slug": "theros-says-it-slowly",
+      "age": 4,
+      "description": "Theros has a big story to tell, and his words keep bumping. Then Dad sets a little wooden turtle on the table, and everyone learns to wait. Join Luke, Dad and baby dragon Theros for apple slices, a muddy frog and a train to Pancake Mountain. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Muddy Hands, Brave Hands",
+      "url": "https://kids.apexflowlabs.com/stories/muddy-hands-brave-hands",
+      "slug": "muddy-hands-brave-hands",
+      "age": 4,
+      "description": "Splat! One tiny spot of mud, and Luke wants it off. Dad hangs up a clean white towel and shows him how to try it his own way: first a spoon, then one finger, then a whole brave hand. Join Luke, Dad and baby dragon Theros for a muddy, giggly garden day. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "The Red-Hot Dragon Feeling",
+      "url": "https://kids.apexflowlabs.com/stories/the-red-hot-dragon-feeling",
+      "slug": "the-red-hot-dragon-feeling",
+      "age": 4,
+      "description": "Crash! Down goes the tallest castle ever, and a red-hot dragon feeling rushes into Luke's face. Dad has a plan: squeeze the big blue pillow, stomp the floor and blow a long, cool dragon breath. Join Luke, Dad and baby dragon Theros as they cool down and build again. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Luke's New Blue Glasses",
+      "url": "https://kids.apexflowlabs.com/stories/lukes-new-blue-glasses",
+      "slug": "lukes-new-blue-glasses",
+      "age": 4,
+      "description": "The tiny red ladybugs look fuzzy, so Dad takes Luke to the friendly eye doctor. There is a big soft chair, a funny pair of click-click glasses and one shiny blue pair that makes the whole world pop. Join Luke, Dad and baby dragon Theros for a brave day. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "The Empty Dog Bed",
+      "url": "https://kids.apexflowlabs.com/stories/the-empty-dog-bed",
+      "slug": "the-empty-dog-bed",
+      "age": 4,
+      "description": "Barnaby's soft plaid bed is empty, and Luke misses his floppy ears and wagging tail. Dad misses him, too. Together they fill a yellow jar with happy memories and plant bright sunflower seeds in the garden. Join Luke, Dad and baby dragon Theros for a gentle story about missing a pet. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Can You Help Me, Please?",
+      "url": "https://kids.apexflowlabs.com/stories/can-you-help-me-please",
+      "slug": "can-you-help-me-please",
+      "age": 4,
+      "description": "The zipper is stuck, the puzzle will not fit and the lunchbox is shut tight. Luke wants to yell. Then Dad shows him a hero trick: stop, breathe, raise a hand high and ask. Join Luke, Dad and baby dragon Theros for a preschool day full of helpers. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Too Many Voices at the Party",
+      "url": "https://kids.apexflowlabs.com/stories/too-many-voices-at-the-party",
+      "slug": "too-many-voices-at-the-party",
+      "age": 4,
+      "description": "Music plays, plates clatter and everybody talks at once. Luke's ears need a break! Dad shows him the secret signal, and out they go to a quiet porch with birds, lemonade and one kind friend. Join Luke, Dad and baby dragon Theros for a party that feels just right. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Five More Minutes, Then We Go",
+      "url": "https://kids.apexflowlabs.com/stories/five-more-minutes-then-we-go",
+      "slug": "five-more-minutes-then-we-go",
+      "age": 4,
+      "description": "The slide is fast, the swing is high and Luke does not want to go home. Dad has a plan: watch the red sand timer, wave goodbye and hop like a frog all the way to the gate. Join Luke, Dad and baby dragon Theros for a goodbye that feels good. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Crunchy, Squishy, Maybe",
+      "url": "https://kids.apexflowlabs.com/stories/crunchy-squishy-maybe",
+      "slug": "crunchy-squishy-maybe",
+      "age": 4,
+      "description": "Something bright orange is sitting next to Luke's crackers. He does not have to eat it! He can look, touch, smell and maybe give it one tiny mouse lick. Join Luke, Dad and baby dragon Theros for a lunch with no fuss and one very loud CRUNCH. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros Cannot Fall Asleep",
+      "url": "https://kids.apexflowlabs.com/stories/theros-cannot-fall-asleep",
+      "slug": "theros-cannot-fall-asleep",
+      "age": 4,
+      "description": "The stars are out, but Theros is wide awake! His wings flap, his tail wiggles and his thoughts zoom like race cars. Dad knows a game: breathe slow like a balloon, then melt your toes like warm butter. Join Luke, Dad and baby dragon Theros for the coziest bedtime ever. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Hello, Friend, Want to Play?",
+      "url": "https://kids.apexflowlabs.com/stories/hello-friend-want-to-play",
+      "slug": "hello-friend-want-to-play",
+      "age": 4,
+      "description": "Someone is digging in the sandbox with a shiny red truck, and Luke wants to play too. But his feet feel stuck like glue! Dad shows him three small steps: walk up close, smile wide and say hi. Join Luke, Dad and baby dragon Theros for a brave hello and a brand-new friend. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "A New Baby in the House",
+      "url": "https://kids.apexflowlabs.com/stories/a-new-baby-in-the-house",
+      "slug": "a-new-baby-in-the-house",
+      "age": 4,
+      "description": "A tiny new baby is home, wrapped in a soft yellow blanket. But the baby cries loud, and Dad's arms are full. Does Dad still have time for Luke? Yes! Dad's love did not split in half. It doubled. Join Luke, Dad and baby dragon Theros as Luke becomes Chief Big-Brother Helper. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros Shares the Swing",
+      "url": "https://kids.apexflowlabs.com/stories/theros-shares-the-swing",
+      "slug": "theros-shares-the-swing",
+      "age": 4,
+      "description": "There is only ONE red swing, and Theros got there first. He does not want to get off! Then Dad brings a fair idea: ten big pushes, then trade seats. Count along as one swing turns into fun for everybody. Join Luke, Dad and baby dragon Theros for a sunny day of taking turns. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "The Broken Crayon Truth",
+      "url": "https://kids.apexflowlabs.com/stories/the-broken-crayon-truth",
+      "slug": "the-broken-crayon-truth",
+      "age": 4,
+      "description": "SNAP! Dad's big red crayon breaks right in two. Luke's tummy does a flip-flop. Should he hide it under the rug? Luke takes one brave breath and tells Dad the truth. And guess what? One broken crayon makes two crayons to share! Join Luke, Dad and baby dragon Theros for a story about honest, brave words. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Frustrated, Then Calm",
+      "url": "https://kids.apexflowlabs.com/stories/frustrated-then-calm",
+      "slug": "frustrated-then-calm",
+      "age": 4,
+      "description": "POP! The train track snaps apart again. And again! Luke's cheeks get hot and he wants to kick the bridge. Dad holds up the color board: which color is your body right now? Squeeze, breathe, and watch red turn to calm green. Join Luke, Dad and baby dragon Theros and learn to name the feeling. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Knock It Down, Build It Again",
+      "url": "https://kids.apexflowlabs.com/stories/knock-it-down-build-it-again",
+      "slug": "knock-it-down-build-it-again",
+      "age": 4,
+      "description": "Luke wants a tower taller than his own head. WOBBLE... CRASH! Down it goes. And down again! Luke wants to quit, but Dad knows the magic word: yet. With wide elephant feet at the bottom, up, up, up it goes. Join Luke, Dad and baby dragon Theros for a story about trying a new way. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Brave Smile at the Dentist",
+      "url": "https://kids.apexflowlabs.com/stories/brave-smile-at-the-dentist",
+      "slug": "brave-smile-at-the-dentist",
+      "age": 4,
+      "description": "Today is Dentist Day, and Luke has butterflies in his tummy. But the big blue chair goes up like a rocket, the sunglasses are cool, and Luke knows the Boss Rule: raise one hand for a break. Open wide and ROAR! Join Luke, Dad and baby dragon Theros for a brave, sparkling smile. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "A Superhero Card for Dad",
+      "url": "https://kids.apexflowlabs.com/stories/a-superhero-card-for-dad",
+      "slug": "a-superhero-card-for-dad",
+      "age": 4,
+      "description": "Shhh! It is Father's Day, and Luke has a secret. He folds blue paper, draws a gold cape and adds shiny star stickers. A superhero card for the best dad in the world! What will Dad say? Join Luke, Dad and baby dragon Theros for a morning of pancakes, hugs and love. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Thankful Hands at the Thanksgiving Table",
+      "url": "https://kids.apexflowlabs.com/stories/thankful-hands-at-the-thanksgiving-table",
+      "slug": "thankful-hands-at-the-thanksgiving-table",
+      "age": 4,
+      "description": "It is Thanksgiving, and the kitchen smells like pumpkin pie! Luke and Theros trace hand turkeys, set the table and wait for the best part: thankful hands. One finger, one thank you. Join Luke, Dad and baby dragon Theros for a cozy, giggly day of saying thanks. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Sparklers and Soft Ear Muffs",
+      "url": "https://kids.apexflowlabs.com/stories/sparklers-and-soft-ear-muffs",
+      "slug": "sparklers-and-soft-ear-muffs",
+      "age": 4,
+      "description": "It is the 4th of July! Luke and baby dragon Theros eat watermelon, wave glow sticks and put on soft, cozy ear muffs. Dad holds the sparkler, far back on the grass. Then the fireworks pop, far away. One looks like a flower. One looks like a pancake! A warm, giggly story about loud sounds, safe fun and brave ears. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Valentines for the Whole Class",
+      "url": "https://kids.apexflowlabs.com/stories/valentines-for-the-whole-class",
+      "slug": "valentines-for-the-whole-class",
+      "age": 4,
+      "description": "Valentine's Day is coming, and Luke and baby dragon Theros have hearts to make! Big ones, small ones and one with a dragon tail. Then Luke remembers Leo, the new boy who sat all by himself. What does Leo like? Rockets! A warm, giggly story about making room for someone new, one paper heart at a time. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros Goes to Preschool",
+      "url": "https://kids.apexflowlabs.com/stories/theros-goes-to-preschool",
+      "slug": "theros-goes-to-preschool",
+      "age": 4,
+      "description": "It is the first day of preschool! Baby dragon Theros has a red backpack, a snack and his stuffed star. But the door is so big and so new. With Luke beside him, Theros finds his cubby, builds a ramp and flies down the slide. And at the end of the day? Dad comes back. A warm, giggly story for every child with a big first day. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Jesus Loves Luke and Theros",
+      "url": "https://kids.apexflowlabs.com/stories/jesus-loves-luke-and-theros",
+      "slug": "jesus-loves-luke-and-theros",
+      "age": 4,
+      "description": "It is Sunday, and the sun is shining! Dad opens the Bible and reads about a shepherd who looked and looked until he found his little lost lamb. Then Luke and baby dragon Theros go out to share a ball, share some bread and help a tired butterfly. A gentle, giggly Christian story that tells every child one true thing: Jesus loves you. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros Learns to Pray",
+      "url": "https://kids.apexflowlabs.com/stories/theros-learns-to-pray",
+      "slug": "theros-learns-to-pray",
+      "age": 4,
+      "description": "Can God hear a tiny voice? Baby dragon Theros is not so sure, so he climbs up on a stool with a big paper tube. HELLO, GOD! Then Dad tells him something wonderful: you do not have to shout. With Luke beside him, Theros finds out he can pray at breakfast, in a puddle, with a hurt knee and in a whisper at bedtime. A funny, tender first book about prayer. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "How to Draw with Theros",
+      "url": "https://kids.apexflowlabs.com/stories/how-to-draw-with-theros",
+      "slug": "how-to-draw-with-theros",
+      "age": 4,
+      "description": "Theros says he does not know how to draw. Luke knows the secret: start with a circle! Add lines and it is a sun. Add dots and it is a face. Then a crayon breaks, a line goes wrong and one big oops turns into something wonderful. A funny first drawing story that shows every child how circles, squares and lines can become almost anything. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros and the ABC Hunt",
+      "url": "https://kids.apexflowlabs.com/stories/theros-and-the-abc-hunt",
+      "slug": "theros-and-the-abc-hunt",
+      "age": 4,
+      "description": "CRASH! Theros bumps the puzzle and the letters bounce all over the house. Luke grabs a basket and the hunt is on! A is by an apple. B is on a ball. D is stuck to Dad. But where is the L? A funny first ABC story that plays with letter sounds, with one special letter that starts every child's favorite word: their own name. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Luke Counts to Ten",
+      "url": "https://kids.apexflowlabs.com/stories/luke-counts-to-ten",
+      "slug": "luke-counts-to-ten",
+      "age": 4,
+      "description": "One, two, TEN! Here I come! Theros loves hide and seek, but he counts much too fast. So Luke helps him practice: one big hat, two big red boots, three bananas and one silly banana phone. Six hops! Eight dizzy spins! Can Theros count all the way to ten before Dad hides behind a very skinny tree? A giggly first counting book with every number from 1 to 10 to say, move and trace. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros Meets the Farm Animals",
+      "url": "https://kids.apexflowlabs.com/stories/theros-meets-the-farm-animals",
+      "slug": "theros-meets-the-farm-animals",
+      "age": 4,
+      "description": "MOO! What was THAT? It is the first trip to the farm for Theros the little green dragon. A cow licks his face. A pig shares the mud. And a hungry goat eats Dad's map! But when Theros runs, the hens run away. Luke shows him slow feet and soft hands. Can Theros help one tiny lost chick? A noisy, giggly farm story with animal sounds to shout, first letters to trace and gentle hands to practice. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Dig, Dump, Beep! Truck Day",
+      "url": "https://kids.apexflowlabs.com/stories/dig-dump-beep-truck-day",
+      "slug": "dig-dump-beep-truck-day",
+      "age": 4,
+      "description": "VROOM! It is truck day! Luke has a big yellow digger. Theros the little green dragon has a red dump truck. They scoop, they dump, they beep. Then, uh-oh! The truck gets stuck in the mud, and Theros wants to push it all by himself. GRRR! What will make it move? A loud, muddy, giggly truck story about asking for a team, with a mud hat for Dad and trucks to trace, count and drive on every page. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Theros and the Christmas Lights",
+      "url": "https://kids.apexflowlabs.com/stories/theros-and-the-christmas-lights",
+      "slug": "theros-and-the-christmas-lights",
+      "age": 4,
+      "description": "THUMP! The Christmas lights are here, and they are in one big knot. “Noodles for Christmas!” says Theros the little green dragon. He wants to turn them on now. Now? NOW? But first there is a tree to carry, balls to hang and cookies to crunch. Can Luke help Theros wait? And who has a candy cane stuck in his beard? A warm, giggly Christmas story about waiting, soft lights and being together. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    },
+    {
+      "title": "Dinosaur Stomp with Theros",
+      "url": "https://kids.apexflowlabs.com/stories/dinosaur-stomp-with-theros",
+      "slug": "dinosaur-stomp-with-theros",
+      "age": 4,
+      "description": "STOMP! STOMP! There is a giant footprint in the mud, and it has three big toes. A dinosaur was here! Luke takes a flashlight. Theros the little green dragon puts a pot on his head. They stomp. They tiptoe. They find a spotted egg and one very silly bone. Then the bush moves... and out jumps a dinosaur with a beard? A loud, giggly dinosaur hunt with big stomps, quiet feet and one soft roar at the end. Built for Age 4, with games, first letters and simple tips for grown-ups.",
+      "series": "Theros the Mood Dragon",
+      "characters": [
+        "Luke",
+        "Theros"
+      ]
+    }
+  ]
+}

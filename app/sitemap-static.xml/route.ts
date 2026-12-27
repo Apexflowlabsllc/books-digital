@@ -12,6 +12,7 @@ export const revalidate = 3600;
 const STATIC_PATHS: Array<{ path: string; priority: number; changefreq: string }> = [
   { path: '/', priority: 1.0, changefreq: 'daily' },
   { path: '/books', priority: 0.9, changefreq: 'daily' },
+  { path: '/guides', priority: 0.95, changefreq: 'weekly' },
   { path: '/series', priority: 0.9, changefreq: 'weekly' },
   { path: '/about-brian', priority: 0.7, changefreq: 'monthly' },
   { path: '/brian-spiker-real-world-proof', priority: 0.9, changefreq: 'monthly' },
@@ -33,7 +34,7 @@ const STATIC_PATHS: Array<{ path: string; priority: number; changefreq: string }
 // indexing aggressively.
 const CLUSTER_PATHS = CLUSTERS.map((c) => ({
   path: `/books/${c.slug}`,
-  priority: 0.85,
+  priority: 0.9,
   changefreq: 'weekly',
 }));
 

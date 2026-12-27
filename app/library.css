@@ -140,6 +140,17 @@ body:has(.af-site) { background: var(--af-paper); color-scheme: dark; }
 .af-topic-arrow { position: absolute; right: 14px; bottom: 16px; color: var(--af-violet); }
 .af-home-featured { background: #1c120a; }
 
+.af-hub-question { font-size: clamp(22px, 2.4vw, 32px); margin: 18px 0 10px; }
+.af-hub-answer { max-width: 68ch; font-size: clamp(18px, 1.8vw, 22px); color: var(--af-ink); }
+.af-hub-table-wrap { padding-block: 12px 28px; }
+.af-hub-table-scroll { overflow-x: auto; border: 1px solid var(--af-line); border-radius: 11px; }
+.af-hub-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.af-hub-table caption { text-align: left; padding: 12px 14px; color: var(--af-text); white-space: normal; max-width: 100%; }
+.af-hub-table th, .af-hub-table td { border-top: 1px solid var(--af-line); padding: 10px 14px; text-align: left; vertical-align: top; }
+.af-hub-table thead th { color: var(--af-ink); background: #140c06; }
+.af-hub-kids { display: grid; gap: 12px; }
+.af-hub-kids a { display: block; padding: 16px; border: 1px solid var(--af-line); border-radius: 11px; background: #140c06; }
+.af-hub-kids span { display: block; margin-top: 4px; color: var(--af-violet); }
 .af-index-hero { padding-block: clamp(33px, 4.6vw, 65px) 26px; }
 .af-index-hero h1 { font-size: clamp(48px, 6.3vw, 92px); margin: 8px 0 12px; }
 .af-index-hero > p:not(.af-kicker) { max-width: 65ch; font-size: clamp(19px, 2vw, 23px); }

@@ -12,8 +12,10 @@ User-agent: ClaudeBot
 User-agent: Claude-SearchBot
 User-agent: PerplexityBot
 User-agent: Google-Extended
+User-agent: Googlebot
 User-agent: Bingbot
 User-agent: ChatGPT-User
+User-agent: Applebot
 User-agent: Applebot-Extended
 User-agent: CCBot
 User-agent: anthropic-ai

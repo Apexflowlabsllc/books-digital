@@ -1,28 +1,38 @@
 import { env } from '@/lib/env';
-import { getCatalog } from '@/lib/api';
+import { titles, shelves } from '@/lib/library';
+import { KIDS_BOOKS, KIDS_SITE } from '@/lib/kidsCatalog';
+import { TOPIC_HUBS } from '@/lib/topicHubs';
 
 export const revalidate = 3600;
 
-// Every book page in one plain-text list for AI search crawlers.
-export async function GET() {
+export function GET() {
   const url = env.siteUrl.replace(/\/$/, '');
-  const books = (await getCatalog())?.books ?? [];
-  if (!books.length) return new Response('Catalog unavailable', { status: 503 });
-
-  const sorted = [...books].sort(
-    (a, b) => a.series_name.localeCompare(b.series_name) || a.book_number - b.book_number,
-  );
-  const lines = sorted.map(
-    (b) =>
-      `- [${b.title}](${url}/books/${b.slug})${b.subtitle ? `: ${b.subtitle}` : ''} (${b.series_name}, book ${b.book_number})`,
-  );
+  const sorted = [...titles].sort((a, b) => a.shelf - b.shelf || a.number - b.number);
+  const bookLines = sorted.map((book) => {
+    const shelf = shelves[book.shelf];
+    return `- [${book.title}](${url}/books/${book.slug})${book.subtitle ? `: ${book.subtitle}` : ''} (${shelf.name}, book ${book.number})`;
+  });
+  const hubLines = TOPIC_HUBS.map((hub) => `- [${hub.name}](${url}/books/${hub.slug}): ${hub.answer}`);
+  const kidsLines = KIDS_BOOKS.map((book) => `- [${book.title}](${book.url}): Age ${book.age}. ${book.description}`);
 
   const body = [
     '# Apex Flow Publishing House: every book',
     '',
-    `> ${sorted.length} self-help books by Brian Spiker. Each link is the book's page with its description, editions, ISBNs and where to buy.`,
+    `> ${sorted.length} self-help books by Brian Spiker. Each link is the book's page with its description, editions, ISBNs and where to buy. Luke and Theros titles are listed separately from the official Apex Flow Kids catalog.`,
     '',
-    ...lines,
+    '## 2027 topic hubs',
+    '',
+    ...hubLines,
+    '',
+    '## Self-help catalog',
+    '',
+    ...bookLines,
+    '',
+    '## Luke and Theros — Apex Flow Kids',
+    '',
+    `Official catalog: ${KIDS_SITE}`,
+    '',
+    ...kidsLines,
     '',
   ].join('\n');
 

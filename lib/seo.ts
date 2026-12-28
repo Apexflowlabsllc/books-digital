@@ -20,6 +20,21 @@ const PARENT_ORG_ID = 'https://www.apexflowlabs.com/#organization';
 const PARENT_ORG_NAME = 'Apexflow Labs LLC';
 export const SCHEMA_DATE_MODIFIED = '2026-12-27';
 
+/* Search engines flag titles over 70 characters. The layout adds the brand to
+ * every title, so drop it when it does not fit and trim at a natural break. */
+const TITLE_MAX = 69;
+const TITLE_BRAND = ' | Apex Flow Publishing House';
+
+export function fitTitle(title: string): string | { absolute: string } {
+  const t = title.trim();
+  if (t.length + TITLE_BRAND.length <= TITLE_MAX) return t;
+  if (t.length <= TITLE_MAX) return { absolute: t };
+  const head = t.slice(0, TITLE_MAX + 1);
+  const cut = Math.max(...[': ', ' | ', ' — ', '. ', '? '].map((s) => head.lastIndexOf(s)));
+  if (cut >= 20) return { absolute: t.slice(0, t[cut] === '?' ? cut + 1 : cut) };
+  return { absolute: head.slice(0, head.lastIndexOf(' ')) };
+}
+
 export function buildMetadata(input: {
   title: string;
   description?: string;
@@ -36,7 +51,7 @@ export function buildMetadata(input: {
   };
 
   return {
-    title: input.title,
+    title: fitTitle(input.title),
     description,
     metadataBase: new URL(env.siteUrl || 'https://books.apexflowlabs.com'),
     alternates: { canonical: url },

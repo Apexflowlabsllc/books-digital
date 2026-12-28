@@ -5,7 +5,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata = buildMetadata({
   title: 'Create an account — Apex Flow Publishing House',
   description:
-    'Create your Apex account. One sign-in covers every brand — books, digital, apparel, the lot.',
+    'Create your Apex account. One sign-in covers every brand — books, digital, apparel, the lot. Keep your orders and downloads in one place.',
   path: '/sign-up',
 });
 
